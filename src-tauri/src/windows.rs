@@ -98,12 +98,15 @@ pub fn open_window(app: &AppHandle, path: Option<PathBuf>) -> Result<(), String>
             pending.insert(label.clone(), p);
         }
     }
-    let w = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("index.html".into()))
+    let builder = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("index.html".into()))
         .title("Gode Tekster")
         .inner_size(1280.0, 840.0)
-        .min_inner_size(640.0, 480.0)
-        // Fladen tegner selv titellinjen (ADR-0065, ui/titlebar.ts).
-        .decorations(false)
+        .min_inner_size(640.0, 480.0);
+    // Fladen tegner selv titellinjen (ADR-0065, ui/titlebar.ts). Telefonen har ingen, og Tauri har
+    // ikke metoden dér: APK-bygget stod stille på den fra 22/10 til 22/11 (ADR-0053).
+    #[cfg(desktop)]
+    let builder = builder.decorations(false);
+    let w = builder
         .visible(false)
         .disable_drag_drop_handler()
         .build()
