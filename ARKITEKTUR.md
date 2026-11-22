@@ -1504,3 +1504,24 @@ installerens sprog. Stifinder kalder filen »Ny Tekst i Gode Tekster.md« (`Ny %
 Stifinder giver ikke mappen med), og en skabelonfil med indhold (en tom tekst er det, man forventer).
 **Revurdér hvis:** et andet program tager .md, så punktet forsvinder, eller Windows 11 gemmer Ny-menuen
 et andet sted.
+
+### ADR-0072 — Telefonen åbner Word-filer fra andre apps, kun til læsning (22/11-2026)
+**Baggrund:** ønske 22/11: Word-filer skal kunne åbnes på telefonen, helst uden Microsofts og Googles
+apps. Bibliotekerne på telefonen er appens egen mappe (ADR-0053), og synken tager kun `.md` og `.txt`
+(ADR-0054), så en .docx når aldrig listen. Den kommer fra en mail eller Filer.
+**Beslutning:** `MainActivity.kt` tager imod Word-filer med `ACTION_VIEW` og `ACTION_SEND` (»Åbn
+med« og »Del«, filter på MIME-typen i manifestet, uden for Tauris autogenererede blok) og fra
+Androids egen filvælger (`ACTION_OPEN_DOCUMENT`, ⋮ › Åbn en Word-fil i listen). Broen
+`GodeTeksterWord` giver fladen hver fil én gang som base64. Kotlin sender kun en hændelse, og
+fladen henter selv filen (ved start, når appen kommer frem, og ved hændelsen), så en kold start
+virker, før WebView'et er klar. Loft 25 MB. Fladen laver markdown med den samme kode som pc'ens import
+(`import/word.ts`, også redaktørens rettelser og kommentarer) og viser den i en editor med
+`readOnly` og `editable` slået fra. Boblen med Godtag og Afvis vises ikke i en tekst, der kun kan
+læses (`revisionsView.ts`). ⋮ › Gem som tekst lægger en kopi i mappen, listen står i
+(`create_text` i Rust, filnavnet renses for tegn, Windows forbyder, så kopien kan synkes).
+Word-filen gemmes aldrig, og intet forlader telefonen.
+**Ikke valgt:** Word-filen i biblioteket og synken (Word-filer er ikke skribentens tekster, og synken
+skulle så kunne binære filer), redigering direkte i Word-filen (en .docx skrevet af os taber Words
+formatering) og PowerPoint (fravalgt af brugeren 22/11). Den gamle .doc kan mammoth ikke læse.
+**Revurdér hvis:** filer over 25 MB bliver almindelige (så skal bytes ud af broen og gennem en fil),
+eller en mailapp sender Word-filer som `application/octet-stream`, så appen ikke står på listen.

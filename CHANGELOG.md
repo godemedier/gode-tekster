@@ -10,7 +10,7 @@ versions. Releases up to 0.2.27 are described in one paragraph each, as on the
 
 ## [Unreleased]
 
-Højreklik › Ny i Stifinder har fået punktet Tekst i Gode Tekster. Det laver en tom tekst i mappen, som åbnes i Gode Tekster. Beholder du navnet, Stifinder giver den, får teksten navn efter første linje, som en ny tekst i programmet gør. Markdown-filer hedder nu Tekst i Gode Tekster i Stifinders kolonne Type.
+Højreklik › Ny i Stifinder har fået punktet Tekst i Gode Tekster. Det laver en tom tekst i mappen, som åbnes i Gode Tekster. Beholder du navnet, Stifinder giver den, får teksten navn efter første linje, som en ny tekst i programmet gør. Markdown-filer hedder nu Tekst i Gode Tekster i Stifinders kolonne Type. På telefonen kan Gode Tekster nu åbne Word-filer. Vælg Gode Tekster under Åbn med eller Del, når du har en .docx i en mail eller i Filer, eller tryk på ⋮ › Åbn en Word-fil i listen. Filen kan kun læses. Redaktørens rettelser står med, slettet tekst streget over og ny tekst understreget, og kommentarerne står, hvor de hører til. ⋮ › Gem som tekst lægger en kopi i dine tekster, som du kan rette i. Word-filen selv bliver ikke ændret.
 
 ## [0.2.31] - 2026-10-29
 

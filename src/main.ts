@@ -618,22 +618,8 @@ async function offerImport(path: string): Promise<void> {
 
 async function importDocx(path: string, bytes: ArrayBuffer, tracked: boolean): Promise<void> {
   try {
-    const { docxToMarkdown } = await import("./import/docx.ts");
-    let markdown: string;
-    let warnings: string[];
-    if (tracked) {
-      const { inspect, versions, placeComments } = await import("./import/tracked.ts");
-      const { withRevisions } = await import("./editor/critic.ts");
-      const { comments } = await inspect(bytes);
-      const v = await versions(bytes);
-      const before = await docxToMarkdown(v.rejected);
-      const after = await docxToMarkdown(v.accepted);
-      const edits = await invoke<{ from: number; to: number; insert: string }[]>("word_diff", { old: before.markdown, new: after.markdown });
-      markdown = placeComments(withRevisions(before.markdown, edits), comments);
-      warnings = before.warnings;
-    } else {
-      ({ markdown, warnings } = await docxToMarkdown(bytes));
-    }
+    const { wordToMarkdown } = await import("./import/word.ts");
+    const { markdown, warnings } = await wordToMarkdown(bytes, (old, next) => invoke("word_diff", { old, new: next }));
     const created = await invoke<string>("create_import", { source: path, text: markdown });
     await library.refresh();
     await openPath(created);

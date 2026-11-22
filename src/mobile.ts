@@ -8,6 +8,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { EditorView } from "@codemirror/view";
+import { EditorState } from "@codemirror/state";
 import { redo, undo } from "@codemirror/commands";
 
 import { DocumentSession, type DocumentDto } from "./document.ts";
@@ -17,10 +18,10 @@ import { setMarkMode } from "./editor/livePreview.ts";
 import { setAuthorshipVisible } from "./editor/authorshipView.ts";
 import { setStyleCheck } from "./editor/styleCheck.ts";
 import { cmd } from "./editor/shortcuts.ts";
-import { useTouchSurface } from "./editor/setup.ts";
+import { baseExtensions, useTouchSurface } from "./editor/setup.ts";
 import { followTheme } from "./ui/theme.ts";
 import { fontStack } from "./ui/settingspanel.ts";
-import { errorText, showBanner } from "./ui/banner.ts";
+import { errorText, hideBanner, showBanner } from "./ui/banner.ts";
 import { hasDefaultName, titleFromText } from "./ui/autoName.ts";
 import { footnoteDefinition, footnoteEdit } from "./editor/inline.ts";
 import { findParked } from "./editor/parked.ts";
@@ -32,7 +33,7 @@ type Library = { path: string; name: string; exists: boolean };
 await loadSettings();
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const screens = { liste: $("m-liste"), skriv: $("m-skriv"), synk: $("m-synk") };
+const screens = { liste: $("m-liste"), skriv: $("m-skriv"), word: $("m-word"), synk: $("m-synk") };
 const list = $<HTMLUListElement>("m-tekster");
 const search = $<HTMLInputElement>("m-soeg");
 const title = $("m-titel");
@@ -74,6 +75,15 @@ function showScreen(name: Screen): void {
 
 /** Tilbage: skrivefladen gemmes og lukkes. Kaldes af systemets tilbage og af pilen i toppen. */
 async function backToList(): Promise<void> {
+  await closeText();
+  closeWord();
+  view.contentDOM.blur();
+  showScreen("liste");
+  void loadList();
+}
+
+/** Den åbne tekst gemmes og lukkes. En ny tekst, der stadig er tom, slettes. */
+async function closeText(): Promise<void> {
   if (session) {
     const empty = session === fresh && !view.state.doc.toString().trim();
     // Lukkes, ikke kun gemmes: en fletning, der stadig kørte, skrev ellers den næste tekst ind i
@@ -86,9 +96,6 @@ async function backToList(): Promise<void> {
     session = null;
     fresh = null;
   }
-  view.contentDOM.blur();
-  showScreen("liste");
-  void loadList();
 }
 
 // Systemets tilbage: fra skrivefladen eller Synkronisering til listen, ellers en mappe op.
@@ -102,6 +109,7 @@ window.addEventListener("popstate", (e: PopStateEvent) => {
 $("m-tilbage").addEventListener("click", () => history.back());
 $("m-op").addEventListener("click", () => history.back());
 $("m-synk-tilbage").addEventListener("click", () => history.back());
+$("m-word-tilbage").addEventListener("click", () => history.back());
 
 // --- listen ------------------------------------------------------------------------------------
 
@@ -536,14 +544,17 @@ function changed(): void {
   }
 }
 
-async function openText(path: string, focus = false): Promise<void> {
+/** `replace`: skærmen, man står på, byttes ud (Word-filen, der er gemt som tekst), så tilbage går
+ *  til listen og ikke til den. */
+async function openText(path: string, focus = false, replace = false): Promise<void> {
   try {
     const dto = await invoke<DocumentDto>("open_document", { path });
     session = DocumentSession.load(view, dto, changed);
     mobileLook();
     saved.textContent = "";
     showTitle();
-    history.pushState({ skriv: true }, "");
+    if (replace) history.replaceState({ skriv: true }, "");
+    else history.pushState({ skriv: true }, "");
     showScreen("skriv");
     if (focus) view.focus();
   } catch (e) {
@@ -774,10 +785,137 @@ function openSynk(): void {
 
 $("m-liste-mere").addEventListener("click", () =>
   openSheet([
+    ...(wordBridge() ? [{ label: tr("Åbn en Word-fil", "Open a Word file"), run: () => wordBridge()?.vaelg() }] : []),
     { label: tr("Synkronisering", "Sync"), run: openSynk },
     { label: tr("Synkronisér nu", "Sync now"), run: () => void invoke("synk_now") },
   ]),
 );
+
+// --- Word-filer (22/11) ------------------------------------------------------------------------
+// En .docx kommer fra en anden app: »Åbn med« eller »Del« fra mailen eller Filer, eller fra
+// filvælgeren i menuen (MainActivity.kt). Den vises som tekst, der kun kan læses, med redaktørens
+// rettelser og kommentarer, ligesom pc'ens import. »Gem som tekst« lægger en kopi i biblioteket.
+// Word-filen selv røres aldrig, og intet sendes ud af telefonen.
+
+type WordBridge = { hent(): string; vaelg(): void };
+type WordFile = { navn?: string; data?: string; fejl?: "stor" | "laes" };
+
+function wordBridge(): WordBridge | undefined {
+  return (window as unknown as { GodeTeksterWord?: WordBridge }).GodeTeksterWord;
+}
+
+const reader = new EditorView({ parent: $("m-word-tekst") });
+/** Word-filen, der vises: navnet og teksten som markdown, til »Gem som tekst«. */
+let word: { name: string; markdown: string } | null = null;
+let fetching = false;
+/** Beskeden om en Word-fil, der ikke kunne åbnes. Den lukkes, når den næste åbnes. */
+let wordBanner: number | null = null;
+
+function closeWord(): void {
+  if (!word) return;
+  word = null;
+  reader.setState(EditorState.create({ doc: "" }));
+}
+
+function wordName(name: string): string {
+  return name.replace(/\.docx$/i, "") || tr("Word-fil", "Word file");
+}
+
+/** Hent en Word-fil, Android har givet appen. Kaldes ved start, når appen kommer frem, og når
+ *  MainActivity siger til. Broen giver hver fil én gang. */
+async function fetchWord(): Promise<void> {
+  const bridge = wordBridge();
+  if (!bridge || fetching) return;
+  fetching = true;
+  try {
+    const raw = bridge.hent();
+    if (!raw) return;
+    const file = JSON.parse(raw) as WordFile;
+    if (file.fejl === "stor") throw new Error(tr("Word-filen er over 25 MB og kan ikke åbnes her.", "The Word file is over 25 MB and cannot be opened here."));
+    if (file.fejl || !file.data) throw new Error(tr("Telefonen gav ikke appen lov til at læse filen.", "The phone did not let the app read the file."));
+    const bin = atob(file.data);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    await showWord(file.navn ?? "", bytes.buffer);
+    if (wordBanner !== null) hideBanner(wordBanner);
+    wordBanner = null;
+  } catch (e) {
+    if (wordBanner !== null) hideBanner(wordBanner);
+    wordBanner = showBanner(tr(`Word-filen kunne ikke åbnes. ${errorText(e)}`, `The Word file could not be opened. ${errorText(e)}`));
+  } finally {
+    fetching = false;
+  }
+}
+
+async function showWord(name: string, bytes: ArrayBuffer): Promise<void> {
+  const { wordToMarkdown } = await import("./import/word.ts");
+  // Fejlen fra JSZip og mammoth er engelsk og teknisk (»Can't find end of central directory«).
+  const w = await wordToMarkdown(bytes, (old, next) => invoke("word_diff", { old, new: next })).catch(() => {
+    throw new Error(tr("Den er ikke en Word-fil (.docx), eller den er gået i stykker.", "It is not a Word file (.docx), or it is damaged."));
+  });
+  // En tekst, der står åben, gemmes og lukkes først, som ved Tilbage.
+  const replace = screens.liste.hidden;
+  await closeText();
+  word = { name: wordName(name), markdown: w.markdown };
+  reader.setState(
+    EditorState.create({
+      doc: w.markdown,
+      extensions: [baseExtensions(() => {}), EditorState.readOnly.of(true), EditorView.editable.of(false)],
+    }),
+  );
+  setMarkMode(reader, "skjul");
+  setAuthorshipVisible(reader, false);
+  setStyleCheck(reader, false);
+  $("m-word-titel").textContent = word.name;
+  const note = $("m-word-note");
+  note.textContent = wordNote(w.changes, w.comments, w.warnings.length);
+  note.hidden = false;
+  if (replace) history.replaceState({ word: true }, "");
+  else history.pushState({ word: true }, "");
+  showScreen("word");
+  reader.scrollDOM.scrollTop = 0;
+}
+
+function wordNote(changes: number, comments: number, lost: number): string {
+  const parts = [
+    changes ? tr(changes === 1 ? "1 rettelse" : `${changes} rettelser`, changes === 1 ? "1 tracked change" : `${changes} tracked changes`) : "",
+    comments ? tr(comments === 1 ? "1 kommentar" : `${comments} kommentarer`, comments === 1 ? "1 comment" : `${comments} comments`) : "",
+  ]
+    .filter(Boolean)
+    .join(tr(" og ", " and "));
+  const lines = [tr("Kan kun læses. Gem den som tekst, hvis du vil rette i den.", "Read only. Save it as a text if you want to edit it.")];
+  if (parts) lines.push(tr(`Filen har ${parts}.`, `The file has ${parts}.`));
+  if (changes) lines.push(tr("Slettet tekst er streget over, ny tekst er understreget.", "Deleted text is struck through, new text is underlined."));
+  if (lost)
+    lines.push(
+      tr(
+        `${lost} ting fra Word-filen kunne ikke komme med, for eksempel særlige typografier.`,
+        `${lost === 1 ? "1 thing" : `${lost} things`} from the Word file could not be included, such as special styles.`,
+      ),
+    );
+  return lines.join(" ");
+}
+
+/** En kopi som tekst i mappen, listen står i. Rettelser og kommentarer kommer med som på pc'en. */
+async function saveWord(): Promise<void> {
+  const current = word;
+  if (!current) return;
+  try {
+    const root = await libraryRoot();
+    const path = await invoke<string>("create_text", { dir: cwd ? `${root}/${cwd}` : root, name: current.name, text: current.markdown });
+    closeWord();
+    await openText(path, false, true);
+    void loadList();
+  } catch (e) {
+    showBanner(errorText(e));
+  }
+}
+
+$("m-word-mere").addEventListener("click", () => openSheet([{ label: tr("Gem som tekst", "Save as text"), run: () => void saveWord() }], word?.name));
+window.addEventListener("gt-word", () => void fetchWord());
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") void fetchWord();
+});
 
 $("m-skriv-mere").addEventListener("click", () =>
   openSheet([
@@ -856,3 +994,5 @@ installSynkNotices();
 
 await loadList();
 await invoke("app_ready").catch(() => {});
+// Appen blev startet med en Word-fil (»Åbn med« eller »Del«).
+void fetchWord();

@@ -54,10 +54,15 @@ body.mobil {
 }
 
 /* Skrivefladen: hele bredden, rolig margen, lidt større tekst end på pc'en. */
-#m-skriv #editor { flex: 1; min-height: 0; overflow: hidden; }
-#m-skriv #editor .cm-editor { height: 100%; }
+#m-skriv #editor, #m-word-tekst { flex: 1; min-height: 0; overflow: hidden; }
+#m-skriv #editor .cm-editor, #m-word-tekst .cm-editor { height: 100%; }
 #m-skriv #editor .cm-scroller { padding: 4px 20px 40vh; }
-#m-skriv #editor .cm-content { max-width: none; font-size: 18px; line-height: 1.6; }
+#m-word-tekst .cm-scroller { padding: 4px 20px 32px; }
+#m-skriv #editor .cm-content, #m-word-tekst .cm-content { max-width: none; font-size: 18px; line-height: 1.6; }
+/* Word-filen kan kun læses. Linjen øverst siger det, og hvad der er med af rettelser. */
+#m-word .m-bar { padding-left: 4px; }
+.m-word-note { flex: none; margin: 0 20px 8px; font-size: 14px; line-height: 1.4; color: var(--dæmpet); }
+.m-word-note[hidden] { display: none; }
 
 /* Værktøjslinjen over tastaturet. MainActivity polstrer for tastaturet, så bunden er over det. */
 .m-tools { flex: none; display: flex; justify-content: space-around; height: 48px; border-top: 1px solid var(--streg); background: var(--panel); }

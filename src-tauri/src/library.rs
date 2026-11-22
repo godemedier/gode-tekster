@@ -1333,9 +1333,75 @@ pub async fn create_import(app: AppHandle, source: String, text: String) -> Resu
     Ok(target.to_string_lossy().into_owned())
 }
 
+/// Et filnavn ud af et navn, en anden app har givet (telefonens Word-fil, 22/11): uden filtype og
+/// uden tegn, Windows forbyder, så kopien også kan synkes til pc'en. Tomt giver `None`.
+fn file_base(name: &str) -> Option<String> {
+    let stem = name
+        .trim()
+        .strip_suffix(".docx")
+        .or_else(|| name.trim().strip_suffix(".DOCX"))
+        .unwrap_or(name.trim());
+    let clean: String = stem
+        .chars()
+        .map(|c| {
+            if c.is_control() || matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') {
+                '-'
+            } else {
+                c
+            }
+        })
+        .take(80)
+        .collect();
+    let clean = clean
+        .trim()
+        .trim_end_matches(['.', ' '])
+        .trim_start_matches('.');
+    (!clean.is_empty()).then(|| clean.to_owned())
+}
+
+/// En tekst lavet af en Word-fil, der ikke ligger i et bibliotek (telefonen får den fra en anden
+/// app). Den kommer i `dir` med Word-filens navn, eller »Navn 2.md«, hvis det er taget.
+#[tauri::command]
+pub async fn create_text(
+    app: AppHandle,
+    dir: String,
+    name: String,
+    text: String,
+) -> Result<String, String> {
+    let d = PathBuf::from(&dir);
+    guard(&app, &d)?;
+    let base = file_base(&name).unwrap_or_else(|| t!("Fra Word", "From Word").to_owned());
+    let target = create_unique(&d, &base, ".md", text.as_bytes()).map_err(|e| {
+        t!(
+            format!("Teksten kunne ikke gemmes: {e}"),
+            format!("The text could not be saved: {e}")
+        )
+    })?;
+    Ok(target.to_string_lossy().into_owned())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn word_filens_navn_bliver_et_rent_filnavn() {
+        assert_eq!(
+            file_base("Rapport om 5:3.docx").as_deref(),
+            Some("Rapport om 5-3")
+        );
+        assert_eq!(
+            file_base("../../hemmelig.DOCX").as_deref(),
+            Some("-..-hemmelig")
+        );
+        assert_eq!(file_base("  Navn. .docx").as_deref(), Some("Navn"));
+        assert_eq!(file_base(".docx"), None);
+        assert_eq!(file_base("   "), None);
+        assert_eq!(
+            file_base(&"x".repeat(200)).map(|s| s.chars().count()),
+            Some(80)
+        );
+    }
 
     #[test]
     fn mappen_med_en_aaben_tekst_men_aldrig_drevet_eller_brugermappen() {

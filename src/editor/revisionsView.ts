@@ -204,7 +204,8 @@ export function revisionCount(state: EditorState): number {
 function bubble(state: EditorState): readonly Tooltip[] {
   const sel = state.selection.main;
   // Mens man foreslår, står markøren altid i et forslag, og boblen lå over linjen ovenfor (20/10).
-  if (!sel.empty || state.field(suggesting, false) || state.field(showRevisions, false) === false) return [];
+  // En tekst, der kun kan læses (telefonens Word-fil, 22/11), kan ikke godtage noget.
+  if (!sel.empty || state.readOnly || state.field(suggesting, false) || state.field(showRevisions, false) === false) return [];
   const r = scan(state.doc).revisions.find((x) => sel.head > x.from && sel.head < x.to);
   if (!r) return [];
   return [

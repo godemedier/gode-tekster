@@ -313,6 +313,7 @@ pub fn run() -> tauri::Result<()> {
             shutdown::flush_done,
             library::read_docx,
             library::create_import,
+            library::create_text,
             media::pick_image,
             media::save_image,
             watcher::watch_folder,
