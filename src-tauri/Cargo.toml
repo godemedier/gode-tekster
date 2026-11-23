@@ -1,6 +1,6 @@
 [package]
 name = "gode-tekster"
-version = "0.2.31"
+version = "0.2.32"
 description = "Gode Tekster: et skriveprogram fra Gode Medier"
 authors = ["Gode Medier"]
 license = "GPL-3.0-only"
@@ -39,7 +39,7 @@ notify = "8.2.0"
 notify-debouncer-full = "0.6.0"
 zstd = "0.14.3"
 dissimilar = "1.0.11"
-rusqlite = { version = "0.40.2", features = ["bundled"] }
+rusqlite = { version = "0.41.1", features = ["bundled"] }
 ureq = { version = "3.4.2", default-features = false, features = ["gzip"] }
 minisign-verify = "=0.2.5"
 base64 = "0.22.1"

@@ -47,3 +47,18 @@ reason = "zvariant_derive er uvedligeholdt, flyttet ind i zbus 6 (D-Bus, kun Lin
 id = "GHSA-qwgh-2vcv-g2f7"
 ignoreUntil = 2027-01-31
 reason = "block-buffer 0.10.4 kun i tauri-codegen (sha2), som bruges, mens programmet oversættes. Ikke i programmet."
+
+# 23/11-2026, ved udgivelsen af 0.2.32.
+# chrono er »unmaintained«, intet hul. Den kommer kun med via trash på Linux og macOS. Efterprøvet med
+# `cargo tree -i chrono --target x86_64-pc-windows-msvc` og `--target aarch64-linux-android` → "nothing to print".
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-04-01
+reason = "chrono er uvedligeholdt, kun via trash på Linux/macOS. Ikke i Windows- eller Android-bygget."
+
+# cookie 0.18.2 (via Tauri): private cookies kan genbruge en nonce efter fork(). Gode Tekster forker
+# ikke, og Windows har ingen fork. 0.18.3 kom samme dag som advarslen, så den får lov at ligge lidt.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0594"
+ignoreUntil = 2026-12-15
+reason = "cookie: kun programmer, der kalder fork(). Ikke Gode Tekster og ikke Windows. Opdatér til 0.18.3 inden datoen."
