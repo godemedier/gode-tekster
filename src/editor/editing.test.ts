@@ -119,3 +119,60 @@ test("Ctrl+I og Ctrl+B kender forskel på * og ** (fejljagt F1-B4, B5)", () => {
   assert.equal(apply("et **fedt** ord", toggleWrap("et **fedt** ord", 7, 13, "**")), "et **fedt o**rd");
   assert.equal(apply("et fe**dt ord**", toggleWrap("et fe**dt ord**", 3, 8, "**")), "et **fedt ord**");
 });
+
+test("Ctrl+B fjerner fed, også når der har samlet sig mange stjerner (23/11)", () => {
+  const S = "*".repeat(14);
+  const doc = `  - ${S}Nyhedsbrevene er kopier af forsiden.${S} Et kultur`;
+  const clean = "  - Nyhedsbrevene er kopier af forsiden. Et kultur";
+  const a = doc.indexOf("N");
+  const b = doc.indexOf(S, a);
+  assert.equal(apply(doc, toggleWrap(doc, a, b, "**")), clean, "teksten markeret");
+  assert.equal(apply(doc, toggleWrap(doc, a - 14, b + 14, "**")), clean, "stjernerne med i markeringen");
+  assert.equal(apply(doc, toggleWrap(doc, a + 3, a + 3, "**")), clean, "markøren i et ord");
+});
+
+test("Ctrl+B med markøren inde i en fed sætning slår hele sætningen fra (23/11)", () => {
+  const doc = "- **Nyhedsbrevene er kopier.** Et";
+  for (const at of [doc.indexOf("hed"), doc.indexOf("opier"), doc.indexOf(" er")]) {
+    const p = toggleWrap(doc, at, at, "**");
+    assert.equal(apply(doc, p), "- Nyhedsbrevene er kopier. Et");
+    assert.equal(p.selStart, at - 2, "markøren bliver i ordet");
+  }
+  // Fed og kursiv mister kun det fede.
+  assert.equal(apply("***a b***", toggleWrap("***a b***", 4, 4, "**")), "*a b*");
+});
+
+test("Ctrl+B på en del af en fed sætning slår kun den del fra (23/11)", () => {
+  const doc = "**a b c**";
+  const p = toggleWrap(doc, 4, 5, "**");
+  assert.equal(apply(doc, p), "**a** b **c**");
+  assert.equal(apply(doc, p).slice(p.selStart, p.selEnd), "b");
+});
+
+test("Ctrl+B på en markering med fede stykker gør det hele fedt én gang (23/11)", () => {
+  assert.equal(apply("a **b** c", toggleWrap("a **b** c", 0, 9, "**")), "**a b c**");
+  assert.equal(apply("- **a b.** c d", toggleWrap("- **a b.** c d", 0, 14, "**")), "- **a b. c d**");
+  assert.equal(apply("a *b* c", toggleWrap("a *b* c", 0, 7, "*")), "*a b c*");
+  // Kursiv inde i det, der bliver fedt, bliver stående.
+  assert.equal(apply("a *b* c", toggleWrap("a *b* c", 0, 7, "**")), "**a *b* c**");
+});
+
+test("Ctrl+B, når kun noget af det markerede er fedt (23/11)", () => {
+  // ⟦ og ⟧ er markeringen. Resultatet vises med markeringen efter trykket.
+  const press = (src: string, mark = "**") => {
+    const s = src.indexOf("⟦");
+    const e = src.indexOf("⟧") - 1;
+    const d = src.replace("⟦", "").replace("⟧", "");
+    const p = toggleWrap(d, s, e, mark);
+    const out = apply(d, p);
+    return out.slice(0, p.selStart) + "⟦" + out.slice(p.selStart, p.selEnd) + "⟧" + out.slice(p.selEnd);
+  };
+  assert.equal(press("⟦**a** og **b**⟧ c"), "**⟦a og b⟧** c");
+  assert.equal(press("**a ⟦b** og **c⟧ d**"), "**⟦a b og c d⟧**");
+  assert.equal(press("Alm ⟦tekst **fed⟧ del** slut"), "Alm **⟦tekst fed⟧ del** slut");
+  assert.equal(press("Alm **fed ⟦del** slut⟧ her"), "Alm **fed ⟦del slut⟧** her");
+  assert.equal(press("**⟦a⟧ b c**"), "⟦a⟧ **b c**");
+  assert.equal(press("**a b ⟦c⟧**"), "**a b** ⟦c⟧");
+  assert.equal(press("⟦- **a** b **c** d⟧"), "⟦- **a b c d**⟧");
+  assert.equal(press("⟦- **a** og **b**\n- c⟧"), "⟦- **a og b**\n- **c**⟧");
+});

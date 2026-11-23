@@ -2,12 +2,16 @@
 // og væk igen 350 ms efter, den forlader dem. Knappenålen eller Ctrl+W/Ctrl+E fastgør. Om et
 // panel er fastgjort, huskes i localStorage (et valg pr. maskine, ikke data). I Ro på (F11) er et
 // fastgjort panel løst: skjult fra start, men det kan hentes frem som de løse (6/10).
+// Kanten svarer først, når musen bliver der et øjeblik, og aldrig når musen kommer ind udefra
+// (23/11): med to vinduer side om side gled panelet frem, hver gang musen gik over til naboen.
 
 import { tr } from "../i18n.ts";
 
 export type Side = "left" | "right";
 
 const LEAVE_MS = 350;
+/** Så længe skal musen blive i kanten, før panelet kommer. Et strøg forbi tager under 100 ms. */
+const DWELL_MS = 180;
 
 function stored(side: Side): boolean {
   try {
@@ -29,18 +33,27 @@ export class Panel {
   private side: Side;
   private panel: HTMLElement;
   private timer: number | undefined;
+  private dwell: number | undefined;
   private pinButtons: HTMLButtonElement[] = [];
   private shown: (() => void)[] = [];
 
   constructor(side: Side, panel: HTMLElement, zone: HTMLElement) {
     this.side = side;
     this.panel = panel;
-    const enter = () => this.open();
     const leave = () => this.scheduleClose();
-    zone.addEventListener("mouseenter", enter);
-    panel.addEventListener("mouseenter", enter);
+    zone.addEventListener("mouseenter", (e) => {
+      // relatedTarget er null, når musen kommer ind i vinduet udefra, fx fra vinduet ved siden af.
+      // Så går den bare forbi. Vil man have panelet, går man et skridt ind og tilbage til kanten.
+      if (e.relatedTarget === null) return;
+      window.clearTimeout(this.dwell);
+      this.dwell = window.setTimeout(() => this.open(), this.visible ? 0 : DWELL_MS);
+    });
+    zone.addEventListener("mouseleave", () => {
+      window.clearTimeout(this.dwell);
+      leave();
+    });
+    panel.addEventListener("mouseenter", () => this.open());
     panel.addEventListener("mouseleave", leave);
-    zone.addEventListener("mouseleave", leave);
     this.setPinned(stored(side));
   }
 

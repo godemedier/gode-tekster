@@ -59,17 +59,27 @@ export function toggleWrap(text: string, selStart: number, selEnd: number, open:
   }
   const inner = text.slice(s, e);
   // Markeringen indeholder selv tegnene. For `*` skal løbet være ulige: `**ord**` er fed, ikke kursiv.
-  if (inner.length >= open.length + close.length && inner.startsWith(open) && inner.endsWith(close) && runFits(inner, 0, open, true) && runFits(inner, inner.length, close, false)) {
-    const rep = inner.slice(open.length, inner.length - close.length);
+  // Kun når de to løb i kanterne er ét par: `**a** og **b**` er to par, og der gav det `a** og **b` (23/11).
+  if (inner.length >= open.length + close.length && inner.startsWith(open) && inner.endsWith(close) && runFits(inner, 0, open, true) && runFits(inner, inner.length, close, false) && runsIn(inner, 0, inner.length, open).length <= 2) {
+    const a = runTake(inner, 0, open, true);
+    const b = runTake(inner, inner.length, close, false);
+    const rep = a + b <= inner.length ? inner.slice(a, inner.length - b) : "";
     return { start: s, end: e, replacement: rep, selStart: s, selEnd: s + rep.length };
   }
   // Tegnene står lige uden om markeringen. Ctrl+I på et fedt ord gav kursiv i stedet for fed og kursiv (F1-B4).
   if (s - open.length >= 0 && text.slice(s - open.length, s) === open && text.slice(e, e + close.length) === close && runFits(text, s, open, false) && runFits(text, e, close, true)) {
-    return { start: s - open.length, end: e + close.length, replacement: inner, selStart: s - open.length, selEnd: s - open.length + inner.length };
+    const a = runTake(text, s, open, false);
+    const b = runTake(text, e, close, true);
+    return { start: s - a, end: e + b, replacement: inner, selStart: s - a, selEnd: s - a + inner.length };
   }
   // Markeringen skærer et par over (»**fe⟦dt** o⟧rd«): parret udvides til hele markeringen (F1-B5).
   const across = acrossPair(text, s, e, open, close);
   if (across) return across;
+  const inside = enclosingPair(text, s, e, open, close, selStart === selEnd ? selStart : null);
+  if (inside) return inside;
+  // Begynder eller slutter markeringen inde i et par, hvis andet løb er i markeringen, kommer hele
+  // parret med, og det hele bliver ét par: »**a ⟦b** og **c⟧ d**« giver `**a b og c d**` (23/11).
+  if (selStart !== selEnd) ({ start: s, end: e } = widenToPairs(text, s, e, open));
   // Mellemrum i kanten af markeringen bliver uden for tegnene. `~~tekst ~~` er ikke gennemstregning
   // i markdown, og en markering med dobbeltklik eller Shift+Ctrl+→ tager tit mellemrummet med (7/10).
   const lead = inner.length - inner.trimStart().length;
@@ -78,7 +88,7 @@ export function toggleWrap(text: string, selStart: number, selEnd: number, open:
     s += lead;
     e -= trail;
   }
-  const word = text.slice(s, e);
+  const word = dropPairs(text.slice(s, e), open, close);
   const rep = open + word + close;
   return { start: s, end: e, replacement: rep, selStart: s + open.length, selEnd: s + open.length + word.length };
 }
@@ -91,15 +101,120 @@ function runLength(text: string, pos: number, ch: string, forward: boolean): num
   return n;
 }
 
+const repeated = (mark: string) => [...mark].every((c) => c === mark[0]);
+
 /**
- * Passer tegnløbet ved `pos` til tegnene? `*` (kursiv) kun i et løb på 1 eller 3, `**` i et løb på 2
- * eller 3. Tegn, der ikke er gentagelser af ét tegn (`<u>`), passer altid.
+ * Passer et løb på `n` ens tegn til tegnene? `*` (kursiv) kun i et ulige løb, `**` i et løb på 2
+ * eller flere. Fire eller flere er ikke markdown, der giver mening, men rester af gentagne tryk
+ * (23/11: 14 stjerner på hver side, som Ctrl+B ikke kunne fjerne). De tæller som fed.
  */
+const fits = (n: number, mark: string) => (mark.length === 1 ? n % 2 === 1 : n >= mark.length);
+
+/** Passer tegnløbet ved `pos` til tegnene? Tegn, der ikke er gentagelser af ét tegn (`<u>`), passer altid. */
 function runFits(text: string, pos: number, mark: string, forward: boolean): boolean {
-  const ch = mark[0];
-  if (![...mark].every((c) => c === ch)) return true;
-  const n = runLength(text, pos, ch, forward);
-  return mark.length === 1 ? n % 2 === 1 : n >= mark.length && n <= mark.length + 1;
+  return !repeated(mark) || fits(runLength(text, pos, mark[0], forward), mark);
+}
+
+/** Antal tegn, der skal væk, når tegnene slås fra: selve tegnene, eller hele løbet, hvis det er en rest. */
+function take(n: number, mark: string): number {
+  return mark.length > 1 && n > mark.length + 1 ? n : mark.length;
+}
+
+function runTake(text: string, pos: number, mark: string, forward: boolean): number {
+  return repeated(mark) ? take(runLength(text, pos, mark[0], forward), mark) : mark.length;
+}
+
+type Run = { at: number; n: number };
+
+/** Løbene mellem `from` og `to`, der passer til tegnene. Tom for tegn som `<u>`. */
+function runsIn(text: string, from: number, to: number, mark: string): Run[] {
+  const runs: Run[] = [];
+  if (!repeated(mark)) return runs;
+  for (let i = from; i < to; ) {
+    if (text[i] !== mark[0]) {
+      i++;
+      continue;
+    }
+    const n = runLength(text, i, mark[0], true);
+    if (fits(n, mark)) runs.push({ at: i, n });
+    i += n;
+  }
+  return runs;
+}
+
+/** Løbene på linjen med markeringen, som parres to og to fra venstre. Listetegnet tæller ikke. */
+function lineRuns(text: string, s: number, e: number, mark: string): Run[] {
+  const ls = s === 0 ? 0 : text.lastIndexOf("\n", s - 1) + 1;
+  const nl = text.indexOf("\n", e);
+  const le = nl === -1 ? text.length : nl;
+  return runsIn(text, ls + LINE_PREFIX.exec(text.slice(ls, le))![0].length, le, mark);
+}
+
+/** Markeringen udvidet til hele par, den begynder eller slutter inde i, når parrets andet løb er i markeringen. */
+function widenToPairs(text: string, s: number, e: number, mark: string): { start: number; end: number } {
+  let start = s;
+  let end = e;
+  const runs = lineRuns(text, s, e, mark);
+  for (let k = 0; k + 1 < runs.length; k += 2) {
+    const o = runs[k];
+    const c = runs[k + 1];
+    if (o.at + o.n <= s && s < c.at && c.at + c.n <= e) start = o.at;
+    if (s <= o.at && o.at + o.n <= e && e <= c.at) end = c.at + c.n;
+  }
+  return { start, end };
+}
+
+/**
+ * Par, der står helt inde i det, der skal have tegnene, fjernes først: Ctrl+B på »a **b** c« giver
+ * `**a b c**`, som i Word, og ikke `**a **b** c**`, der viser stjernerne (23/11). Et ulige antal
+ * løb er ikke par, og så røres intet.
+ */
+function dropPairs(inner: string, open: string, close: string): string {
+  if (open !== close) return inner;
+  const runs = runsIn(inner, 0, inner.length, open);
+  if (runs.length === 0 || runs.length % 2 === 1) return inner;
+  let out = "";
+  let from = 0;
+  for (const r of runs) {
+    out += inner.slice(from, r.at) + open[0].repeat(r.n - take(r.n, open));
+    from = r.at + r.n;
+  }
+  return out + inner.slice(from);
+}
+
+/**
+ * Markeringen eller markøren står inde i et par på linjen uden at røre tegnene. En markør slår hele
+ * parret fra. En markering slår kun sig selv fra, og resten af parret får nye tegn: fed »a b c« med
+ * »b« markeret giver `**a** b **c**`. Før kom et nyt par om ordet inde i det fede, `****a** b c**`,
+ * og hvert tryk mere gav to stjerner til (23/11). `cursor`: markørens plads, hvis intet er markeret.
+ */
+function enclosingPair(text: string, s: number, e: number, open: string, close: string, cursor: number | null): EditPlan | null {
+  if (open !== close || !repeated(open)) return null;
+  const runs = lineRuns(text, s, e, open);
+  for (let k = 0; k + 1 < runs.length; k += 2) {
+    const o = runs[k];
+    const c = runs[k + 1];
+    if (o.at + o.n > s || e > c.at) continue;
+    // Tegnene tages fra løbenes inderside, så `***a***` uden fed bliver `*a*`.
+    const a = take(o.n, open);
+    const b = take(c.n, close);
+    const from = o.at + o.n - a;
+    const to = c.at + b;
+    if (cursor !== null) {
+      return { start: from, end: to, replacement: text.slice(o.at + o.n, c.at), selStart: cursor - a, selEnd: cursor - a };
+    }
+    const left = text.slice(o.at + o.n, s);
+    const mid = text.slice(s, e);
+    const right = text.slice(e, c.at);
+    // Mellemrum bliver uden for de nye tegn: `**a **` er ikke fed i markdown.
+    const l = left.trimEnd();
+    const r = right.trimStart();
+    const newLeft = l ? open + l + close + left.slice(l.length) : left;
+    const newRight = r ? right.slice(0, right.length - r.length) + open + r + close : right;
+    const selStart = from + newLeft.length;
+    return { start: from, end: to, replacement: newLeft + mid + newRight, selStart, selEnd: selStart + mid.length };
+  }
+  return null;
 }
 
 /**
@@ -168,7 +283,7 @@ function toggleWrapLines(text: string, selStart: number, selEnd: number, open: s
       b -= seg.length - seg.trimEnd().length;
       const inner = line.slice(a, b);
       const wrapped =
-        inner.length >= open.length + close.length && inner.startsWith(open) && inner.endsWith(close)
+        inner.length >= open.length + close.length && inner.startsWith(open) && inner.endsWith(close) && runsIn(inner, 0, inner.length, open).length <= 2
           ? "inde"
           : line.slice(a - open.length, a) === open && a - open.length >= cs && line.slice(b, b + close.length) === close
             ? "ude"
@@ -186,7 +301,7 @@ function toggleWrapLines(text: string, selStart: number, selEnd: number, open: s
       if (remove && p.wrapped === "inde") return p.line.slice(0, p.a) + inner.slice(open.length, inner.length - close.length) + p.line.slice(p.b);
       if (remove) return p.line.slice(0, p.a - open.length) + inner + p.line.slice(p.b + close.length);
       if (p.wrapped) return p.line;
-      return p.line.slice(0, p.a) + open + inner + close + p.line.slice(p.b);
+      return p.line.slice(0, p.a) + open + dropPairs(inner, open, close) + close + p.line.slice(p.b);
     })
     .join("\n");
   return { start: ls, end: le, replacement: rep, selStart: ls, selEnd: ls + rep.length };

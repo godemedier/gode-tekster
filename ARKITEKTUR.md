@@ -343,6 +343,9 @@ Afløser skrift og farver i ADR-0012. Valgt på et designlærred (»A2«).
 musen (ca. 240 ms, blød kurve, 350 ms pause før de glider væk igen). Ctrl+E og Ctrl+W
 fastgør og frigør, og det gør knappenålen nederst i panelet også. Fastgjort-tilstanden huskes.
 Kanten, der får et panel frem, er 56 px bred (18 px krævede, at musen gik for langt ud).
+*Præcisering 23/11-2026:* med to vinduer side om side gled panelet frem, hver gang musen gik over
+til naboen. Nu skal musen blive 180 ms i kanten, og kommer den ind i vinduet udefra, svarer kanten
+slet ikke, før musen har været inde i vinduet (`panels.ts`).
 Citat: variant A (klassisk streg, afløste variant 3 samme dag). Logo: variant C, app-ikonerne genereres med `npx tauri icon assets/logo/gode-tekster-1024.png`.
 
 **Alternativ der tabte:** »B · Redaktion« (arket og margenen, for meget på skærmen) og »C · Mørkerum«
