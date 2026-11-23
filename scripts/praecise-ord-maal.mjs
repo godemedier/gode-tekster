@@ -47,6 +47,8 @@ function rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+const shown = (w) => (w.inflected ? w.text : `(${w.text}, ret selv)`);
+
 /** Et kort, stabilt id for en stikprøve: opslagsord og sætning. */
 function hash(s) {
   let h = 2166136261;
@@ -79,7 +81,8 @@ for (const text of articles) {
       strong: o.strong,
       sentence: `${text.slice(start, o.from)}[[${text.slice(o.from, o.to)}]]${text.slice(o.to, end)}`.replace(/\s+/g, " ").trim(),
       q: s.q,
-      suggestions: [...(s.stronger.length ? [`I ét ord: ${s.stronger.map((w) => w.text).join(", ")}`] : []), ...s.senses.map((x) => `${x.label}: ${x.words.map((w) => w.text).join(", ")}`)],
+      // Forslag, der vises stiplet (»ret selv«: grundform eller andet køn), står i parentes, som i fanen.
+      suggestions: [...(s.stronger.length ? [`I ét ord: ${s.stronger.map(shown).join(", ")}`] : []), ...s.senses.map((x) => `${x.label}: ${x.words.map(shown).join(", ")}`)],
     });
     perHead.set(h, list);
   }

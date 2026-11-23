@@ -374,6 +374,8 @@ export function suggestionsFor(text: string, occ: Occurrence, data: PreciseData)
   const passive = h.p === "v" && SLOTS.v[slot].includes(".pass");
   const make = (lemma: string) => {
     if (passive && lemma.includes(" ")) return { text: lemma, inflected: false };
+    // »har oplevet« → »har blevet udsat for« er forkert: hjælpeudsagnsordet skal skiftes.
+    if (h.p === "v" && SLOTS.v[slot].startsWith("vb.perf.part") && /^(blive|være) /.test(lemma)) return { text: lemma, inflected: false };
     const reflexive = / sig(?= |$)/.test(lemma);
     if (reflexive && inverted) return { text: lemma, inflected: false };
     const s = inflect(data, lemma, h.p, slot);

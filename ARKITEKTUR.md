@@ -1558,8 +1558,12 @@ præcist sprog, ikke finere ord. Skribenten skal selv styre: programmet markerer
 **Målt** (`scripts/praecise-ord-maal.mjs`, 5.988 redigerede fagbladsartikler, 3,8 mio. ord, 12
 stikprøver pr. opslagsord vurderet af agenter som redaktør): runde 1 gav 25 % nyttige fund. Efter
 rettelser i koden og en ny kuratering gav friske stikprøver 50 % nyttige, 66 % på det, der nu er
-niveau 1, og et forslag passede i 82 % af de nyttige fund. Listen er derefter skåret efter de samme
-stikprøver (»Få« omkring 71 %, et optimistisk tal). Fund pr. 1.000 ord: Få 4,2, Flere 5,3, Alle 18,3.
+niveau 1, og et forslag passede i 82 % af de nyttige fund. Listen blev skåret efter de tal, og en
+tredje måling på nye stikprøver (557, uden rettelser imellem) gav det ærlige tal: Få 64 %, Flere 59 %,
+forstærker + tillægsord 73 %, og et forslag passede i 86 % af de nyttige fund. Det er under de 70 %,
+ADR-0051 kræver for stiltjekkets standardregler, men afsnittet er slået fra, til skribenten selv tænder
+det, og redigerede artikler har færre brede ord end et udkast. Fund pr. 1.000 ord: Få 4,2, Flere 5,3,
+Alle 18,3.
 **Ikke valgt:** synonymer alene (de er på samme niveau og gør sproget finere, ikke mere præcist;
 underbegreber er oftest det præcise), en sprogmodel (teksten skal blive på pc'en, og forslagene
 skal være til stede uden net), DSL's frekvensliste og DDO (DSL Åben Licens har en
