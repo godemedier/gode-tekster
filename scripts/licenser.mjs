@@ -182,6 +182,7 @@ for (const [name, file] of [
   text += `\n${"-".repeat(78)}\n${name} (SIL Open Font License 1.1)\n${"-".repeat(78)}\n\n${readFileSync(join(assets, "fonts", file), "utf8").replace(/\r\n/g, "\n").trim()}\n`;
 }
 text += `\n${"-".repeat(78)}\nOrdklasser (ordklasser.json)\n${"-".repeat(78)}\n\n${readFileSync(join(assets, "LICENSE-ordklasser.md"), "utf8").replace(/\r\n/g, "\n").trim()}\n`;
+text += `\n${"-".repeat(78)}\nPræcise ord (praecise-ord.json)\n${"-".repeat(78)}\n\n${readFileSync(join(assets, "LICENSE-praecise-ord.md"), "utf8").replace(/\r\n/g, "\n").trim()}\n`;
 text += `\n${"-".repeat(78)}\nIkoner fra Lucide (lucide.dev): tandhjul og taleboble (ISC)\n${"-".repeat(78)}\n
 ISC License
 

@@ -1072,6 +1072,41 @@ export async function runScenario(name: string, view: EditorView, path: string |
     await say(`input-fanen: ${document.querySelectorAll(".cl-item").length} fund, ${document.querySelectorAll(".cl-claim").length} påstande`);
     await pause(4000);
     await say("færdig-input-fanen");
+  } else if (name === "praecis") {
+    // Præcise ord (ADR-0073) i fanen Sprog, kun i hukommelsen (testen deler brugerens
+    // indstillingsfil). Skærmbillederne tages udefra ved »klar-1«, »klar-2« og »klar-3«.
+    Object.assign(settings(), { preciseWords: true, preciseLevel: 1, preciseIgnore: [] });
+    const p = await import("./editor/praecis.ts");
+    p.setPrecise(view, true, 1, []);
+    window.dispatchEvent(new CustomEvent("gt-test-tab", { detail: "sprog" }));
+    await pause(2500);
+    const list = p.preciseList(view.state);
+    await say(`praecis: ${list.length} fund, ${view.contentDOM.querySelectorAll(".gt-praecis").length} i synsfeltet`);
+    p.jumpPrecise(view, 0);
+    await pause(800);
+    const chips = () => document.querySelectorAll('.rp-body[data-tab="sprog"] .lp-spell .lp-chip').length;
+    await say(`praecis-kort: ${document.querySelectorAll(".lp-praecis-word").length} kort, ${chips()} forslag, »${document.querySelector(".lp-praecis-q")?.textContent ?? ""}«`);
+    await say("klar-1");
+    await pause(5000);
+    const strong = list.find((o) => o.strong);
+    if (strong) view.dispatch({ selection: { anchor: strong.from, head: strong.to }, scrollIntoView: true });
+    await pause(800);
+    await say(`praecis-staerk: ${strong ? view.state.sliceDoc(strong.from, strong.to) : "intet"}, ${chips()} forslag`);
+    await say("klar-2");
+    await pause(5000);
+    // Et forslag sættes ind, og kortet går videre til næste fund.
+    const before = view.state.doc.length;
+    document.querySelector<HTMLButtonElement>('.rp-body[data-tab="sprog"] .lp-spell .lp-chip')?.click();
+    await pause(1200);
+    await say(`praecis-indsat: teksten ændret ${view.state.doc.length !== before ? "ja" : "NEJ"}, markøren i et nyt fund ${p.preciseAt(view.state, view.state.selection.main.head) ? "ja" : "nej"}`);
+    Object.assign(settings(), { preciseLevel: 2 });
+    p.setPrecise(view, true, 2, []);
+    window.dispatchEvent(new Event("gt-praecis"));
+    await pause(1500);
+    await say(`praecis-flere: ${p.preciseList(view.state).length} fund`);
+    await say("klar-3");
+    await pause(5000);
+    await say("færdig-praecis");
   } else if (name === "kilder-fanen") {
     // Fodnoterne, der er kilder (21/10), i fanen Kilder. Skærmbilledet tages udefra.
     window.dispatchEvent(new CustomEvent("gt-test-tab", { detail: "kilder" }));

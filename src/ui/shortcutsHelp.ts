@@ -3,12 +3,13 @@
 
 import { isEnglish, tr } from "../i18n.ts";
 
-// F7 og Shift+F7 (stiltjek og ordklasser) bygger på danske ordlister og findes kun på dansk.
+// F7, Shift+F7 og Alt+F7 (stiltjek, ordklasser og præcise ord) bygger på danske ordlister og findes kun på dansk.
 const LANGUAGE_TOOLS: [string, string][] = isEnglish()
   ? []
   : [
       ["F7", "Stiltjek til og fra"],
       ["Shift+F7", "Ordklasser i farver til og fra"],
+      ["Alt+F7", "Præcise ord til og fra"],
     ];
 
 export const GROUPS: [string, [string, string][]][] = [

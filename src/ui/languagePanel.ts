@@ -9,6 +9,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { settings, updateSettings, type Settings } from "../settings.ts";
 import { errorText, showBanner } from "./banner.ts";
 import { currentDensity, currentFlags, currentLix, categoryOf, mask, type Flag } from "../editor/styleCheck.ts";
+import { applyPrecise, jumpPrecise, preciseAt, preciseHead, preciseList, preciseReady, preciseSuggestions, skipPrecise, type Occurrence } from "../editor/praecis.ts";
 
 type SpellError = { from: number; to: number; word: string; suggestions: string[] };
 import { wordClassCounts, type WordClass } from "../editor/wordclasses.ts";
@@ -56,7 +57,8 @@ export class LanguagePanel {
     if (textLang === "da") {
       sections.push(
         this.section("Ordklasser i farver", "Shift+F7", s.wordClasses, (v) => this.set({ wordClasses: v }), () => this.wordClasses()),
-        this.section("Stiltjek", "F7", s.styleCheck, (v) => this.set({ styleCheck: v }), () => this.styleCheck())
+        this.section("Stiltjek", "F7", s.styleCheck, (v) => this.set({ styleCheck: v }), () => this.styleCheck()),
+        this.section("Præcise ord", "Alt+F7", s.preciseWords ?? false, (v) => this.set({ preciseWords: v }), () => this.precise()),
       );
     }
     
@@ -372,6 +374,146 @@ export class LanguagePanel {
     }
     if (!flags.length && !lix) out.push(hint("Stiltjekket læser teksten …"));
     return out;
+  }
+
+  // --- præcise ord (ADR-0073) ------------------------------------------------------------------
+  // Brede ord som »glad«, »lave« og »ting«. Ét fund ad gangen, som stavningen: ordet, et spørgsmål,
+  // der skubber mod det præcise, og forslag i samme bøjning. Intet rettes uden et klik.
+
+  private precise(): HTMLElement[] {
+    const s = settings();
+    const state = this.view.state;
+    const list = preciseList(state);
+    const out: HTMLElement[] = [];
+
+    const row = document.createElement("div");
+    row.className = "lp-legend";
+    const sample = document.createElement("span");
+    sample.className = "lp-sample gt-praecis";
+    sample.textContent = "Brede ord";
+    sample.title = "Almindelige ord, hvor et mere præcist ord eller en konkret beskrivelse ofte siger mere";
+    const n = document.createElement("span");
+    n.className = "lp-count";
+    n.textContent = preciseReady() ? String(list.length) : "";
+    row.append(sample, n);
+    if (list.length) row.append(this.link("Næste", "Gå til næste brede ord", () => this.nextPrecise()));
+    out.push(row);
+
+    // Få: de ord, der oftest var værd at se på i målingen, og ord, der går igen i afsnittet. Flere: også
+    // dem, der var det cirka hver anden gang. Alle: også de almindeligste ord (glad, god, gå, ting), der
+    // sjældent var det i redigerede artikler, men kan være det i egne udkast og fortællinger.
+    const levels = document.createElement("div");
+    levels.className = "lp-praecis-levels";
+    for (const [lvl, name, what] of [
+      [1, "Få", "De ord, der oftest er værd at se på, og ord der går igen i samme afsnit"],
+      [2, "Flere", "Også ord, der er værd at se på cirka hver anden gang"],
+      [3, "Alle", "Også de almindeligste ord som glad, god, gå og ting. Mange markeringer"],
+    ] as const) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lp-chip";
+      b.textContent = name;
+      b.title = what;
+      b.setAttribute("aria-pressed", String((s.preciseLevel ?? 1) === lvl));
+      b.addEventListener("click", () => this.set({ preciseLevel: lvl }));
+      levels.append(b);
+    }
+    out.push(levels);
+
+    const occ = preciseAt(state, state.selection.main.head);
+    if (occ) out.push(this.preciseCard(occ, list));
+    else if (!preciseReady()) out.push(hint("Læser teksten …"));
+    else if (list.length) out.push(hint("Klik på et ord med grøn streg, eller tryk Næste."));
+    else out.push(hint("Ingen brede ord fra listen i teksten."));
+
+    const ignored = s.preciseIgnore ?? [];
+    if (ignored.length) {
+      const p = hint(`Fint hos dig: ${ignored.join(", ")}. `);
+      p.append(this.link("Vis dem igen", "Markér også disse ord igen", () => this.set({ preciseIgnore: [] })));
+      out.push(p);
+    }
+    return out;
+  }
+
+  private preciseCard(occ: Occurrence, list: Occurrence[]): HTMLElement {
+    const sug = preciseSuggestions(this.view.state, occ);
+    const box = document.createElement("div");
+    box.className = "lp-spell";
+    const word = document.createElement("p");
+    word.className = "lp-praecis-word";
+    word.textContent = sug?.word ?? this.view.state.sliceDoc(occ.from, occ.to);
+    if (occ.inParagraph >= 2) {
+      const c = document.createElement("span");
+      c.className = "lp-count";
+      c.textContent = `${occ.inParagraph} gange i afsnittet`;
+      word.append(c);
+    }
+    box.append(word);
+    if (sug) {
+      const q = document.createElement("p");
+      q.className = "lp-praecis-q";
+      q.textContent = sug.q;
+      box.append(q);
+      const group = (label: string, words: { text: string; inflected: boolean }[]) => {
+        if (!words.length) return;
+        const l = document.createElement("p");
+        l.className = "lp-praecis-sense";
+        l.textContent = label;
+        const chips = document.createElement("div");
+        chips.className = "lp-spell-options";
+        for (const w of words) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = w.inflected ? "lp-chip" : "lp-chip lp-chip-base";
+          b.textContent = w.text;
+          b.title = w.inflected ? `Skriv »${w.text}«` : `Skriv »${w.text}« i grundform, og ret selv bøjningen`;
+          b.addEventListener("click", () => {
+            // Står ordet der ikke længere, tegnes kortet om i stedet.
+            if (applyPrecise(this.view, occ, w.text)) this.nextPrecise();
+            else this.refresh();
+          });
+          chips.append(b);
+        }
+        box.append(l, chips);
+      };
+      group("I ét ord", sug.stronger);
+      for (const sense of sug.senses) group(sense.label, sense.words);
+    }
+    const tools = document.createElement("div");
+    tools.className = "lp-spell-tools";
+    tools.append(
+      this.link("Næste", "Gå til næste brede ord", () => this.nextPrecise()),
+      this.link("Spring over", "Lad ordet stå her", () => {
+        skipPrecise(this.view, occ);
+        this.nextPrecise(occ.to);
+      }),
+      this.link("Fint hos mig", `Markér ikke »${preciseHead(occ)}« igen`, () => {
+        const head = preciseHead(occ);
+        this.set({ preciseIgnore: [...new Set([...(settings().preciseIgnore ?? []), head])] });
+        this.view.focus();
+      }),
+    );
+    box.append(tools);
+    if (list.length > 1) {
+      const left = list.filter((o) => o.from > occ.from).length;
+      box.append(hint(left ? `${left} brede ord længere nede.` : "Det sidste brede ord. Næste starter forfra."));
+    }
+    return box;
+  }
+
+  private nextPrecise(after = this.view.state.selection.main.head): void {
+    jumpPrecise(this.view, after);
+    this.view.focus();
+  }
+
+  private link(label: string, title: string, run: () => void): HTMLButtonElement {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "rp-link";
+    b.textContent = label;
+    b.title = title;
+    b.addEventListener("click", run);
+    return b;
   }
 
   /** Næste fund efter markøren, ellers det første. */

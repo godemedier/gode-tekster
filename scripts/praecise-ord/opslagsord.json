@@ -1,0 +1,7769 @@
+{
+  "god": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er godt ved det? Sig, hvad det gør eller kan.",
+    "senses": [
+      {
+        "label": "om kvalitet",
+        "words": [
+          "solid",
+          "grundig",
+          "gennemarbejdet",
+          "velfungerende",
+          "holdbar",
+          "overbevisende",
+          "brugbar",
+          "effektiv",
+          "stærk",
+          "fremragende"
+        ]
+      },
+      {
+        "label": "om løn og vilkår",
+        "words": [
+          "høj",
+          "ordentlig",
+          "rimelig",
+          "attraktiv",
+          "gunstig",
+          "generøs",
+          "fordelagtig",
+          "tryg"
+        ]
+      },
+      {
+        "label": "dygtig til",
+        "after": [
+          "til"
+        ],
+        "words": [
+          "dygtig",
+          "skarp",
+          "sikker",
+          "øvet",
+          "erfaren",
+          "kompetent",
+          "flink"
+        ]
+      },
+      {
+        "label": "om mulighed",
+        "after": [
+          "mulighed",
+          "muligheder",
+          "chance"
+        ],
+        "words": [
+          "oplagt",
+          "reel",
+          "realistisk",
+          "lovende",
+          "sjælden",
+          "enestående",
+          "værdifuld"
+        ]
+      }
+    ],
+    "stronger": [
+      "fremragende",
+      "glimrende",
+      "suveræn",
+      "førsteklasses"
+    ],
+    "skip": [
+      "gode råd",
+      "~ råd",
+      "~ tid",
+      "i ~ tid",
+      "godt nok",
+      "~ nok",
+      "kan godt",
+      "kunne godt",
+      "må godt",
+      "vil godt",
+      "ville godt",
+      "tør godt",
+      "godt og vel",
+      "godt og ondt",
+      "have det godt",
+      "har det godt",
+      "havde det godt",
+      "~ morgen",
+      "~ dag",
+      "~ aften",
+      "~ weekend",
+      "~ jul",
+      "godt nytår",
+      "~ fornøjelse",
+      "~ arbejdslyst",
+      "~ bedring",
+      "~ stil",
+      "~ tone",
+      "~ tro",
+      "~ grund",
+      "gode grunde",
+      "af gode grunde",
+      "~ eksempel",
+      "godt i gang",
+      "godt gang i",
+      "det gode ved",
+      "læg godt mærke",
+      "lægge godt mærke",
+      "~ mening",
+      "~ arbejdsmiljø",
+      "~ ledelse",
+      "~ praksis",
+      "~ skik",
+      "~ vilje",
+      "~ smag",
+      "~ samvittighed",
+      "~ orden",
+      "~ humør",
+      "~ jord",
+      "~ takter",
+      "~ intentioner",
+      "~ venner",
+      "så godt som",
+      "lige så godt",
+      "godt det samme",
+      "gøre godt",
+      "gør godt",
+      "nyde godt af",
+      "~ nyt",
+      "godt hjulpet",
+      "godt klædt på",
+      "~ for",
+      "et ~ stykke",
+      "går ~",
+      "gik ~",
+      "gået ~",
+      "gå ~",
+      "fungerer ~",
+      "fungere ~",
+      "fungerede ~",
+      "passer ~",
+      "passe ~",
+      "svarer ~ til",
+      "svare ~ til",
+      "~ lide",
+      "ser ~ ud",
+      "se ~ ud",
+      "så ~ ud",
+      "have det ~",
+      "har det ~",
+      "havde det ~",
+      "trives ~",
+      "trivedes ~"
+    ],
+    "note": "kwic 75 (40 god/gode, 35 godt): 31 nyttige. »godt« er oftest adverbium (kan godt, godt nok, godt 100) og står i skip. Uden faste udtryk og citater cirka 60 %. Fravalgt fra DanNet: høj/svag/kongelig (forkerte underbegreber), fin/flot/dejlig/super (selv opslagsord). R2: stronger renset (enestående ud, suveræn ind). Skip for »går/fungerer/passer/ser meget godt ud« og »have det rigtig godt«. »~ idé« ude af skip, så »rigtig god idé« får »glimrende idé«.",
+    "maalt": "1/12, runde 2: 4/12"
+  },
+  "dårlig": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad er dårligt? Sig, hvad der mangler eller går galt.",
+    "senses": [
+      {
+        "label": "om kvalitet",
+        "words": [
+          "ringe",
+          "mangelfuld",
+          "svag",
+          "sjusket",
+          "elendig",
+          "middelmådig",
+          "kritisabel",
+          "utilstrækkelig",
+          "uholdbar"
+        ]
+      },
+      {
+        "label": "om vilkår og økonomi",
+        "words": [
+          "ringe",
+          "kummerlig",
+          "anstrengt",
+          "lav",
+          "belastende",
+          "utryg",
+          "presset"
+        ]
+      },
+      {
+        "label": "om helbred",
+        "words": [
+          "syg",
+          "svækket",
+          "skrøbelig",
+          "utilpas",
+          "nedslidt",
+          "sløj",
+          "svag"
+        ]
+      }
+    ],
+    "stronger": [
+      "elendig",
+      "katastrofal",
+      "skandaløs",
+      "kritisabel"
+    ],
+    "skip": [
+      "~ samvittighed",
+      "~ ledelse",
+      "~ tegn",
+      "~ vaner",
+      "~ råd",
+      "gode og dårlige",
+      "~ tider",
+      "ikke dårligt",
+      "~ taber",
+      "~ ånde",
+      "~ ry",
+      "~ karma",
+      "~ smag i munden",
+      "have det dårligt",
+      "har det dårligt",
+      "have det ~",
+      "har det ~",
+      "havde det ~",
+      "passer ~",
+      "passe ~",
+      "harmonerer ~",
+      "harmonere ~",
+      "hænger ~ sammen"
+    ],
+    "note": "kwic 40: 20 nyttige. »dårligt arbejdsmiljø« og »dårlig ledelse« er faste begreber i fagbladene og står i skip. Fravalgt: slet (gammeldags), værst/værre (gradbøjning), negativ (selv opslagsord), usel og miserabel (meget sjældne). R2: kwic forstærker 30/70: »rigtig dårlig idé« er hyppigst, så »~ idé« er ude af skip (elendig idé). Skip for »have det rigtig dårligt« og »passer meget dårligt med«.",
+    "maalt": "2/12, runde 2: 9/12"
+  },
+  "flot": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvad er flot? Giv tallet, eller vis det læseren skal se.",
+    "senses": [
+      {
+        "label": "om tal og resultater",
+        "words": [
+          "høj",
+          "stor",
+          "solid",
+          "markant",
+          "stærk",
+          "overbevisende",
+          "klar",
+          "rekordhøj"
+        ]
+      },
+      {
+        "label": "om indsats og arbejde",
+        "words": [
+          "grundig",
+          "dygtig",
+          "gennemarbejdet",
+          "beundringsværdig",
+          "flittig",
+          "modig",
+          "omhyggelig"
+        ]
+      },
+      {
+        "label": "om syn og fester",
+        "words": [
+          "farverig",
+          "velbesøgt",
+          "festlig",
+          "elegant",
+          "stilfuld",
+          "smagfuld",
+          "iøjnefaldende",
+          "prangende"
+        ]
+      },
+      {
+        "label": "om ord og planer",
+        "words": [
+          "ambitiøs",
+          "storslået",
+          "prangende",
+          "tom",
+          "glat"
+        ]
+      }
+    ],
+    "stronger": [
+      "fremragende",
+      "storslået",
+      "formidabel",
+      "enestående"
+    ],
+    "skip": [
+      "flotte ord",
+      "flotte ord om",
+      "højt og ~",
+      "gøre det ~",
+      "gør det ~",
+      "flotte lotte",
+      "for ~ betegnelse",
+      "~ bemærket",
+      "gjort sig ~ bemærket",
+      "~ vejr",
+      "~ forårsdag",
+      "~ sommerdag"
+    ],
+    "note": "kwic 40: 26 nyttige, mest »flotte tal/placering/lønstigning«, hvor tallet siger mere. Fravalgt fra DanNet: fed/sej/tjekket/fræk/rap/vaks (slang), fantastisk (stiltjek), statelig og højtravende (meget sjældne). R2: skip-mønstre med »~e« var døde (matcher aldrig) og er rettet. »for flot betegnelse«, vejr og »gjort sig flot bemærket« i skip. »om udseende« → »om syn og fester« med velbesøgt og festlig (flotte arrangementer, optog). rekordhøj sidst (vistes ubøjet).",
+    "maalt": "4/12, runde 2: 8/12"
+  },
+  "fin": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er fint ved det? Sig det konkret.",
+    "senses": [
+      {
+        "label": "om kvalitet",
+        "words": [
+          "gennemtænkt",
+          "solid",
+          "brugbar",
+          "nyttig",
+          "værdifuld",
+          "velovervejet",
+          "oplagt",
+          "grundig"
+        ]
+      },
+      {
+        "label": "acceptabelt",
+        "words": [
+          "acceptabel",
+          "rimelig",
+          "fornuftig",
+          "forståelig",
+          "velkommen",
+          "forsvarlig"
+        ]
+      },
+      {
+        "label": "fornem",
+        "words": [
+          "fornem",
+          "eksklusiv",
+          "prestigefyldt",
+          "luksuriøs",
+          "eftertragtet",
+          "dyr"
+        ]
+      }
+    ],
+    "skip": [
+      "~t nok",
+      "~ nok",
+      "fungere ~t",
+      "fungerer ~t",
+      "fungerede ~t",
+      "fungeret ~t",
+      "går ~t",
+      "gik ~t",
+      "gået ~t",
+      "passer ~t",
+      "passe ~t",
+      "på ~este vis",
+      "fine arts",
+      "kan ~t",
+      "kunne ~t",
+      "~ere fornemmelser",
+      "det ~e ved",
+      "~e hensigter",
+      "~t at diskutere"
+    ],
+    "note": "kwic 40: 11 nyttige. Mange er »fint nok«, »fungerer fint« og »kan fint« (= sagtens) i citater. Fravalgt fra DanNet: ædel/hæderlig/påpasselig (anden betydning), »om udseende« (kun 1 af 40).",
+    "maalt": "1/12"
+  },
+  "pæn": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvor meget? Sæt tal på, eller sig hvordan det ses.",
+    "senses": [
+      {
+        "label": "om beløb og mængde",
+        "words": [
+          "solid",
+          "betydelig",
+          "klækkelig",
+          "markant",
+          "mærkbar",
+          "høj",
+          "rimelig"
+        ]
+      },
+      {
+        "label": "som gradsord",
+        "words": [
+          "ret",
+          "klart",
+          "markant",
+          "langt",
+          "noget"
+        ]
+      },
+      {
+        "label": "om opførsel",
+        "words": [
+          "venlig",
+          "høflig",
+          "ordentlig",
+          "hensynsfuld",
+          "artig",
+          "korrekt",
+          "respektfuld"
+        ]
+      },
+      {
+        "label": "om udseende",
+        "words": [
+          "nydelig",
+          "velholdt",
+          "velklædt",
+          "stilfuld",
+          "ordentlig"
+        ]
+      }
+    ],
+    "stronger": [
+      "klækkelig",
+      "betydelig",
+      "solid"
+    ],
+    "skip": [
+      "takke pænt nej",
+      "takker pænt nej",
+      "takkede pænt nej",
+      "pænt nej",
+      "pæne ord",
+      "pænere ord",
+      "pakke pænt ind",
+      "pakker pænt ind",
+      "pænt klædt",
+      "pæne mennesker",
+      "pæne pige",
+      "pæne briller",
+      "~ stykke",
+      "et ~ stykke",
+      "~ sagt",
+      "ser ~ ud",
+      "se ~ ud",
+      "~ slips"
+    ],
+    "note": "kwic 40: 27 nyttige. Hyppigst »pæne lønstigninger« og »pænt over/stykke«, hvor et tal er bedre. Fravalgt: anseelig og soigneret (sjældne/meget sjældne), god (opslagsord). R2: skip-mønstre med »~t/~e« var døde og er rettet. »pænt stykke over«, »pænt sagt«, »ser pænt ud« i skip.",
+    "maalt": "5/12, runde 2: 7/12"
+  },
+  "smuk": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad gør det smukt? Vis det læseren skal se.",
+    "senses": [
+      {
+        "label": "om sted og natur",
+        "words": [
+          "idyllisk",
+          "storslået",
+          "fredfyldt",
+          "frodig",
+          "solrig",
+          "stille",
+          "lys",
+          "grøn"
+        ]
+      },
+      {
+        "label": "om ting og bygninger",
+        "words": [
+          "elegant",
+          "smagfuld",
+          "prægtig",
+          "harmonisk",
+          "enkel",
+          "stilfuld"
+        ]
+      },
+      {
+        "label": "om tanker og ord",
+        "words": [
+          "rørende",
+          "ædel",
+          "sympatisk",
+          "poetisk",
+          "højtidelig",
+          "naiv"
+        ]
+      }
+    ],
+    "stronger": [
+      "betagende",
+      "storslået",
+      "pragtfuld"
+    ],
+    "skip": [
+      "smukke ord",
+      "det smukke ved",
+      "smukke unge mennesker",
+      "smukke selvmål"
+    ],
+    "note": "kwic 35 (58 i alt): 17 nyttige. Fravalgt: malerisk, idealistisk og henrivende (meget sjældne/gammeldags), fin/flot/dejlig (opslagsord). »naiv« til »visionen er smuk, men ...«. R2: kun 2 fund med forstærker. Skip-mønstre med »~e« rettet til bogstavelig form.",
+    "maalt": "2/12, runde 2: 0/1"
+  },
+  "sød": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad gør personen? Vis det, der gør vedkommende sød.",
+    "senses": [
+      {
+        "label": "om mennesker",
+        "words": [
+          "venlig",
+          "hjælpsom",
+          "imødekommende",
+          "omsorgsfuld",
+          "betænksom",
+          "hjertelig",
+          "kærlig",
+          "opmærksom",
+          "sympatisk"
+        ]
+      },
+      {
+        "label": "om udseende",
+        "words": [
+          "nuttet",
+          "charmerende",
+          "kær",
+          "yndig"
+        ]
+      }
+    ],
+    "skip": [
+      "~e sager",
+      "~ musik",
+      "det sure med det ~e",
+      "~ tand",
+      "~e drømme",
+      "den ~e kløe",
+      "det ~e, salte"
+    ],
+    "note": "kwic 33 (alle): 11 nyttige. Smag (»søde sager«) og »sød musik« i skip. Fravalgt fra DanNet: sexet/svedig/fed/sej (slang eller forkert betydning).",
+    "maalt": "0/12"
+  },
+  "rar": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er rart ved det? Sig, hvad det giver.",
+    "senses": [
+      {
+        "label": "om oplevelse",
+        "words": [
+          "behagelig",
+          "befriende",
+          "beroligende",
+          "tryg",
+          "nyttig",
+          "værdifuld",
+          "opmuntrende"
+        ]
+      },
+      {
+        "label": "om mennesker",
+        "words": [
+          "venlig",
+          "imødekommende",
+          "hjælpsom",
+          "omsorgsfuld",
+          "sympatisk",
+          "hjertelig"
+        ]
+      }
+    ],
+    "skip": [
+      "~ nordjylland",
+      "~ sjælland",
+      "~ fyn",
+      "~ hovedstaden",
+      "~ bornholm",
+      "~ østjylland",
+      "~ sydjylland",
+      "~ vestjylland",
+      "~t og godt",
+      "godt og ~t",
+      "~t og behageligt",
+      "trygt og ~t",
+      "increasingly ~"
+    ],
+    "note": "kwic 35 (90 i alt): 15 nyttige, mest »det er rart at«. RAR (Regionale Arbejdsmarkedsråd) og engelsk »rare« giver falske fund. Fravalgt: bevidst (DanNet-fejl), elskværdig og betænksom (sjældne).",
+    "maalt": "2/12"
+  },
+  "dejlig": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad er dejligt? Sig, hvad det giver eller ligner.",
+    "senses": [
+      {
+        "label": "om oplevelse",
+        "words": [
+          "behagelig",
+          "befriende",
+          "glædelig",
+          "opmuntrende",
+          "rørende",
+          "velgørende",
+          "forfriskende",
+          "herlig"
+        ]
+      },
+      {
+        "label": "om sted og ting",
+        "words": [
+          "idyllisk",
+          "indbydende",
+          "lun",
+          "storslået",
+          "frodig",
+          "lys"
+        ]
+      }
+    ],
+    "stronger": [
+      "herlig",
+      "skøn",
+      "vidunderlig"
+    ],
+    "skip": [
+      "dejligt at se",
+      "dejligt at høre"
+    ],
+    "note": "kwic 35 (95 i alt): 18 nyttige. Over halvdelen står i citater. Fravalgt fra DanNet: sexet/svedig/nuttet/fed/sej/sød (forkert register). R2: kwic forstærker 11: næsten kun »det er rigtig dejligt, at«. »skøn« ind (skønt, at), pragtfuld ud.",
+    "maalt": "0/12, runde 2: 1/2"
+  },
+  "skøn": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er skønt? Sig, hvad det giver.",
+    "senses": [
+      {
+        "label": "om oplevelse",
+        "words": [
+          "herlig",
+          "befriende",
+          "behagelig",
+          "vidunderlig",
+          "glædelig"
+        ]
+      }
+    ],
+    "skip": [
+      "faglige ~",
+      "fagligt ~",
+      "professionelle ~",
+      "professionelt ~",
+      "et ~",
+      "~ forening",
+      "~neste orden",
+      "~ og faglitteratur",
+      "konservativt ~",
+      "selvstændigt ~"
+    ],
+    "note": "kwic 35 (98 i alt): kun 7 er tillægsordet. Langt de fleste er navneordet »skøn« (fagligt skøn, et skøn over) og bindeordet »skønt«. Tages ikke med, programmet kan ikke skelne.",
+    "aldrig": true
+  },
+  "hyggelig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad gjorde det hyggeligt? Vis stemningen.",
+    "senses": [
+      {
+        "label": "om stemning og samvær",
+        "words": [
+          "afslappet",
+          "uformel",
+          "munter",
+          "lun",
+          "fornøjelig",
+          "varm",
+          "stemningsfuld",
+          "rolig"
+        ]
+      },
+      {
+        "label": "om sted",
+        "words": [
+          "lun",
+          "indbydende",
+          "intim",
+          "rolig",
+          "stemningsfuld",
+          "varm"
+        ]
+      },
+      {
+        "label": "om person",
+        "words": [
+          "imødekommende",
+          "venlig",
+          "varm",
+          "underholdende",
+          "lun",
+          "sympatisk"
+        ]
+      }
+    ],
+    "skip": [
+      "~ slentretur",
+      "~ slentretur i kongens have"
+    ],
+    "note": "kwic 30 (alle): 17 nyttige. »hyggelig slentretur i Kongens Have« er et fast billede om overenskomster (5 fund). Fravalgt: gemytlig og selskabelig (meget sjældne), rar (opslagsord), bevidst (DanNet-fejl).",
+    "maalt": "2/12"
+  },
+  "sjov": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er sjovt? Sig, hvad der fanger eller får folk til at grine.",
+    "senses": [
+      {
+        "label": "underholdende",
+        "words": [
+          "morsom",
+          "underholdende",
+          "festlig",
+          "munter",
+          "legende",
+          "fornøjelig",
+          "spøjs",
+          "humoristisk"
+        ]
+      },
+      {
+        "label": "giver lyst",
+        "words": [
+          "givende",
+          "inspirerende",
+          "motiverende",
+          "stimulerende",
+          "berigende",
+          "tilfredsstillende",
+          "udfordrende"
+        ]
+      },
+      {
+        "label": "i »ikke sjovt«",
+        "words": [
+          "ubehagelig",
+          "ydmygende",
+          "pinlig",
+          "belastende",
+          "hård",
+          "nedslående"
+        ]
+      }
+    ],
+    "skip": [
+      "for ~",
+      "for ~s skyld",
+      "~t nok",
+      "lave ~ med",
+      "laves ~ med",
+      "gøre ~ med",
+      "have det ~t",
+      "har det ~t",
+      "havde det ~t",
+      "~ og ballade",
+      "~ og spas",
+      "~ og leg",
+      "leg og ~"
+    ],
+    "note": "kwic 40: 16 nyttige. Mange citater og faste udtryk (for sjov, sjovt nok). Fravalgt fra DanNet: glad/spændende/interessant (opslagsord), festlig beholdt.",
+    "maalt": "2/12"
+  },
+  "spændende": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er spændende? Sig, hvad der står på spil.",
+    "senses": [
+      {
+        "label": "om job og opgaver",
+        "words": [
+          "udfordrende",
+          "givende",
+          "meningsfuld",
+          "varieret",
+          "afvekslende",
+          "krævende",
+          "stimulerende",
+          "lærerig"
+        ]
+      },
+      {
+        "label": "om noget uvist",
+        "after": [
+          "at"
+        ],
+        "words": [
+          "uvis",
+          "uafklaret",
+          "afgørende",
+          "usikker",
+          "åben",
+          "omstridt"
+        ]
+      },
+      {
+        "label": "om ideer og indhold",
+        "words": [
+          "tankevækkende",
+          "original",
+          "nyskabende",
+          "overraskende",
+          "ambitiøs",
+          "lovende",
+          "dristig"
+        ]
+      },
+      {
+        "label": "om forløb og historie",
+        "words": [
+          "medrivende",
+          "fængslende",
+          "dramatisk",
+          "nervepirrende",
+          "gribende",
+          "intens"
+        ]
+      }
+    ],
+    "stronger": [
+      "medrivende",
+      "nervepirrende",
+      "dramatisk"
+    ],
+    "note": "kwic 40: 29 nyttige. »Det bliver spændende at se/følge« er en kliché uden for citater. Fravalgt fra DanNet: glad/sjov/interessant (opslagsord), festlig/munter (forkert betydning). R2: »bliver spændende at følge/se« i skip (fast vending, redaktøren sagde nej). fængslende og gribende ud af stronger (ikke i COR), dramatisk ind.",
+    "maalt": "4/12, runde 2: 3/12",
+    "skip": [
+      "~ at følge",
+      "~ at se",
+      "~ at følge med i"
+    ]
+  },
+  "interessant": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvad er interessant? Sig, hvad læseren får at vide.",
+    "senses": [
+      {
+        "label": "om tal og oplysninger",
+        "words": [
+          "overraskende",
+          "tankevækkende",
+          "påfaldende",
+          "bemærkelsesværdig",
+          "sigende",
+          "afslørende",
+          "nyttig",
+          "relevant"
+        ]
+      },
+      {
+        "label": "om job og opgaver",
+        "words": [
+          "udfordrende",
+          "varieret",
+          "givende",
+          "meningsfuld",
+          "stimulerende",
+          "lærerig",
+          "krævende"
+        ]
+      },
+      {
+        "label": "attraktiv for nogen",
+        "after": [
+          "for"
+        ],
+        "words": [
+          "attraktiv",
+          "relevant",
+          "lukrativ",
+          "fordelagtig",
+          "oplagt",
+          "nyttig"
+        ]
+      },
+      {
+        "label": "om noget uvist",
+        "after": [
+          "at"
+        ],
+        "words": [
+          "uvis",
+          "uafklaret",
+          "afgørende",
+          "usikker",
+          "åben"
+        ]
+      }
+    ],
+    "stronger": [
+      "tankevækkende",
+      "bemærkelsesværdig"
+    ],
+    "skip": [
+      "~ nok",
+      "det interessante",
+      "~ at følge",
+      "~ at se",
+      "økonomisk ~"
+    ],
+    "note": "kwic 40: 26 nyttige. Hyppigst »det er interessant, at« og »bliver interessant at følge«. Fravalgt fra DanNet: positiv/effektiv/rentabel/glad/sjov (forkert eller opslagsord), tillokkende (sjælden). R2: »det interessante (i det/for mig)« og »økonomisk interessant« i skip (redaktøren: nej). »yderst interessant at følge« i skip. fascinerende og overraskende ud af stronger (ikke i COR).",
+    "maalt": "8/12, runde 2: 8/12"
+  },
+  "kedelig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad gør det kedeligt? Sig, hvad der mangler.",
+    "senses": [
+      {
+        "label": "uden interesse",
+        "words": [
+          "ensformig",
+          "triviel",
+          "tør",
+          "forudsigelig",
+          "tam",
+          "langtrukken",
+          "grå",
+          "rutinemæssig"
+        ]
+      },
+      {
+        "label": "beklagelig",
+        "words": [
+          "beklagelig",
+          "nedslående",
+          "uheldig",
+          "bekymrende",
+          "skuffende",
+          "ærgerlig",
+          "foruroligende"
+        ]
+      },
+      {
+        "label": "om person",
+        "words": [
+          "grå",
+          "anonym",
+          "tør",
+          "forsigtig",
+          "stilfærdig",
+          "afdæmpet"
+        ]
+      }
+    ],
+    "stronger": [
+      "ulidelig",
+      "uudholdelig"
+    ],
+    "note": "kwic 40: cirka 25 nyttige. Både »kedelig« (uden interesse) og »kedelig tendens/kedeligt nyt« (beklagelig). Fravalgt: monoton, kedsommelig, rutinepræget, farveløs og søvndyssende (meget sjældne), lad/død/hul (DanNet-støj). R2: ironisk »noget så kedeligt som« i skip.",
+    "maalt": "6/12, runde 2: 4/12",
+    "skip": [
+      "noget så ~ som",
+      "så ~ som"
+    ]
+  },
+  "fantastisk": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvad er så godt ved det? Vis det i stedet for at sige det.",
+    "senses": [
+      {
+        "label": "om indsats og arbejde",
+        "words": [
+          "grundig",
+          "dygtig",
+          "flittig",
+          "uselvisk",
+          "beundringsværdig",
+          "utrættelig",
+          "solid",
+          "enestående"
+        ]
+      },
+      {
+        "label": "om oplevelse og sted",
+        "words": [
+          "uforglemmelig",
+          "berigende",
+          "storslået",
+          "betagende",
+          "mindeværdig",
+          "lærerig"
+        ]
+      },
+      {
+        "label": "om nyhed og mulighed",
+        "words": [
+          "glædelig",
+          "oplagt",
+          "enestående",
+          "lovende",
+          "unik",
+          "sjælden",
+          "kærkommen"
+        ]
+      },
+      {
+        "label": "om mennesker",
+        "words": [
+          "dygtig",
+          "generøs",
+          "hjælpsom",
+          "inspirerende",
+          "modig",
+          "omsorgsfuld"
+        ]
+      }
+    ],
+    "skip": [
+      "det fantastiske ved",
+      "noget så ~ som",
+      "~ spændende",
+      "~ godt",
+      "~ gode",
+      "~ flot",
+      "~ flotte",
+      "~ dygtig",
+      "~ dygtige",
+      "~ dejligt",
+      "~ glad",
+      "~ glade",
+      "~ stolt",
+      "~ stolte"
+    ],
+    "note": "kwic 35 (139 i alt): 22 nyttige. Står også på stiltjekkets vis-ikke-fortæl-liste, så de to markeringer bør ikke dobbelt-vises. Fravalgt fra DanNet: historisk/legendarisk/fiktiv (betydningen »fantasi«), flot/fed (opslagsord). R2: »det ~e ved« var dødt mønster, rettet. Forstærkerbrugen (fantastisk spændende/godt) og ironisk »noget så fantastisk som« i skip. Ny betydning »om mennesker« (redaktøren: forslagene passede ikke til »fantastiske mennesker«).",
+    "maalt": "3/12, runde 2: 9/12"
+  },
+  "perfekt": {
+    "pos": "a",
+    "level": 0,
+    "q": "Perfekt til hvad? Sig, hvad der passer.",
+    "senses": [
+      {
+        "label": "passer godt",
+        "words": [
+          "oplagt",
+          "ideel",
+          "velegnet",
+          "skræddersyet",
+          "nøjagtig",
+          "rigtig"
+        ]
+      },
+      {
+        "label": "uden fejl",
+        "words": [
+          "fejlfri",
+          "upåklagelig",
+          "gennemført",
+          "pletfri",
+          "gennemarbejdet"
+        ]
+      }
+    ],
+    "skip": [
+      "~ storm",
+      "~e storm",
+      "passe ~",
+      "passer ~",
+      "passede ~",
+      "passet ~",
+      "det ~e liv",
+      "den ~e studietid",
+      "teknisk ~",
+      "~ match"
+    ],
+    "note": "kwic 35 (116 i alt): 14 nyttige. »perfekt storm«, »passer perfekt« og »det perfekte liv« (idealet) er faste. Fravalgt: fuldendt og rammende (sjælden/meget sjælden).",
+    "maalt": "0/12"
+  },
+  "super": {
+    "pos": "a",
+    "level": 0,
+    "q": "Kan super strykes, eller findes et stærkere ord?",
+    "senses": [
+      {
+        "label": "som forstærker",
+        "words": [
+          "særlig",
+          "yderst",
+          "ekstra",
+          "usædvanlig",
+          "ualmindelig",
+          "helt"
+        ]
+      },
+      {
+        "label": "om mulighed eller idé",
+        "words": [
+          "oplagt",
+          "ideel",
+          "glimrende",
+          "fremragende",
+          "kærkommen",
+          "velkommen"
+        ]
+      }
+    ],
+    "skip": [
+      "~-mario",
+      "~ mario",
+      "~-marios",
+      "~ arena",
+      "ballerup ~ arena",
+      "~ hercules",
+      "~ bowl",
+      "~ league",
+      "~ navigators",
+      "~ el nino"
+    ],
+    "note": "kwic 35 (46 i alt): 10 nyttige. Næsten altid forstærker (super vigtig, super glad) eller del af et navn (Super-Mario, Ballerup Super Arena). Ingen DanNet-kandidater.",
+    "maalt": "2/9"
+  },
+  "sej": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad gør personen sej? Vis det, vedkommende gør.",
+    "senses": [
+      {
+        "label": "om person",
+        "words": [
+          "modig",
+          "dygtig",
+          "handlekraftig",
+          "vedholdende",
+          "frygtløs",
+          "kompetent",
+          "stærk"
+        ]
+      },
+      {
+        "label": "om ting og steder",
+        "words": [
+          "smart",
+          "original",
+          "moderne",
+          "spektakulær",
+          "kreativ",
+          "nyskabende",
+          "avanceret"
+        ]
+      }
+    ],
+    "skip": [
+      "~t træk",
+      "~e træk",
+      "langt ~t træk",
+      "lange ~e træk",
+      "langt og ~t",
+      "lang og ~",
+      "~ kamp",
+      "~e kamp"
+    ],
+    "note": "kwic 35 (47 i alt): 11 nyttige. Over halvdelen er »et langt sejt træk« og »lang og sej kamp« (= hård), som står i skip. Fravalgt fra DanNet: sexet/svedig/nuttet og betydningerne »smidig« og »tyktflydende«; rapkæftet og standhaftig (sjældne).",
+    "maalt": "1/12"
+  },
+  "fed": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er fedt ved det? Sig, hvad det giver.",
+    "senses": [
+      {
+        "label": "om oplevelse",
+        "words": [
+          "givende",
+          "uforglemmelig",
+          "berigende",
+          "morsom",
+          "festlig",
+          "inspirerende",
+          "medrivende"
+        ]
+      },
+      {
+        "label": "om ting",
+        "words": [
+          "lækker",
+          "kraftig",
+          "avanceret",
+          "moderne",
+          "stilfuld",
+          "smart"
+        ]
+      },
+      {
+        "label": "om penge og gevinst",
+        "words": [
+          "stor",
+          "solid",
+          "lukrativ",
+          "indbringende",
+          "klækkelig",
+          "generøs"
+        ]
+      }
+    ],
+    "skip": [
+      "~ streg",
+      "~ løgn",
+      "ét ~t",
+      "et ~t",
+      "tjene ~t",
+      "tjent ~t",
+      "~e år",
+      "syv ~e",
+      "~ skrift",
+      "med ~",
+      "i ~",
+      "~ tekst",
+      "mættet ~t",
+      "~t i kroppen",
+      "~t og sukker",
+      "~t væv",
+      "~ som en"
+    ],
+    "note": "kwic 40 (156 i alt): 12 nyttige, de fleste i citater. Navneordet »fedt« og »fed skrift« giver falske fund, vigtigt i et skriveprogram. Fravalgt fra DanNet: overvægtig-betydningen, sexet/svedig/nuttet.",
+    "maalt": "1/12"
+  },
+  "træls": {
+    "pos": "a",
+    "level": 2,
+    "q": "Hvad er trælst? Sig, hvad der gør det svært.",
+    "senses": [
+      {
+        "label": "om situation",
+        "words": [
+          "ærgerlig",
+          "besværlig",
+          "pinlig",
+          "ubehagelig",
+          "belastende",
+          "opslidende",
+          "bøvlet",
+          "frustrerende"
+        ]
+      },
+      {
+        "label": "om nyhed og tal",
+        "words": [
+          "nedslående",
+          "skuffende",
+          "dyster",
+          "beklagelig",
+          "bekymrende"
+        ]
+      }
+    ],
+    "stronger": [
+      "uudholdelig",
+      "ulidelig",
+      "opslidende"
+    ],
+    "skip": [
+      "be nice not ~"
+    ],
+    "note": "kwic 22 (alle): 7 nyttige. Næsten kun i citater. I skribentens egen tekst er ordet nærmest altid værd at se på (talesprog). Fravalgt fra DanNet: sej/benhård/skrap (slang), omfattende (forkert). R2: uændret.",
+    "maalt": "3/6, runde 2: 3/6"
+  },
+  "irriterende": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad irriterer? Sig, hvad det gør ved folk.",
+    "senses": [
+      {
+        "label": "om opgaver og regler",
+        "words": [
+          "besværlig",
+          "bøvlet",
+          "tidskrævende",
+          "opslidende",
+          "frustrerende",
+          "forstyrrende",
+          "unødvendig"
+        ]
+      },
+      {
+        "label": "om mennesker",
+        "words": [
+          "påtrængende",
+          "provokerende",
+          "nærgående",
+          "larmende",
+          "nedladende",
+          "arrogant"
+        ]
+      }
+    ],
+    "stronger": [
+      "ulidelig",
+      "uudholdelig",
+      "opslidende"
+    ],
+    "note": "kwic 27 (alle): 9 nyttige. Ordet er i forvejen ret præcist, især om mennesker. Fravalgt fra DanNet: hård/stærk/grov/kontroversiel (forkert), uartig/uhøflig (sjældne), tidsrøvende, anmassende og bedrevidende (meget sjældne). R2: »det mest irriterende«, »mindre irriterende« og »føle mig irriterende« i skip.",
+    "maalt": "3/12, runde 2: 4/12",
+    "skip": [
+      "mest ~",
+      "mindre ~",
+      "føle mig ~",
+      "føle sig ~"
+    ]
+  },
+  "mærkelig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er mærkeligt? Sig, hvad der ikke passer.",
+    "senses": [
+      {
+        "label": "uforklarlig",
+        "words": [
+          "påfaldende",
+          "ulogisk",
+          "urimelig",
+          "besynderlig",
+          "uforståelig",
+          "gådefuld",
+          "uforklarlig",
+          "overraskende"
+        ]
+      },
+      {
+        "label": "unaturlig",
+        "words": [
+          "unaturlig",
+          "akavet",
+          "kunstig",
+          "anstrengt",
+          "forvirrende",
+          "uvirkelig",
+          "surrealistisk"
+        ]
+      },
+      {
+        "label": "om person og vane",
+        "words": [
+          "sær",
+          "excentrisk",
+          "skæv",
+          "særpræget",
+          "usædvanlig",
+          "original"
+        ]
+      }
+    ],
+    "skip": [
+      "ikke så mærkeligt",
+      "ikke mærkeligt",
+      "ikke noget mærkeligt",
+      "intet mærkeligt",
+      "lyde mærkeligt",
+      "lyder mærkeligt",
+      "se mærkeligt på",
+      "set mærkeligt på",
+      "ser mærkeligt på",
+      "kigge mærkeligt på",
+      "kigger mærkeligt på",
+      "~ regering",
+      "~ hobby"
+    ],
+    "note": "kwic 35 (139 i alt): 11 nyttige. »ikke så mærkeligt« og »kan lyde mærkeligt« er faste. Mette Frederiksens »mærkelig regering« er et citat. Fravalgt fra DanNet: utrolig/ubeskrivelig/sensationel/mirakuløs (forkert eller stiltjek), mærkværdig og pudsig (sjældne). R2: skip-mønstre med »~t« var døde og er rettet (ikke så mærkeligt, lyder mærkeligt). urimelig og ulogisk frem (redaktøren savnede urimelig). stronger ind: absurd, bizar, surrealistisk.",
+    "maalt": "4/12, runde 2: 2/12",
+    "stronger": [
+      "absurd",
+      "bizar",
+      "surrealistisk"
+    ]
+  },
+  "underlig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er underligt? Sig, hvad der ikke passer.",
+    "senses": [
+      {
+        "label": "uforklarlig",
+        "words": [
+          "påfaldende",
+          "besynderlig",
+          "uforståelig",
+          "uforklarlig",
+          "ulogisk",
+          "overraskende",
+          "gådefuld"
+        ]
+      },
+      {
+        "label": "unaturlig",
+        "words": [
+          "unaturlig",
+          "akavet",
+          "kunstig",
+          "anstrengt",
+          "forvirrende",
+          "uvirkelig"
+        ]
+      },
+      {
+        "label": "om person og vane",
+        "words": [
+          "sær",
+          "excentrisk",
+          "skæv",
+          "særpræget",
+          "usædvanlig"
+        ]
+      }
+    ],
+    "skip": [
+      "ikke så ~t",
+      "ikke ~t",
+      "ikke noget ~t",
+      "intet ~t",
+      "lyde ~t",
+      "lyder ~t",
+      "kigge ~t på",
+      "kigger ~t på",
+      "se ~t på",
+      "ser ~t på",
+      "set ~t på"
+    ],
+    "note": "kwic 32 (60 i alt): 11 nyttige. Samme mønster som »mærkelig«: »ikke så underligt« i skip. Fravalgt fra DanNet: samme støj som for mærkelig.",
+    "maalt": "1/12"
+  },
+  "speciel": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvad gør det specielt? Sig, hvad der adskiller det.",
+    "senses": [
+      {
+        "label": "usædvanlig",
+        "words": [
+          "usædvanlig",
+          "ekstraordinær",
+          "enestående",
+          "uvant",
+          "kompliceret",
+          "uforudset",
+          "sjælden"
+        ]
+      },
+      {
+        "label": "om person",
+        "words": [
+          "original",
+          "særpræget",
+          "excentrisk",
+          "karismatisk",
+          "markant",
+          "usædvanlig"
+        ]
+      }
+    ],
+    "skip": [
+      "specielt når",
+      "specielt hvis",
+      "specielt for",
+      "specielt i",
+      "specielt til",
+      "specielt mod",
+      "specielt som",
+      "specielt blandt",
+      "specielt designet",
+      "specielt udviklet",
+      "specielt rettet",
+      "specielt nedsatte",
+      "ikke specielt",
+      "og specielt",
+      "specielt ikke",
+      "specielt da",
+      "specielt ved",
+      "specielt efter",
+      "specielt eftersom",
+      "specielt med",
+      "specielt på",
+      "~ gren",
+      "ved ~ lejligheder",
+      "specielt set",
+      "specielt om"
+    ],
+    "note": "kwic 40 (128 i alt): 10 nyttige. Over halvdelen er adverbiet »specielt« (= især, ikke specielt = ikke særlig), som skip forsøger at fange. Fravalgt fra DanNet: særlig/forskellig/specifik (ikke mere præcise), atypisk, exceptionel og særegen (sjældne). R2: alle adverbiums-mønstre »~t når« osv. var døde (matcher aldrig) og er rettet til »specielt når«. Det burde fjerne det meste af støjen. »meget speciel situation« → ekstraordinær.",
+    "maalt": "5/12, runde 2: 8/12",
+    "stronger": [
+      "ekstraordinær",
+      "usædvanlig",
+      "enestående",
+      "unik"
+    ]
+  },
+  "positiv": {
+    "pos": "a",
+    "level": 1,
+    "q": "Positiv hvordan? Sig, hvad der bliver bedre, eller hvem der er enig.",
+    "senses": [
+      {
+        "label": "om holdning",
+        "after": [
+          "over",
+          "overfor",
+          "ved",
+          "stemt",
+          "indstillet"
+        ],
+        "words": [
+          "imødekommende",
+          "begejstret",
+          "optimistisk",
+          "åben",
+          "interesseret",
+          "enig"
+        ]
+      },
+      {
+        "label": "om udvikling og effekt",
+        "words": [
+          "gavnlig",
+          "gunstig",
+          "lovende",
+          "opmuntrende",
+          "glædelig",
+          "mærkbar",
+          "varig",
+          "sund"
+        ]
+      },
+      {
+        "label": "om stemning og svar",
+        "words": [
+          "venlig",
+          "varm",
+          "opmuntrende",
+          "anerkendende",
+          "rosende",
+          "opløftende"
+        ]
+      }
+    ],
+    "stronger": [
+      "glædelig",
+      "opløftende",
+      "entusiastisk"
+    ],
+    "skip": [
+      "testet ~",
+      "test ~",
+      "~ test",
+      "~ særbehandling",
+      "~ psykologi",
+      "~ ledelse",
+      "positive og negative",
+      "positiv og negativ",
+      "positivt og negativt",
+      "positive eller negative",
+      "positiv eller negativ",
+      "positivt eller negativt",
+      "positive takter",
+      "~ overrasket",
+      "~ overraskede",
+      "~ overraskende",
+      "bidrage ~",
+      "bidrager ~",
+      "bidraget ~",
+      "bidrog ~",
+      "reagere ~",
+      "reagerer ~",
+      "reagerede ~",
+      "forholde sig ~",
+      "forholder sig ~",
+      "forholdt sig ~",
+      "~ eller meget",
+      "meget ~ eller"
+    ],
+    "note": "kwic 40 (996 i alt): 28 nyttige. »positiv effekt/udvikling« og »bidrage positivt« siger sjældent hvad. »om bidrag« giver udsagnsord til »bidrager positivt til«. Fravalgt fra DanNet: hel/matematisk/logistisk/rigtig/virkelig (talbetydning og støj), velvillig (sjælden). R2: »om bidrag« (udsagnsord under et tillægsord) ud. »positivt overrasket«, »bidrage/reagere/forholde sig positivt« i skip. Survey-skala i skip. stronger: »det er meget positivt, at« → glædeligt. begejstret ud (kræver for).",
+    "maalt": "5/12, runde 2: 8/12"
+  },
+  "negativ": {
+    "pos": "a",
+    "level": 0,
+    "q": "Negativ hvordan? Sig, hvad der går galt, og for hvem.",
+    "senses": [
+      {
+        "label": "om følger og effekt",
+        "after": [
+          "konsekvenser",
+          "konsekvens",
+          "effekt",
+          "effekter",
+          "indvirkning",
+          "indflydelse",
+          "betydning",
+          "følger",
+          "sideeffekter"
+        ],
+        "words": [
+          "skadelig",
+          "ødelæggende",
+          "belastende",
+          "kostbar",
+          "alvorlig",
+          "uheldig",
+          "uønsket",
+          "skæbnesvanger"
+        ]
+      },
+      {
+        "label": "om udvikling",
+        "after": [
+          "udvikling",
+          "retning",
+          "tendens",
+          "trend"
+        ],
+        "words": [
+          "nedadgående",
+          "uheldig",
+          "dyster",
+          "skæbnesvanger",
+          "skadelig"
+        ]
+      },
+      {
+        "label": "om holdning",
+        "after": [
+          "over",
+          "overfor"
+        ],
+        "words": [
+          "afvisende",
+          "skeptisk",
+          "kritisk",
+          "fjendtlig",
+          "modvillig",
+          "pessimistisk"
+        ]
+      },
+      {
+        "label": "om omtale og stemning",
+        "words": [
+          "kritisk",
+          "nedsættende",
+          "dyster",
+          "fordømmende",
+          "ensidig",
+          "hård",
+          "fjendtlig"
+        ]
+      }
+    ],
+    "stronger": [
+      "katastrofal",
+      "fjendtlig",
+      "skadelig"
+    ],
+    "skip": [
+      "testet ~",
+      "test ~",
+      "~ test",
+      "~ coronatest",
+      "~ social kontrol",
+      "~ social arv",
+      "~ sociale arv",
+      "~ spiral",
+      "~ kontrol",
+      "~ rente",
+      "~ særbehandling",
+      "positive og negative",
+      "positiv og negativ",
+      "positivt og negativt",
+      "positive eller negative",
+      "positiv eller negativ",
+      "positivt eller negativt",
+      "~ tanker",
+      "~ tankemønstre",
+      "~ tankemønster",
+      "~ eller meget",
+      "meget ~ eller",
+      "påvirke ~",
+      "påvirker ~",
+      "påvirket ~",
+      "påvirkede ~"
+    ],
+    "note": "kwic 40 (460 i alt): 28 nyttige. »negative konsekvenser« alene er 49 fund. Fravalgt fra DanNet: kun talbetydningen (hel/matematisk/logistisk), mistroisk (meget sjælden). R2: ny betydning »om udvikling« (redaktøren: forslag om stemning passer ikke til »negative udvikling«). »negative tanker/tankemønstre« (fagudtryk), »påvirke negativt« og survey-skalaen i skip. ødelæggende ud af stronger (ikke i COR).",
+    "maalt": "5/12, runde 2: 3/12"
+  },
+  "glad": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor glad, og hvordan ses det? Eller hvad roser de?",
+    "senses": [
+      {
+        "label": "glad for noget",
+        "after": [
+          "for"
+        ],
+        "words": [
+          "rose",
+          "bifalde",
+          "hilse velkommen",
+          "sætte pris på",
+          "værdsætte",
+          "holde af",
+          "trives med",
+          "taknemmelig"
+        ]
+      },
+      {
+        "label": "i godt humør",
+        "words": [
+          "lettet",
+          "stolt",
+          "lykkelig",
+          "begejstret",
+          "fornøjet",
+          "opstemt",
+          "munter"
+        ]
+      }
+    ],
+    "stronger": [
+      "lykkelig",
+      "begejstret",
+      "taknemmelig",
+      "henrykt"
+    ],
+    "skip": [
+      "~ for at kunne",
+      "~ for at høre",
+      "~ for at se",
+      "glade dage",
+      "i glade dage",
+      "den glade giver",
+      "~ laks",
+      "~ og fro",
+      "glade smileys",
+      "~ smiley",
+      "gå ~ på arbejde",
+      "går ~ på arbejde"
+    ],
+    "note": "kwic 40 (755 i alt): 17 nyttige. »glad for« er 550 af 755, oftest i citater (»Vi er glade for, at ...«). Uden citater 17 af 22: i referat er »roser« eller »bifalder« næsten altid bedre. Fravalgt fra DanNet: sjov/spændende/interessant (forkert synset), værdig/humoristisk/lystig/feststemt (forkert eller gammeldags), oprømt (meget sjælden). R2: kwic forstærker 132: 122 er »meget glad for«. Stronger skal tåle »for«: lykkelig/begejstret/taknemmelig for. ellevild og jublende ud (passer ikke med for).",
+    "maalt": "2/12, runde 2: 7/12"
+  },
+  "sur": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor sur, og hvordan ses det? Sig, hvad der skete.",
+    "senses": [
+      {
+        "label": "utilfreds",
+        "after": [
+          "over",
+          "på"
+        ],
+        "words": [
+          "fornærmet",
+          "irriteret",
+          "gnaven",
+          "krænket",
+          "skuffet",
+          "harm",
+          "forarget",
+          "bitter"
+        ]
+      },
+      {
+        "label": "om ord og blik",
+        "words": [
+          "afvisende",
+          "kølig",
+          "gnaven",
+          "bitter",
+          "skarp",
+          "kort",
+          "barsk"
+        ]
+      }
+    ],
+    "stronger": [
+      "rasende",
+      "harm",
+      "gal"
+    ],
+    "skip": [
+      "~ regn",
+      "surt opstød",
+      "~ vin",
+      "gøre livet surt",
+      "gør livet surt",
+      "sure miner",
+      "surt slid",
+      "det sure med det søde",
+      "~ gammel mand",
+      "rønnebærrene er sure",
+      "sure smileys",
+      "~ smiley",
+      "sure timer"
+    ],
+    "note": "kwic 35 (68 i alt): 15 nyttige. Mange faste billeder (sure miner, surt opstød, gøre livet surt). Fravalgt fra DanNet: negativ/vanskelig/besværlig (forkert), vrissen, mut, mopset og forbitret (meget sjældne). R2: 1 fund med forstærker. arrig (et træk, ikke en reaktion) og ophidset (findes ikke i COR som tillægsord) ud, gal ind.",
+    "maalt": "0/12, runde 2: 0/1"
+  },
+  "vred": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor vred, og hvordan viser det sig?",
+    "senses": [
+      {
+        "label": "følelse",
+        "after": [
+          "på",
+          "over"
+        ],
+        "words": [
+          "rasende",
+          "harm",
+          "ophidset",
+          "fornærmet",
+          "krænket",
+          "oprørt",
+          "bitter",
+          "irriteret",
+          "forarget"
+        ]
+      },
+      {
+        "label": "om ord og handling",
+        "words": [
+          "ophidset",
+          "hidsig",
+          "aggressiv",
+          "bitter",
+          "arrig",
+          "skarp",
+          "truende",
+          "fjendtlig"
+        ]
+      }
+    ],
+    "stronger": [
+      "rasende",
+      "harm",
+      "oprørt"
+    ],
+    "skip": [
+      "vrede blandt",
+      "skabe vrede",
+      "skaber vrede",
+      "skabt vrede",
+      "skabte vrede",
+      "stor vrede",
+      "med vrede",
+      "af vrede",
+      "vrede og frustration",
+      "vrede og jalousi",
+      "vise vrede",
+      "føle vrede",
+      "føler vrede",
+      "twitter-vrede",
+      "chok og vrede",
+      "vred hænder",
+      "vred sig"
+    ],
+    "note": "kwic 40 (122 i alt): 16 nyttige. Næsten halvdelen er navneordet »vrede« (skabe vrede, stor vrede) og »vred hænder« (af vride), som skip kun delvist fanger. Blandt tillægsordene 16 af 21. Fravalgt fra DanNet: vanvittig (stiltjek), tosset (slang), forbitret, indigneret og hadsk (sjældne). R2: 3 fund med forstærker, alle »meget vred over«. ophidset ud (ikke i COR).",
+    "maalt": "1/12, runde 2: 2/2"
+  },
+  "ked": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor ked af det, og hvad udløste det?",
+    "senses": [
+      {
+        "label": "ked af det",
+        "after": [
+          "af"
+        ],
+        "words": [
+          "skuffet",
+          "nedtrykt",
+          "bedrøvet",
+          "modløs",
+          "såret",
+          "ulykkelig",
+          "knust",
+          "fortvivlet"
+        ]
+      }
+    ],
+    "stronger": [],
+    "skip": [
+      "~ af at",
+      "~ af, at",
+      "~ af de",
+      "~ af den",
+      "~ af denne",
+      "~ af dette",
+      "~ af sagen",
+      "kede sig",
+      "kede mig",
+      "kede dig",
+      "kede os",
+      "kede jer",
+      "kede livet"
+    ],
+    "note": "kwic 45 (110 i alt): 41 er »ked af det«, 39 »ked af at/ked af, at« (= beklage, fortryde) og nogle »kede sig«. De to sidste står i skip, så kun »ked af det« markeres: 7 af 17 uden for citater. Ingen DanNet-kandidater. Fravalgt: sorgfuld og mismodig (meget sjældne). R2: niveau 0. kwic forstærker 21/21 er »ked af«, og intet ét-ords tillægsord tager »af« (ulykkelig/knust over). »meget ked« → »ulykkelig af det« ville give forkert dansk.",
+    "maalt": "2/12",
+    "aldrig": true
+  },
+  "trist": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad er trist? Sig, hvad der går tabt, eller hvem det rammer.",
+    "senses": [
+      {
+        "label": "om nyhed og udvikling",
+        "words": [
+          "nedslående",
+          "beklagelig",
+          "skuffende",
+          "dyster",
+          "sørgelig",
+          "bekymrende",
+          "tragisk",
+          "deprimerende"
+        ]
+      },
+      {
+        "label": "om følelse",
+        "words": [
+          "nedtrykt",
+          "bedrøvet",
+          "skuffet",
+          "modløs",
+          "ulykkelig",
+          "vemodig",
+          "såret"
+        ]
+      }
+    ],
+    "stronger": [
+      "sørgelig",
+      "tragisk",
+      "ulykkelig",
+      "fortvivlet"
+    ],
+    "skip": [
+      "gråt og ~",
+      "~ og gråt"
+    ],
+    "note": "kwic 35 (93 i alt): 17 nyttige. Fravalgt fra DanNet: sort/mørk/kapital/fatal/forfærdelig (forkert eller stiltjek), melankolsk og mismodig (meget sjældne). R2: kwic forstærker 13: mest »det er rigtig trist, at«. sørgelig ind først (sørgeligt, at), knust ud (ikke i COR).",
+    "maalt": "1/12, runde 2: 3/4"
+  },
+  "tilfreds": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad er de tilfredse med, og hvad siger de konkret?",
+    "senses": [
+      {
+        "label": "med noget",
+        "after": [
+          "med"
+        ],
+        "words": [
+          "rose",
+          "bifalde",
+          "bakke op om",
+          "hilse velkommen",
+          "lettet",
+          "stolt",
+          "godkende",
+          "acceptere"
+        ]
+      },
+      {
+        "label": "om ansatte og brugere",
+        "words": [
+          "motiveret",
+          "engageret",
+          "loyal",
+          "fornøjet",
+          "trives",
+          "stolt"
+        ]
+      }
+    ],
+    "stronger": [
+      "begejstret",
+      "henrykt",
+      "stolt"
+    ],
+    "skip": [
+      "stille ~",
+      "stiller ~",
+      "~ eller meget",
+      "meget ~ eller",
+      "tilfredse eller meget",
+      "meget tilfredse eller",
+      "~ eller utilfreds",
+      "tilfredse eller utilfredse",
+      "~ med"
+    ],
+    "note": "kwic 40 (280 i alt): 22 nyttige, mest »X er godt tilfreds med aftalen«, hvor »roser« siger mere. Tilfredshedsmålinger (»meget tilfredse eller tilfredse«) er tekniske og står i skip. Ingen DanNet-kandidater. Fravalgt: veltilpas (meget sjælden). R2: kwic forstærker 37: 26 er »meget tilfreds med«, hvor intet ét-ordsforslag tager »med«. »~ med« i skip, så kun »vi er meget tilfredse« markeres. Survey-skalaen (tilfredse eller meget tilfredse) i skip med ~.",
+    "maalt": "1/12, runde 2: 0/4"
+  },
+  "utilfreds": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad er de utilfredse med? Sig, hvad de kræver eller kritiserer.",
+    "senses": [
+      {
+        "label": "med noget",
+        "after": [
+          "med",
+          "over"
+        ],
+        "words": [
+          "kritisere",
+          "protestere mod",
+          "klage over",
+          "skuffet",
+          "harm",
+          "forarget",
+          "fornærmet",
+          "irriteret"
+        ]
+      },
+      {
+        "label": "om grupper",
+        "words": [
+          "harm",
+          "oprørt",
+          "skuffet",
+          "forarget",
+          "ophidset",
+          "kritisk"
+        ]
+      }
+    ],
+    "stronger": [
+      "rasende",
+      "harm",
+      "oprørt"
+    ],
+    "skip": [
+      "~ eller meget",
+      "meget ~ eller",
+      "utilfredse eller meget",
+      "tilfreds eller ~",
+      "tilfredse eller utilfredse",
+      "~ med"
+    ],
+    "note": "kwic 35 (72 i alt): 22 nyttige. »X er utilfreds med« bliver ofte stærkere som »X kritiserer«. Fravalgt fra DanNet: ærgerlig/vanskelig/besværlig (forkert), sur (opslagsord), gnaven (meget sjælden i nyheder). R2: 3 fund. »~ med« i skip (rasende/harm tager »over«). Survey-skalaen rettet til ~.",
+    "maalt": "1/12"
+  },
+  "bekymret": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad frygter de konkret? Sig, hvad der kan ske.",
+    "senses": [
+      {
+        "label": "for noget",
+        "after": [
+          "for",
+          "over"
+        ],
+        "words": [
+          "frygte",
+          "advare mod",
+          "tvivle på",
+          "urolig",
+          "betænkelig",
+          "skeptisk",
+          "ængstelig"
+        ]
+      },
+      {
+        "label": "som følelse",
+        "words": [
+          "urolig",
+          "ængstelig",
+          "bange",
+          "anspændt",
+          "utryg",
+          "usikker"
+        ]
+      }
+    ],
+    "stronger": [
+      "bange",
+      "angst"
+    ],
+    "skip": [
+      "bekymrede miner",
+      "~ over"
+    ],
+    "note": "kwic 40 (595 i alt): 22 nyttige. »er bekymret for, at« (406 fund med »for«) bliver ofte skarpere som »frygter, at«. Fravalgt fra DanNet: nervøs (opslagsord), foruroliget og rådvild (meget sjældne). R2: kwic forstærker 40: 27 »meget bekymret for« → »bange for/angst for«. alarmeret (ikke i COR) og rædselsslagen (tager ikke for) ud. »~ over« i skip.",
+    "maalt": "1/12, runde 2: 0/10"
+  },
+  "nervøs": {
+    "pos": "a",
+    "level": 2,
+    "q": "Hvad frygter de? Eller hvordan ses nervøsiteten?",
+    "senses": [
+      {
+        "label": "for noget",
+        "after": [
+          "for"
+        ],
+        "words": [
+          "bekymret",
+          "urolig",
+          "bange",
+          "ængstelig"
+        ]
+      },
+      {
+        "label": "i kroppen",
+        "words": [
+          "anspændt",
+          "urolig",
+          "rastløs",
+          "genert",
+          "usikker",
+          "ængstelig"
+        ]
+      }
+    ],
+    "stronger": [
+      "angst",
+      "panisk",
+      "rædselsslagen",
+      "bange"
+    ],
+    "skip": [
+      "nervøse tics",
+      "~ tic",
+      "nervøse system",
+      "~ sammenbrud",
+      "nervøst sammenbrud",
+      "~ mave",
+      "~ til",
+      "lige dele ~"
+    ],
+    "note": "kwic 35 (83 i alt): 12 nyttige. Mange citater og råd til jobsamtalen, hvor ordet er præcist nok. Fravalgt fra DanNet: bekymret (opslagsord), sart og skrøbelig (anden betydning), forfjamsket (meget sjælden). R2: »for noget«: bekymret først (redaktøren to gange), frygte (udsagnsord), betænkelig (kræver ved) og usikker (kræver på) ud. »nervøs til samtalen« i skip. Døde »~e/~t«-mønstre rettet.",
+    "maalt": "3/12, runde 2: 5/12"
+  },
+  "frustreret": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad frustrerer, og hvordan viser det sig?",
+    "senses": [
+      {
+        "label": "over noget",
+        "after": [
+          "over"
+        ],
+        "words": [
+          "irriteret",
+          "magtesløs",
+          "opgivende",
+          "utålmodig",
+          "harm",
+          "oprørt",
+          "træt",
+          "skuffet"
+        ]
+      },
+      {
+        "label": "om grupper",
+        "words": [
+          "skuffet",
+          "utålmodig",
+          "harm",
+          "oprørt",
+          "opgivende",
+          "kritisk",
+          "træt"
+        ]
+      }
+    ],
+    "stronger": [
+      "rasende",
+      "magtesløs",
+      "desperat"
+    ],
+    "skip": [
+      "seksuelt ~"
+    ],
+    "note": "kwic 35 (93 i alt): 26 nyttige. Et modeord, der dækker over irritation, vrede, træthed og afmagt. Ingen DanNet-kandidater. Fravalgt: desillusioneret og rådvild (meget sjældne), vred (opslagsord). R2: 3 fund med forstærker. Uændret.",
+    "maalt": "1/12, runde 2: 0/1"
+  },
+  "spændt": {
+    "pos": "a",
+    "level": 0,
+    "q": "Spændt på hvad? Sig, hvad der står på spil.",
+    "senses": [
+      {
+        "label": "spændt på",
+        "after": [
+          "på"
+        ],
+        "words": [
+          "nysgerrig",
+          "forventningsfuld",
+          "utålmodig",
+          "ivrig",
+          "urolig",
+          "skeptisk",
+          "afventende"
+        ]
+      },
+      {
+        "label": "urolig",
+        "words": [
+          "urolig",
+          "årvågen",
+          "opmærksom",
+          "afventende",
+          "rastløs"
+        ]
+      }
+    ],
+    "skip": [
+      "~ ben",
+      "~e ben",
+      "~ buen",
+      "~e buen",
+      "~ for",
+      "~ hårdt for",
+      "~ for hårdt",
+      "~ bredt",
+      "~e bredt",
+      "har ~",
+      "havde ~",
+      "blev ~",
+      "~ fast",
+      "~e kæber",
+      "~ op",
+      "~ af"
+    ],
+    "note": "kwic 35 (91 i alt): 14 nyttige. »spændt på, hvad/om« er en citatkliché. Mange er udsagnsordet spænde (spændt ben for, spændt buen, spændt for). Fravalgt fra DanNet: fast/massiv/stram (betydningen »stram«), optimistisk og håbefuld (ikke det samme), ufortrøden (sjælden).",
+    "maalt": "0/12",
+    "aldrig": true
+  },
+  "stor": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor stor? Giv et tal, eller sammenlign med noget kendt.",
+    "senses": [
+      {
+        "label": "om omfang og mængde",
+        "words": [
+          "omfattende",
+          "udbredt",
+          "massiv",
+          "talrig",
+          "bred",
+          "kraftig"
+        ]
+      },
+      {
+        "label": "om forandring og følger",
+        "words": [
+          "gennemgribende",
+          "vidtrækkende",
+          "radikal",
+          "afgørende",
+          "mærkbar"
+        ]
+      },
+      {
+        "label": "om fysisk størrelse",
+        "words": [
+          "høj",
+          "bred",
+          "rummelig",
+          "tyk",
+          "tung",
+          "massiv"
+        ]
+      }
+    ],
+    "stronger": [
+      "enorm",
+      "kæmpestor",
+      "omfattende",
+      "markant",
+      "massiv",
+      "gigantisk"
+    ],
+    "skip": [
+      "~ set",
+      "i ~ stil",
+      "i ~ skala",
+      "i det ~ hele",
+      "i det ~ og hele",
+      "de ~ linjer",
+      "~ sandsynlighed",
+      "med ~ sandsynlighed",
+      "~ dele af",
+      "en ~ del af",
+      "lægge ~ vægt på",
+      "lægger ~ vægt på",
+      "~ vægt på",
+      "~ bededag",
+      "hvor ~",
+      "så ~",
+      "~ mundfuld",
+      "~ og små",
+      "små og ~",
+      "~ og lille",
+      "de ~ byer",
+      "~ virksomheder",
+      "~ mørketal",
+      "~ og mellemstore",
+      "~ del",
+      "~ dele",
+      "~ andel",
+      "~ grad"
+    ],
+    "note": "kwic 75 (to stikprøver): ca. 27 nyttige (40 %). Mange faste udtryk (stort set, i stor stil, store dele af, lægge stor vægt på, store bededag) og kategorier (store virksomheder, de store byer). Nyttig ved 'store konsekvenser', 'stor succes', 'store forandringer', 'stor andel'. R2: kwic forstærker 194. »meget store forandringer/indgreb« → omfattende, »meget stor stigning« → markant. kæmpe (ubøjeligt) → kæmpestor. kolossal og overvældende ud. »meget stor del/andel/grad« i skip: der hjælper et tal, ikke et ord.",
+    "maalt": "2/12, runde 2: 5/12"
+  },
+  "lille": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor lille? Giv et tal, eller sammenlign med noget kendt.",
+    "senses": [
+      {
+        "label": "om omfang og betydning",
+        "words": [
+          "beskeden",
+          "ringe",
+          "ubetydelig",
+          "minimal",
+          "sparsom",
+          "begrænset"
+        ]
+      },
+      {
+        "label": "om fysisk størrelse",
+        "words": [
+          "smal",
+          "trang",
+          "snæver",
+          "spinkel",
+          "lav",
+          "kort"
+        ]
+      }
+    ],
+    "stronger": [
+      "minimal",
+      "ubetydelig",
+      "lillebitte",
+      "spinkel",
+      "mikroskopisk"
+    ],
+    "skip": [
+      "en ~ smule",
+      "et ~ skridt",
+      "~ skridt i den rigtige retning",
+      "små og mellemstore",
+      "~ og mellemstore",
+      "store og små",
+      "i det små",
+      "mange bække små",
+      "~ del af noget større",
+      "~ og stor"
+    ],
+    "note": "kwic 30 (lille|små): ca. 3 nyttige (10 %). Næsten altid neutral beskrivelse (lille kommune, små hold, lille pige) eller fast udtryk. R2: kwic forstærker 45: »meget lille gruppe/andel/beløb« → minimal. forsvindende ud (kræver »forsvindende lille«). spinkel ind (spinkelt flertal).",
+    "maalt": "runde 2: 11/12"
+  },
+  "høj": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor høj? Giv tallet.",
+    "senses": [
+      {
+        "label": "om tal og niveau",
+        "words": [
+          "stigende",
+          "rekordstor",
+          "ekstrem",
+          "markant"
+        ]
+      }
+    ],
+    "stronger": [
+      "skyhøj",
+      "enorm",
+      "ekstrem",
+      "rekordstor"
+    ],
+    "skip": [
+      "i ~ grad",
+      "i hvor ~ grad",
+      "i meget ~ grad",
+      "i højere grad",
+      "på ~ tid",
+      "råbe ~",
+      "sige ~",
+      "tale ~",
+      "tænke ~",
+      "læse ~",
+      "le ~",
+      "~ og flot",
+      "~ grad",
+      "~ prioritet",
+      "vurderer ~",
+      "vurdere ~",
+      "skrige ~",
+      "råber ~"
+    ],
+    "note": "kwic 35: ca. 5 nyttige (14 %). 9 af 35 er »i (hvor) høj grad«, resten mest præcise måletal (høj ledighed, højt stressniveau) eller fagudtryk (høje følelsesmæssige krav). »høj kvalitet« og »høje ambitioner« er de nyttige. Forslag med 'høj' i (skyhøj, tårnhøj, højlydt) er fravalgt efter regel 5. R2: kwic forstærker 111: 33 er »(i) meget høj grad« (skip). skyhøj ind trods opslagsordet i ordet (som kæmpestor, som i opgaven). enorm ind.",
+    "maalt": "runde 2: 2/12"
+  },
+  "lav": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor lav? Giv tallet.",
+    "senses": [
+      {
+        "label": "om tal og niveau",
+        "words": [
+          "beskeden",
+          "ringe",
+          "minimal",
+          "faldende",
+          "sparsom",
+          "utilstrækkelig"
+        ]
+      }
+    ],
+    "stronger": [
+      "minimal",
+      "ubetydelig",
+      "sølle"
+    ],
+    "skip": [
+      "at ~",
+      "~ om",
+      "~ om på",
+      "skal ~",
+      "vil ~",
+      "kan ~",
+      "må ~",
+      "ikke ~",
+      "~ noget",
+      "~ mad",
+      "~ fejl",
+      "i ~ grad",
+      "~ profil",
+      "køre ~ profil",
+      "~ grad",
+      "virkelig ~ om"
+    ],
+    "note": "kwic 30 (lav|lavt) plus 30 (lav|lave|lavt): 1-2 nyttige (under 10 %). »lave« er oftest udsagnsordet at lave, derfor mange skip. Tillægsordet er næsten altid et præcist måleord (lav ledighed, lavt optag, lav løn). R2: kwic forstærker 41: »meget lav ledighed/ydelse/succesrate« → minimal. forsvindende ud, sølle ind (om løn og ydelser). rekordlav har opslagsordet i sig.",
+    "maalt": "runde 2: 8/12"
+  },
+  "lang": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor lang? Giv tiden eller længden.",
+    "senses": [
+      {
+        "label": "om tid",
+        "words": [
+          "vedvarende",
+          "tidskrævende",
+          "flerårig",
+          "udmattende",
+          "uendelig"
+        ]
+      }
+    ],
+    "stronger": [
+      "endeløs",
+      "uendelig",
+      "evig"
+    ],
+    "skip": [
+      "en ~ række",
+      "i det ~ løb",
+      "på ~ sigt",
+      "~ tid",
+      "så ~ tid",
+      "~ fra",
+      "~ de fleste",
+      "~ størstedelen",
+      "~ mere",
+      "~ mindre",
+      "~ bedre",
+      "~ flere",
+      "~ færre",
+      "~ hellere",
+      "~ over",
+      "~ videregående uddannelse",
+      "~ videregående uddannelser",
+      "~ uddannelse",
+      "det korte af det ~",
+      "~ væk",
+      "~ ude",
+      "~ tilbage",
+      "~ vej",
+      "~ i",
+      "~ igen",
+      "~ hen",
+      "~ ind",
+      "~ for"
+    ],
+    "note": "kwic 32: ca. 2 nyttige (6 %). Næsten alt er »langt« som gradsord (langt de fleste, langt mere), »en lang række«, »lang tid« eller fagudtrykket »lang videregående uddannelse«. Forslag med 'lang' i (langvarig, langstrakt) er fravalgt efter regel 5. R2: kwic forstærker 96: mest »meget lang tid« og »meget langt fra« (begge skip). Flere adverbielle »langt …« i skip. langvarig har opslagsordet i sig.",
+    "maalt": "runde 2: 6/12"
+  },
+  "kort": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor kort? Giv tiden eller længden.",
+    "senses": [
+      {
+        "label": "om tid",
+        "words": [
+          "flygtig",
+          "hurtig",
+          "pludselig",
+          "brat",
+          "midlertidig"
+        ]
+      },
+      {
+        "label": "om tekst og tale",
+        "words": [
+          "præcis",
+          "knap",
+          "stram",
+          "kompakt"
+        ]
+      }
+    ],
+    "stronger": [
+      "knap",
+      "stram",
+      "flygtig",
+      "lynhurtig"
+    ],
+    "skip": [
+      "~ sagt",
+      "~ fortalt",
+      "~ efter",
+      "~ før",
+      "~ inden",
+      "~ forinden",
+      "~ tid",
+      "om ~ tid",
+      "på ~ tid",
+      "på ~ sigt",
+      "komme til ~",
+      "kommer til ~",
+      "det ~ af det lange",
+      "det ~ svar",
+      "id-~",
+      "trække ~",
+      "~ til"
+    ],
+    "note": "kwic 32: ca. 1 nyttig (3 %). Faste udtryk (kort sagt, kort efter, på kort sigt) og navneordet kort (ID-kort). Forslag med 'kort' i (kortvarig, kortfattet) er fravalgt efter regel 5. R2: kwic forstærker 24: 13 er »på meget kort tid« (skip). »meget kort frist« → knap/stram frist. minimal ud.",
+    "maalt": "runde 2: 2/7"
+  },
+  "hurtig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor hurtigt? Sig tiden.",
+    "senses": [
+      {
+        "label": "om tempo",
+        "words": [
+          "rask",
+          "hastig",
+          "kvik",
+          "effektiv"
+        ]
+      },
+      {
+        "label": "om straks",
+        "words": [
+          "øjeblikkelig",
+          "omgående",
+          "prompte",
+          "pludselig",
+          "brat"
+        ]
+      }
+    ],
+    "stronger": [
+      "øjeblikkelig",
+      "omgående",
+      "eksplosiv"
+    ],
+    "skip": [
+      "så ~ som muligt",
+      "~ muligt",
+      "~ og effektivt",
+      "~ og nemt",
+      "nemt og ~",
+      "~ til at"
+    ],
+    "note": "kwic 32: ca. 8 nyttige (25 %). Mest adverbiet »hurtigt«, der som regel er klart nok (ledige kommer hurtigt i job). Nyttig ved »det går meget hurtigt«. R2: kwic forstærker 38: næsten kun adverbiet »meget hurtigt« (vi kom meget hurtigt i gang) → omgående/øjeblikkeligt. rivende ud (kun »rivende udvikling«). lynhurtig har opslagsordet i sig. Forventer lav score.",
+    "maalt": "runde 2: 5/12"
+  },
+  "langsom": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor langsomt? Sig tiden.",
+    "senses": [
+      {
+        "label": "om tempo",
+        "words": [
+          "træg",
+          "sløv",
+          "tung",
+          "forsinket",
+          "tøvende",
+          "gradvis"
+        ]
+      }
+    ],
+    "stronger": [
+      "træg",
+      "langtrukken"
+    ],
+    "skip": [
+      "skynde sig ~",
+      "skynd dig ~",
+      "skynde os ~",
+      "~ men sikkert",
+      "kun gå for ~",
+      "går for ~",
+      "gå for ~"
+    ],
+    "note": "kwic 30: ca. 5 nyttige (17 %). »går for langsomt« er en vurdering, som sætningen bagefter typisk forklarer. Faste udtryk: skynde sig langsomt, langsomt men sikkert. R2: 6 fund, mest »det går meget langsomt« → trægt. stillestående ud, langtrukken ind.",
+    "maalt": "runde 2: 1/2"
+  },
+  "svær": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad gør det svært? Tid, penge, regler eller viden?",
+    "senses": [
+      {
+        "label": "om opgaver",
+        "words": [
+          "vanskelig",
+          "indviklet",
+          "krævende",
+          "tidskrævende",
+          "uoverskuelig",
+          "tung"
+        ]
+      },
+      {
+        "label": "om tider og vilkår",
+        "words": [
+          "hård",
+          "barsk",
+          "presset",
+          "smertefuld",
+          "tung"
+        ]
+      }
+    ],
+    "stronger": [
+      "uoverskuelig",
+      "barsk",
+      "håbløs",
+      "umulig"
+    ],
+    "skip": [
+      "have ~ ved",
+      "har ~ ved",
+      "havde ~ ved",
+      "~ ved",
+      "~ at sige",
+      "~ at vide",
+      "~ at forudsige",
+      "det ~",
+      "i det ~",
+      "stå i det ~",
+      "~ syg",
+      "~ syge",
+      "~ handicappet",
+      "~ handicappede",
+      "~ at komme uden om",
+      "~ at forestille sig",
+      "~ at svare på",
+      "~ at svare",
+      "~ at vurdere",
+      "~ at spå"
+    ],
+    "note": "kwic 32: ca. 6 nyttige (19 %). Domineres af »have svært ved«, »svært at sige« og »det svære«. »Det er svært at ...« forklares ofte i sætningen. Nyttig ved »en svær tid«. R2: kwic forstærker 186: »meget svært ved« og »meget svært at sige/svare« i skip. »meget svær opgave« → uoverskuelig, »meget svær periode« → barsk. uoverkommelig ville passe, men er meget sjælden.",
+    "maalt": "runde 2: 3/12"
+  },
+  "nem": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad gør det nemt? Sig det konkret.",
+    "senses": [
+      {
+        "label": "om opgaver",
+        "words": [
+          "enkel",
+          "ligetil",
+          "overkommelig",
+          "bekvem",
+          "ukompliceret",
+          "hurtig"
+        ]
+      }
+    ],
+    "stronger": [
+      "ligetil",
+      "smertefri",
+      "problemfri"
+    ],
+    "skip": [
+      "~ at forstå",
+      "~ og hurtigt",
+      "hurtigt og ~",
+      "tage det ~",
+      "tager det ~",
+      "~ for givet",
+      "så ~ kan",
+      "~ kan",
+      "ikke så ~",
+      "~ bliver",
+      "~ blive",
+      "~ går",
+      "~ kommer",
+      "~ flyder",
+      "~ ske",
+      "~ sker",
+      "~ hinanden",
+      "~ på"
+    ],
+    "note": "kwic 30: ca. 4 nyttige (13 %). Mest adverbiet »nemt« (kan nemt, bliver nemt), som er neutralt. R2: kwic forstærker 15: halvdelen er adverbiet »meget nemt« = let, af sig selv (bliver meget nemt glemt): skip efter udsagnsord. ukompliceret ud (ikke i COR), smertefri ind."
+  },
+  "let": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor let, og hvorfor?",
+    "senses": [
+      {
+        "label": "om sværhed",
+        "words": [
+          "enkel",
+          "ligetil",
+          "overkommelig",
+          "ukompliceret",
+          "bekvem",
+          "nem"
+        ]
+      },
+      {
+        "label": "om grad",
+        "words": [
+          "mild",
+          "svag",
+          "moderat",
+          "diskret",
+          "beskeden"
+        ]
+      }
+    ],
+    "stronger": [],
+    "skip": [
+      "have ~ ved",
+      "har ~ ved",
+      "havde ~ ved",
+      "at ~",
+      "~ på",
+      "~ vejen",
+      "~ byrden",
+      "~ for",
+      "~ adgang",
+      "~ tilgængelig",
+      "~ til moderat",
+      "~ købt",
+      "~ ved",
+      "det ~"
+    ],
+    "note": "kwic 60 (to stikprøver): ca. 4 nyttige (7 %). »lette« er ofte udsagnsordet (lette byrden). Tillægsordet er mest »let at forstå«, »let adgang« og gradsordet »let hysterisk«. R2: niveau 0. kwic forstærker 6, næsten alle adverbiet »meget let« = nemt, af sig selv (kan meget let ændres) og »tage det let«. Ingen ét-ordsforslag passer."
+  },
+  "hård": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad sker der konkret? Hvem rammes, og hvordan?",
+    "senses": [
+      {
+        "label": "om belastning",
+        "words": [
+          "opslidende",
+          "udmattende",
+          "krævende",
+          "barsk",
+          "smertefuld",
+          "tung"
+        ]
+      },
+      {
+        "label": "om kritik og indgreb",
+        "words": [
+          "skarp",
+          "massiv",
+          "bidende",
+          "vred",
+          "drastisk",
+          "dyb",
+          "heftig"
+        ]
+      },
+      {
+        "label": "om følger",
+        "after": [
+          "ramt",
+          "ramte"
+        ],
+        "words": [
+          "dyr",
+          "mærkbar",
+          "alvorlig",
+          "ødelæggende"
+        ]
+      }
+    ],
+    "stronger": [
+      "brutal",
+      "knusende",
+      "nådesløs",
+      "opslidende",
+      "ubarmhjertig"
+    ],
+    "skip": [
+      "~ mod ~",
+      "på den ~ måde",
+      "~ arbejde",
+      "arbejde ~",
+      "arbejder ~",
+      "~ slid",
+      "~ kost",
+      "presse ~ på",
+      "presset ~ på",
+      "prøve ~",
+      "prøvede ~",
+      "træne ~",
+      "~ hvidevarer",
+      "~ fysisk",
+      "~ fysiske",
+      "~ data",
+      "~ fakta",
+      "~ valuta",
+      "~ disk",
+      "~ i filten",
+      "~ ramt",
+      "ramt ~",
+      "ramte ~",
+      "rammer ~",
+      "ramme ~",
+      "rammes ~",
+      "have det ~",
+      "har det ~",
+      "havde det ~",
+      "tog ~ på",
+      "tage ~ på",
+      "tager ~ på",
+      "~ læsning"
+    ],
+    "note": "kwic 32: ca. 13 nyttige (40 %). Nyttig ved »det er hårdt«, »rammer hårdt«, »hårdt ramt« og »hårde nedskæringer«, hvor man bør sige, hvad der sker. Faste: hårdt mod hårdt, hårdt arbejde, hårde hvidevarer. R2: kwic forstærker 39: »meget hårdt ramt/rammer rigtig hårdt« og »har det rigtig hårdt« i skip. »meget hårdt slag« → knusende, »det er meget hårdt at« → opslidende.",
+    "maalt": "1/12, runde 2: 7/8"
+  },
+  "stærk": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Stærk på hvilken måde? Hvad kan den, som andre ikke kan?",
+    "senses": [
+      {
+        "label": "om kvalitet",
+        "words": [
+          "solid",
+          "robust",
+          "velfungerende",
+          "veldrevet",
+          "slagkraftig",
+          "erfaren"
+        ]
+      },
+      {
+        "label": "om grad",
+        "words": [
+          "tydelig",
+          "markant",
+          "udtalt",
+          "kraftig",
+          "dyb",
+          "intens"
+        ]
+      },
+      {
+        "label": "om magt",
+        "words": [
+          "magtfuld",
+          "indflydelsesrig",
+          "dominerende",
+          "mægtig",
+          "toneangivende"
+        ]
+      },
+      {
+        "label": "om evner",
+        "after": [
+          "på",
+          "til",
+          "i"
+        ],
+        "words": [
+          "dygtig",
+          "erfaren",
+          "kyndig",
+          "sikker",
+          "kompetent",
+          "skarp"
+        ]
+      }
+    ],
+    "stronger": [
+      "overlegen",
+      "slagkraftig",
+      "kraftfuld",
+      "markant"
+    ],
+    "skip": [
+      "stå ~",
+      "står ~",
+      "stod ~",
+      "gå ~",
+      "går ~",
+      "gik ~",
+      "~ svagsynede",
+      "~ svagsynet",
+      "~ kaffe",
+      "~ mad",
+      "~ ost",
+      "~ verber",
+      "~ bøjning",
+      "~ strøm",
+      "~ ved fælles hjælp",
+      "sætte ~ ind",
+      "sætter ~ ind",
+      "stået ~ på",
+      "gået ~"
+    ],
+    "note": "kwic 32: ca. 16 nyttige (50 %). Ofte et tomt plusord: stærkt fællesskab, stærke faglige miljøer, stærk model, stærkt værktøj. Faste: stå stærkt, det går stærkt. R2: kwic forstærker 56: »går meget stærkt« og »står stærkt« i skip. »meget stærk organisation« → slagkraftig, »meget stærk tendens« → markant. dominerende (ikke i COR) og uovervindelig ud.",
+    "maalt": "1/12, runde 2: 8/12"
+  },
+  "svag": {
+    "pos": "a",
+    "level": 0,
+    "q": "Svag på hvilken måde? Sig, hvad der mangler.",
+    "senses": [
+      {
+        "label": "om styrke og kvalitet",
+        "words": [
+          "skrøbelig",
+          "utilstrækkelig",
+          "mangelfuld",
+          "slap",
+          "tandløs",
+          "vaklende",
+          "usikker"
+        ]
+      },
+      {
+        "label": "om grad",
+        "words": [
+          "vag",
+          "beskeden",
+          "ringe",
+          "antydet",
+          "spinkel",
+          "mild"
+        ]
+      }
+    ],
+    "stronger": [
+      "spinkel",
+      "skrøbelig",
+      "tandløs",
+      "magtesløs"
+    ],
+    "skip": [
+      "~ ledige",
+      "~ borgere",
+      "~ grupper",
+      "fagligt ~",
+      "~ forudsætninger",
+      "~ socioøkonomisk",
+      "~ led",
+      "det ~ led",
+      "de ~",
+      "de gamle og ~",
+      "~ tilknytning",
+      "~ organiseret",
+      "~ læsere",
+      "~ elever",
+      "~ punkt",
+      "~ verber",
+      "~ bøjning",
+      "~ forbrugere",
+      "står ~",
+      "stå ~",
+      "stod ~",
+      "stået ~"
+    ],
+    "note": "kwic 30: ca. 8 nyttige (27 %). Mest fagudtryk om udsatte grupper (svage ledige, fagligt svage, svag socioøkonomisk baggrund). Nyttig ved 'svag kontrol', 'svag bestyrelse'. R2: 6 fund. »står meget svagt« i skip. spinkel ind (spinkel forbindelse).",
+    "maalt": "runde 2: 0/1"
+  },
+  "voldsom": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvor meget? Giv tallet, eller sig hvad der skete.",
+    "senses": [
+      {
+        "label": "om stigning og fald",
+        "words": [
+          "brat",
+          "stejl",
+          "eksplosiv",
+          "drastisk",
+          "massiv",
+          "kraftig",
+          "mærkbar"
+        ]
+      },
+      {
+        "label": "om kritik og reaktion",
+        "words": [
+          "skarp",
+          "hård",
+          "heftig",
+          "bitter",
+          "ophidset",
+          "grov",
+          "bidende"
+        ]
+      },
+      {
+        "label": "om pres og belastning",
+        "words": [
+          "hård",
+          "tung",
+          "intens",
+          "opslidende",
+          "overvældende",
+          "massiv"
+        ]
+      }
+    ],
+    "skip": [
+      "gå ~ til",
+      "går ~ til",
+      "gå så ~ til"
+    ],
+    "note": "kwic 30: ca. 22 nyttige (73 %). Bruges oftest som løst forstærkerord (voldsom kritik, voldsomt pres, voldsomt dyrt, voldsomt kede af), hvor tal eller eksempel siger mere. Nej ved negation (ikke voldsomme opgør) og når tallet står lige efter. Ingen 'stronger', ordet er selv en forstærker. R2: uændret.",
+    "maalt": "3/12, runde 2: 8/12"
+  },
+  "kraftig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor meget? Giv tallet, eller sig hvad der skete.",
+    "senses": [
+      {
+        "label": "om stigning og fald",
+        "after": [
+          "stigning",
+          "fald",
+          "ned",
+          "nedgang",
+          "tilbagegang"
+        ],
+        "words": [
+          "brat",
+          "drastisk",
+          "stejl",
+          "eksplosiv",
+          "markant",
+          "mærkbar"
+        ]
+      },
+      {
+        "label": "om reaktion",
+        "words": [
+          "skarp",
+          "indtrængende",
+          "vred",
+          "højlydt",
+          "bestemt",
+          "utvetydig"
+        ]
+      },
+      {
+        "label": "om styrke og krop",
+        "words": [
+          "heftig",
+          "stærk",
+          "intens",
+          "tung",
+          "solid",
+          "muskuløs"
+        ]
+      }
+    ],
+    "stronger": [
+      "drastisk",
+      "dramatisk",
+      "massiv",
+      "markant"
+    ],
+    "skip": [
+      "advare ~ mod",
+      "advarer ~",
+      "advarede ~",
+      "advare ~",
+      "fraråde ~",
+      "frarådes ~",
+      "opfordre ~",
+      "opfordrer ~",
+      "opfordrede ~",
+      "~ vind i sejlene",
+      "sige ~ fra",
+      "siger ~ fra",
+      "sige det ~ nok",
+      "anbefaler ~",
+      "anbefale ~",
+      "anbefalede ~"
+    ],
+    "note": "kwic 30: ca. 14 nyttige (47 %). Nyttig ved 'skåret kraftigt', 'faldet kraftigt', 'kraftig stigning', hvor tallet mangler. Fast forbindelse: advare/opfordre kraftigt. R2: 12 fund: »faldet/skåret meget kraftigt« → drastisk/dramatisk, »meget kraftigt signal« → markant. eksplosiv ud.",
+    "maalt": "0/12, runde 2: 2/5"
+  },
+  "alvorlig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor alvorligt? Sig, hvad der kan ske.",
+    "senses": [
+      {
+        "label": "om følger",
+        "words": [
+          "vidtrækkende",
+          "ødelæggende",
+          "skadelig",
+          "dyr",
+          "varig",
+          "mærkbar"
+        ]
+      },
+      {
+        "label": "om situation",
+        "words": [
+          "kritisk",
+          "akut",
+          "truende",
+          "farlig",
+          "presset"
+        ]
+      }
+    ],
+    "stronger": [
+      "kritisk",
+      "graverende",
+      "akut",
+      "katastrofal",
+      "livsfarlig"
+    ],
+    "skip": [
+      "tage ~",
+      "tager ~",
+      "tog ~",
+      "taget ~",
+      "tages ~",
+      "~ syg",
+      "~ syge",
+      "~ sygdom",
+      "~ sygdomme",
+      "~ arbejdsulykke",
+      "~ arbejdsulykker",
+      "~ ulykke",
+      "~ ulykker",
+      "~ tilskadekommen",
+      "~ tilskadekomne",
+      "~ overtrædelse",
+      "~ overtrædelser",
+      "~ talt",
+      "~ ment",
+      "~ kriminalitet",
+      "faldet ~",
+      "~ skadet",
+      "~ skade"
+    ],
+    "note": "kwic 30: ca. 10 nyttige (33 %), flere uden for skip-listen. 11 af 30 er »tage alvorligt«. Nyttig ved 'alvorlige konsekvenser', 'alvorlige problemer', 'en alvorlig situation'. Fagudtryk: alvorlige arbejdsulykker, alvorligt syge. R2: kwic forstærker 73: »tage meget alvorligt« står i skip. »meget alvorlig sag/problemer« → graverende, »situation« → kritisk/akut.",
+    "maalt": "2/12, runde 2: 3/12"
+  },
+  "vigtig": {
+    "pos": "a",
+    "level": 1,
+    "q": "Vigtig for hvem, og hvorfor? Sig det.",
+    "senses": [
+      {
+        "label": "om betydning",
+        "words": [
+          "afgørende",
+          "nødvendig",
+          "uundværlig",
+          "bærende",
+          "værdifuld",
+          "presserende",
+          "nyttig"
+        ]
+      }
+    ],
+    "stronger": [
+      "afgørende",
+      "altafgørende",
+      "uundværlig"
+    ],
+    "skip": [
+      "gøre sig ~",
+      "gør sig ~",
+      "~ mine",
+      "~ pointe",
+      "~ pointer",
+      "synes er ~",
+      "mener er ~",
+      "finder ~",
+      "stemme er ~"
+    ],
+    "note": "kwic 32: ca. 12 nyttige (38 %), når citater tæller nej. Typisk fyld: »det er vigtigt at huske«, »et vigtigt skridt«, »en vigtig rolle«, »et vigtigt redskab«. Ca. 7 af stikprøvens ja-tilfælde stod i citater og er talt som nej. R2: »vigtig pointe« og »det han selv synes er vigtigt« i skip. nyttig ind.",
+    "maalt": "5/12, runde 2: 7/12"
+  },
+  "væsentlig": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor meget? Giv tallet, eller sig hvorfor det betyder noget.",
+    "senses": [
+      {
+        "label": "om mængde",
+        "after": [
+          "flere",
+          "færre",
+          "større",
+          "mindre",
+          "højere",
+          "lavere",
+          "bedre",
+          "dårligere"
+        ],
+        "words": [
+          "mærkbar",
+          "markant",
+          "målbar",
+          "tydelig",
+          "dobbelt"
+        ]
+      },
+      {
+        "label": "om betydning",
+        "words": [
+          "afgørende",
+          "bærende",
+          "nødvendig",
+          "grundlæggende",
+          "central"
+        ]
+      }
+    ],
+    "stronger": [
+      "afgørende",
+      "altafgørende",
+      "fundamental",
+      "vægtig"
+    ],
+    "skip": [
+      "~ og varig",
+      "~ og varigt",
+      "~ nedsat",
+      "~ nedsatte",
+      "~ misligholdelse",
+      "i det ~",
+      "det ~"
+    ],
+    "note": "kwic 30: ca. 18 nyttige (60 %). Floskel i 'spille en væsentlig rolle' (4 af 30) og uklar mængde i 'væsentligt flere/større/dårligere', hvor tallet bør stå. Fagudtryk: væsentlig og varigt nedsat arbejdsevne. R2: 8 fund. vægtig ind (vægtigt bidrag, vægtig årsag).",
+    "maalt": "1/12, runde 2: 2/2"
+  },
+  "central": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Central for hvad? Sig, hvad den gør.",
+    "senses": [
+      {
+        "label": "om betydning",
+        "words": [
+          "afgørende",
+          "bærende",
+          "ledende",
+          "toneangivende",
+          "uundværlig",
+          "førende",
+          "nødvendig"
+        ]
+      }
+    ],
+    "stronger": [
+      "afgørende",
+      "uundværlig",
+      "grundlæggende",
+      "altafgørende"
+    ],
+    "skip": [
+      "spille en ~ rolle",
+      "spiller en ~ rolle",
+      "en ~ rolle",
+      "~ forvaltning",
+      "~ administration",
+      "~ styring",
+      "~ målstyring",
+      "~ arbejdsgiver",
+      "~ forhandling",
+      "~ forhandlinger",
+      "~ myndighed",
+      "~ myndigheder",
+      "~ regeringsudvalg",
+      "~ placeret",
+      "~ beliggende",
+      "~ station",
+      "~ organisering",
+      "~ niveau",
+      "~ notat"
+    ],
+    "note": "kwic 30: ca. 13 nyttige (43 %). 'spille en central rolle' er allerede stiltjekkets floskel og står i skip. Nyttig ved 'helt central figur/aktør', 'centralt budskab', 'det er centralt, at'. Fagudtryk om centralisering (central styring, centrale forhandlinger). R2: 10 fund. »meget central del« → uundværlig, »meget centralt problem« → grundlæggende. bærende ville passe, men findes ikke i COR.",
+    "maalt": "2/12, runde 2: 2/4"
+  },
+  "relevant": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvilke? Nævn dem, eller sig hvorfor de er med.",
+    "senses": [
+      {
+        "label": "om hvem og hvad",
+        "words": [
+          "nødvendig",
+          "berørt",
+          "ansvarlig",
+          "involveret",
+          "kompetent",
+          "egnet",
+          "passende"
+        ]
+      },
+      {
+        "label": "om betydning",
+        "words": [
+          "nyttig",
+          "aktuel",
+          "brugbar",
+          "oplagt",
+          "nærliggende",
+          "efterspurgt"
+        ]
+      }
+    ],
+    "stronger": [
+      "højaktuel",
+      "afgørende",
+      "oplagt"
+    ],
+    "skip": [
+      "hvis ~",
+      "når ~",
+      "hvor ~",
+      "~ for",
+      "kun ~",
+      "det ~"
+    ],
+    "note": "kwic 30: ca. 11 nyttige (37 %). Klassisk uklarhed: 'relevante aktører/myndigheder/parter/kompetencer', hvor man bør nævne dem. Nej når de nævnes lige efter (herunder ...). R2: nødvendig ind (redaktøren savnede den til »relevante kompetencer«).",
+    "maalt": "4/12, runde 2: 7/12"
+  },
+  "særlig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Særlig på hvilken måde? Sig, hvad der skiller den ud.",
+    "senses": [
+      {
+        "label": "om det usædvanlige",
+        "words": [
+          "usædvanlig",
+          "enestående",
+          "speciel",
+          "anderledes",
+          "sjælden",
+          "egen"
+        ]
+      }
+    ],
+    "stronger": [
+      "usædvanlig",
+      "ekstraordinær",
+      "enestående",
+      "unik"
+    ],
+    "skip": [
+      "~ rådgiver",
+      "~ rådgivere",
+      "~ behov",
+      "~ vægt",
+      "i ~ grad",
+      "~ udsat",
+      "~ udsatte",
+      "~ fokus",
+      "~ opmærksomhed",
+      "~ tilrettelagt",
+      "~ hensyn",
+      "~ regler",
+      "ikke ~",
+      "~ meget",
+      "ikke ~ meget",
+      "~ for"
+    ],
+    "note": "kwic 32: ca. 3 nyttige (9 %). Næsten altid adverbiet 'særligt' (= især) eller fagudtryk (særlig rådgiver, særlige behov). Nyttig kun ved 'den helt særlige faglighed'. R2: 3 fund. »meget særlig situation« → ekstraordinær.",
+    "maalt": "runde 2: 0/1"
+  },
+  "forskellig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvilke? Nævn dem, eller stryg ordet.",
+    "senses": [
+      {
+        "label": "om forskelle",
+        "words": [
+          "varieret",
+          "blandet",
+          "afvigende",
+          "modsat",
+          "anderledes"
+        ]
+      }
+    ],
+    "stronger": [],
+    "skip": [
+      "vidt ~",
+      "meget ~",
+      "~ fra",
+      "mange ~",
+      "på ~ måder",
+      "på ~ vis",
+      "~ grupper"
+    ],
+    "note": "kwic 30: ca. 6 nyttige (20 %). Oftest et præcist sammenligningsord. Nyttig hvor 'forskellige' kan strøges (forskellige emner, forskellige krav). R2: niveau 0. kwic forstærker 92, men »meget forskellig« har intet ét-ordsforslag (vidt forskellige har opslagsordet i sig, modsatrettet passer kun om interesser, uensartet er meget sjælden). »meget ~« stod desuden i skip."
+  },
+  "almindelig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Almindelig i forhold til hvad?",
+    "senses": [
+      {
+        "label": "om det sædvanlige",
+        "words": [
+          "sædvanlig",
+          "typisk",
+          "udbredt",
+          "jævn",
+          "gængs",
+          "beskeden"
+        ]
+      }
+    ],
+    "stronger": [
+      "gængs",
+      "banal",
+      "triviel"
+    ],
+    "skip": [
+      "~ danskere",
+      "~ dansker",
+      "~ mennesker",
+      "~ borgere",
+      "~ lønmodtager",
+      "~ lønmodtagere",
+      "~ praksis",
+      "~ medlem",
+      "~ regler",
+      "~ forvaltningsregler",
+      "på ~ vis",
+      "~ vis",
+      "~ pensionsalder",
+      "~ fuldtid",
+      "~ fuldtidskontrakt",
+      "~ job",
+      "~ vilkår",
+      "~ lønvilkår",
+      "ganske ~",
+      "helt ~",
+      "~ forekommende",
+      "i almindelighed",
+      "~ driftsbudget"
+    ],
+    "note": "kwic 30: ca. 2 nyttige (7 %). Næsten altid præcist i sammenhængen (almindelig pensionsalder, almindeligt job, almindelige lønmodtagere). R2: 3 fund. »meget almindeligt billede« → gængs. udbredt ville passe, men findes ikke i COR som tillægsord.",
+    "maalt": "runde 2: 0/1"
+  },
+  "normal": {
+    "pos": "a",
+    "level": 0,
+    "q": "Normal i forhold til hvad? Sig, hvad der plejer at ske.",
+    "senses": [
+      {
+        "label": "om det sædvanlige",
+        "words": [
+          "sædvanlig",
+          "typisk",
+          "gennemsnitlig",
+          "rutinemæssig",
+          "forventet",
+          "daglig"
+        ]
+      }
+    ],
+    "skip": [
+      "end ~",
+      "som ~",
+      "under ~ forhold",
+      "~ arbejdsdag",
+      "~ hverdag",
+      "new ~",
+      "~ arbejdstid",
+      "~ gænge",
+      "~ plejer",
+      "~ biografår"
+    ],
+    "note": "kwic 25: ca. 2 nyttige (8 %). Mest adverbiet 'normalt' (= plejer), som er præcist."
+  },
+  "tydelig": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad viser det? Sig det direkte.",
+    "senses": [
+      {
+        "label": "om det åbenlyse",
+        "words": [
+          "åbenlys",
+          "synlig",
+          "markant",
+          "utvetydig",
+          "entydig"
+        ]
+      },
+      {
+        "label": "om formulering",
+        "words": [
+          "klar",
+          "præcis",
+          "konkret",
+          "forståelig",
+          "utvetydig"
+        ]
+      }
+    ],
+    "stronger": [
+      "entydig",
+      "utvetydig",
+      "åbenlys",
+      "indlysende"
+    ],
+    "skip": [
+      "det er ~",
+      "~ at se",
+      "se ~",
+      "ser ~",
+      "~ fremgår",
+      "~ fremgå",
+      "klar og ~",
+      "klare og ~",
+      "~ se",
+      "~ op"
+    ],
+    "note": "kwic 30: ca. 7 nyttige (23 %). Mest neutralt (tydeligt fremgår, se tydeligt). Nyttig ved buzz som 'tydelig grundfortælling', 'tydelig faglig profil'. R2: kwic forstærker 24: »viser meget tydeligt, at« → entydigt. slående ud (ikke i COR). »kunne meget tydeligt se« og »følge tydeligt op« i skip.",
+    "maalt": "runde 2: 8/9"
+  },
+  "klar": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Klar på hvilken måde? Sig det konkret.",
+    "senses": [
+      {
+        "label": "om formulering",
+        "words": [
+          "præcis",
+          "entydig",
+          "utvetydig",
+          "konkret",
+          "tydelig",
+          "forståelig",
+          "enkel"
+        ]
+      },
+      {
+        "label": "om parathed",
+        "after": [
+          "til"
+        ],
+        "words": [
+          "parat",
+          "færdig",
+          "rede",
+          "forberedt",
+          "indstillet"
+        ]
+      }
+    ],
+    "stronger": [
+      "utvetydig",
+      "entydig",
+      "markant",
+      "indlysende",
+      "krystalklar"
+    ],
+    "skip": [
+      "~ til",
+      "stå ~",
+      "står ~",
+      "stod ~",
+      "~ over",
+      "være ~ over",
+      "gøre ~",
+      "gøre det ~",
+      "helt ~",
+      "~ med",
+      "~ i mælet",
+      "~ og tydelig",
+      "~ opfordring",
+      "~ opfattelse",
+      "~ sig",
+      "at ~",
+      "~ det",
+      "~ mest",
+      "~ og varig",
+      "se ~"
+    ],
+    "note": "kwic 30: ca. 2 nyttige (7 %). Domineres af 'klar til', 'står klart', 'helt klart' og udsagnsordet 'klare sig'. R2: kwic forstærker 40: »meget klart signal/mandat« → utvetydigt, »meget klar tendens« → markant. åbenlys ud. krystalklar sidst (opslagsordet i ordet, som kæmpestor).",
+    "maalt": "runde 2: 12/12"
+  },
+  "effektiv": {
+    "pos": "a",
+    "level": 0,
+    "q": "Effektiv hvordan? Hurtigere, billigere eller med færre fejl?",
+    "senses": [
+      {
+        "label": "om metode og indsats",
+        "words": [
+          "målrettet",
+          "grundig",
+          "skrap",
+          "billig",
+          "hurtig"
+        ]
+      },
+      {
+        "label": "om arbejde og folk",
+        "words": [
+          "produktiv",
+          "hurtig",
+          "fokuseret",
+          "flittig",
+          "systematisk",
+          "grundig"
+        ]
+      }
+    ],
+    "skip": [
+      "så ~ som muligt",
+      "~ arbejdsudbud",
+      "~ arbejdstid",
+      "~ rente",
+      "~ skat",
+      "~ skattesats",
+      "~ og tilstrækkelig",
+      "hurtigt og ~"
+    ],
+    "note": "kwic 55 (to stikprøver): ca. 31 nyttige (56 %), lige under grænsen til niveau 1. Tomt plusord i 'effektiv indsats', 'effektivt værktøj', 'mere effektive medarbejdere', 'effektiv kontrol'. Nej i citater og fagudtryk (effektivt arbejdsudbud).",
+    "maalt": "0/12"
+  },
+  "enkel": {
+    "pos": "a",
+    "level": 0,
+    "q": "Enkel hvordan? Hvad gør den let?",
+    "senses": [
+      {
+        "label": "om løsninger og regler",
+        "words": [
+          "ligetil",
+          "overskuelig",
+          "ukompliceret",
+          "nem",
+          "klar",
+          "simpel",
+          "stram"
+        ]
+      }
+    ],
+    "skip": [
+      "en ~",
+      "et ~",
+      "hver ~",
+      "ganske ~",
+      "~ og alene",
+      "de ~",
+      "i ~ tilfælde",
+      "~ steder",
+      "~ gang",
+      "den ~",
+      "~ af"
+    ],
+    "note": "kwic 60 (enkel|enkle|enkelt og enkel|enkle): ca. 3 nyttige (5 %). 'enkelt' betyder oftest 'én' (en enkelt, hver enkelt, ganske enkelt). Tillægsordet bruges mest retorisk præcist (løsningen er enkel: ...). Ingen 'stronger', alle bud blev nedsættende (banal, triviel)."
+  },
+  "kompliceret": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvad gør det kompliceret? Nævn de led, der er svære.",
+    "senses": [
+      {
+        "label": "om regler og opgaver",
+        "words": [
+          "indviklet",
+          "uoverskuelig",
+          "besværlig",
+          "teknisk",
+          "bureaukratisk",
+          "sammensat"
+        ]
+      }
+    ],
+    "stronger": [
+      "uoverskuelig",
+      "indviklet"
+    ],
+    "skip": [
+      "~ sammenhænge",
+      "~ brud",
+      "~ forløb",
+      "~ fødsel",
+      "~ arbejdsmiljøforhold"
+    ],
+    "note": "kwic 30: ca. 11 nyttige (37 %). Nyttig ved 'kan blive kompliceret', 'for komplicerede regler', 'en mere og mere kompliceret verden'. Mange forekomster står i citater. R2: 12 fund, »meget kompliceret system/regler« → uoverskueligt. kaotisk og håbløs ud (anden betydning).",
+    "maalt": "0/12, runde 2: 2/6"
+  },
+  "kompleks": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad gør det komplekst? Nævn de dele, der spiller sammen.",
+    "senses": [
+      {
+        "label": "om sager og systemer",
+        "words": [
+          "sammensat",
+          "indviklet",
+          "uoverskuelig",
+          "teknisk",
+          "omfattende",
+          "svær"
+        ]
+      }
+    ],
+    "stronger": [
+      "uoverskuelig",
+      "indviklet"
+    ],
+    "skip": [
+      "~ multisygdom",
+      "~ behandlingsbehov",
+      "~ sager",
+      "~ sammensatte",
+      "~ våbensystemer",
+      "~ tal"
+    ],
+    "note": "kwic 30: ca. 11 nyttige (37 %). Floskel i 'komplekse udfordringer', 'den komplekse verden'. Navneordet 'kompleks' (bygning) og fagudtryk (kompleks multisygdom) tæller nej. R2: 23 fund. kaotisk ud (anden betydning), indviklet ind.",
+    "maalt": "1/12, runde 2: 5/7"
+  },
+  "problematisk": {
+    "pos": "a",
+    "level": 2,
+    "q": "Hvad er problemet? Sig det, og hvem det rammer.",
+    "senses": [
+      {
+        "label": "om følger",
+        "words": [
+          "skadelig",
+          "uretfærdig",
+          "ulovlig",
+          "dyr",
+          "risikabel",
+          "uholdbar",
+          "kritisabel",
+          "farlig"
+        ]
+      },
+      {
+        "label": "om ord og holdninger",
+        "words": [
+          "krænkende",
+          "misvisende",
+          "upassende",
+          "tvivlsom",
+          "nedsættende"
+        ]
+      }
+    ],
+    "stronger": [
+      "uacceptabel",
+      "uholdbar",
+      "skandaløs",
+      "kritisabel"
+    ],
+    "note": "kwic 30: ca. 11 nyttige (37 %). Næsten altid 'det er problematisk, at ...' uden at sige, hvad problemet er. Over en tredjedel står dog i citater og tæller nej. R2: alarmerende ud af stronger (ikke i COR), kritisabel ind. »mest problematisk« i skip.",
+    "maalt": "4/12, runde 2: 6/11",
+    "skip": [
+      "mest ~"
+    ]
+  },
+  "udfordrende": {
+    "pos": "a",
+    "level": 1,
+    "q": "Hvad er svært ved det? Sig det, eller skriv svær.",
+    "senses": [
+      {
+        "label": "om opgaver og tider",
+        "words": [
+          "svær",
+          "vanskelig",
+          "krævende",
+          "besværlig",
+          "tung",
+          "hård",
+          "presset",
+          "uoverskuelig"
+        ]
+      },
+      {
+        "label": "om noget der udvikler",
+        "words": [
+          "krævende",
+          "stimulerende",
+          "spændende",
+          "lærerig",
+          "ambitiøs",
+          "givende"
+        ]
+      }
+    ],
+    "stronger": [
+      "opslidende",
+      "overvældende",
+      "umulig"
+    ],
+    "skip": [
+      "~ ergonomiske stillinger",
+      "~ arbejdsstillinger",
+      "~ adfærd",
+      "~ kundeadfærd"
+    ],
+    "note": "kwic 79 (alle forekomster): ca. 45 nyttige (57 %). Sat til niveau 1, fordi ordet næsten altid er en omskrivning af 'svær', og de fleste nej er citater. Fagudtryk: udfordrende adfærd, udfordrende arbejdsstillinger. R2: uændret. Intetkøn er rettet i programmet.",
+    "maalt": "11/12, runde 2: 10/12"
+  },
+  "farlig": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvad kan der ske? Sig risikoen.",
+    "senses": [
+      {
+        "label": "om fysisk fare",
+        "words": [
+          "giftig",
+          "risikabel",
+          "usikker",
+          "sundhedsskadelig",
+          "ætsende",
+          "eksplosiv"
+        ]
+      },
+      {
+        "label": "om udvikling",
+        "words": [
+          "skadelig",
+          "truende",
+          "ødelæggende",
+          "risikabel",
+          "uansvarlig"
+        ]
+      }
+    ],
+    "stronger": [
+      "dødelig",
+      "livstruende",
+      "skæbnesvanger",
+      "katastrofal"
+    ],
+    "skip": [
+      "~ stoffer",
+      "~ stof",
+      "~ arbejde",
+      "~ kemikalier",
+      "~ affald",
+      "~ materialer",
+      "alment ~",
+      "~ sygdom",
+      "leve ~",
+      "~ vold",
+      "~ glidebane"
+    ],
+    "note": "kwic 25: ca. 6 nyttige (24 %). Mest konkret arbejdsmiljø (farlige stoffer, farligt arbejde). Billedlig brug (farligt signal, farlig tendens) er nyttig, men sjælden. R2: 11 fund: »meget farlig kurs/vej« → skæbnesvanger, »ekstremt farligt produkt« → livstruende. livsfarlig har opslagsordet i sig, halsbrækkende er meget sjælden.",
+    "maalt": "runde 2: 4/6"
+  },
+  "varm": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor varm? Giv temperaturen, eller sig hvordan det føles.",
+    "senses": [
+      {
+        "label": "om temperatur",
+        "words": [
+          "hed",
+          "lun",
+          "mild",
+          "lummer",
+          "solrig",
+          "tropisk"
+        ]
+      },
+      {
+        "label": "om følelser",
+        "words": [
+          "hjertelig",
+          "venlig",
+          "kærlig",
+          "imødekommende",
+          "inderlig",
+          "oprigtig"
+        ]
+      }
+    ],
+    "stronger": [
+      "hed",
+      "glohed",
+      "hjertelig",
+      "tropisk"
+    ],
+    "skip": [
+      "~ hænder",
+      "~ hånd",
+      "~ velkommen",
+      "byde ~ velkommen",
+      "~ hveder",
+      "~ kartoffel",
+      "~ luft",
+      "~ mad",
+      "~ vand",
+      "~ emne",
+      "~ emner",
+      "~ op",
+      "~ op under",
+      "~ sig",
+      "at ~"
+    ],
+    "note": "kwic 25: 0-1 nyttige. Mest navneordet 'varme' og faste udtryk (varme hænder, byde varmt velkommen). R2: 6 fund: »meget varme dage/lande« → hede/tropiske, »særdeles varm velkomst« → hjertelig. kogende ud (ikke i COR).",
+    "maalt": "runde 2: 2/4"
+  },
+  "kold": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor kold? Giv temperaturen, eller sig hvordan det føles.",
+    "senses": [
+      {
+        "label": "om temperatur",
+        "words": [
+          "kølig",
+          "isnende",
+          "rå",
+          "frossen",
+          "bidende",
+          "frostklar"
+        ]
+      },
+      {
+        "label": "om følelser",
+        "words": [
+          "kølig",
+          "afvisende",
+          "reserveret",
+          "fjern",
+          "kynisk",
+          "følelsesløs"
+        ]
+      }
+    ],
+    "stronger": [],
+    "skip": [
+      "~ hænder",
+      "~ krig",
+      "den ~ krig",
+      "~ vand",
+      "~ vand i blodet",
+      "lud og ~ vand",
+      "~ skulder",
+      "~ ned ad ryggen",
+      "holde hovedet ~",
+      "~ luft",
+      "~ øl",
+      "~ fusion"
+    ],
+    "note": "kwic 20 (alle relevante af 119 ligner disse): 0 nyttige. Faste udtryk (kolde hænder, den kolde krig, slå koldt vand i blodet). R2: niveau 0. 0 fund med forstærker, og det naturlige ord (iskold) har opslagsordet i sig. isnende og bidende findes ikke i COR."
+  },
+  "dyr": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor dyr? Giv prisen.",
+    "senses": [
+      {
+        "label": "om pris",
+        "words": [
+          "kostbar",
+          "høj",
+          "urimelig",
+          "eksklusiv",
+          "luksuriøs"
+        ]
+      }
+    ],
+    "skip": [
+      "koste ~",
+      "koster ~",
+      "~ købt",
+      "~ betalt",
+      "~ ord",
+      "~ fejltagelse",
+      "~ lærdom",
+      "~ affære",
+      "et ~",
+      "mange ~",
+      "vilde ~",
+      "~ og mennesker",
+      "dyrene"
+    ],
+    "note": "kwic 25: ca. 5 nyttige (20 %). Mest faste udtryk (dyrt købt, koste dyrt, dyre ord) eller forklaret i sætningen. Navneordet 'dyr' er en homograf."
+  },
+  "billig": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor billig? Giv prisen.",
+    "senses": [
+      {
+        "label": "om pris",
+        "words": [
+          "overkommelig",
+          "rimelig",
+          "gunstig",
+          "nedsat",
+          "beskeden",
+          "sparsom"
+        ]
+      }
+    ],
+    "skip": [
+      "~ arbejdskraft",
+      "~ point",
+      "slippe ~",
+      "slap ~",
+      "så ~ som muligt",
+      "leve ~"
+    ],
+    "note": "kwic 20: 0-1 nyttige. Mest 'billig arbejdskraft' (et begreb) og konkrete prisord."
+  },
+  "gammel": {
+    "pos": "a",
+    "level": 0,
+    "q": "Hvor gammel? Sig alderen eller årstallet.",
+    "senses": [
+      {
+        "label": "om ting og tid",
+        "words": [
+          "forældet",
+          "slidt",
+          "nedslidt",
+          "antik",
+          "historisk",
+          "mangeårig",
+          "traditionel",
+          "tidligere"
+        ]
+      },
+      {
+        "label": "om mennesker",
+        "words": [
+          "ældre",
+          "gråhåret",
+          "pensioneret",
+          "rynket"
+        ]
+      }
+    ],
+    "stronger": [],
+    "skip": [
+      "år ~",
+      "~ og ung",
+      "unge og ~",
+      "~ by",
+      "den ~ by",
+      "~ dage",
+      "i ~ dage",
+      "den ~ skole",
+      "~ vane",
+      "~ kending",
+      "~ nyt",
+      "de ~"
+    ],
+    "note": "kwic 25: ca. 2 nyttige (8 %). Næsten altid alder ('30 år gammel') eller 'den gamle' om den forrige. R2: niveau 0. 0 fund med forstærker. Det naturlige ord (ældgammel, oldgammel) har opslagsordet i sig, antik og forhistorisk passer kun om ting."
+  },
+  "ny": {
+    "pos": "a",
+    "level": "staerk",
+    "q": "Hvor ny? Sig hvornår, eller hvad der er nyt.",
+    "senses": [
+      {
+        "label": "om det nye",
+        "words": [
+          "frisk",
+          "aktuel",
+          "moderne",
+          "uprøvet",
+          "ukendt",
+          "anderledes",
+          "banebrydende"
+        ]
+      }
+    ],
+    "stronger": [
+      "splinterny",
+      "dugfrisk"
+    ],
+    "skip": [
+      "på ~",
+      "~ regering",
+      "~ minister",
+      "~ formand",
+      "~ forperson",
+      "~ direktør",
+      "~ lov",
+      "~ år",
+      "godt ~ år",
+      "~ undersøgelse",
+      "~ analyse",
+      "~ rapport",
+      "~ aftale",
+      "~ studie",
+      "~ reform",
+      "~ job",
+      "~ region",
+      "~ uddannelse",
+      "de ~",
+      "meget nyt",
+      "meget ny",
+      "hvor meget ~",
+      "så meget ~",
+      "~ under solen"
+    ],
+    "note": "kwic 30: 0-1 nyttige. 'ny' er næsten altid det præcise ord (ny minister, ny rapport). Forslag med 'ny' i (nylig, splinterny) er fravalgt efter regel 5. R2: kwic forstærker 6: alle er mængde (meget nyt, meget ny lovgivning), ikke grad: i skip. Kun »meget nye …« markeres. banebrydende og revolutionerende ud (betyder nyskabende, ikke ny). splinterny er med trods ny i ordet (et oplagt ét-ordsforslag)."
+  },
+  "gå": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan går de? Langsomt, hurtigt eller tungt?",
+    "senses": [
+      {
+        "label": "om at gå til fods",
+        "words": [
+          "slentre",
+          "spadsere",
+          "traske",
+          "vandre",
+          "skynde sig",
+          "haste",
+          "skridte",
+          "marchere",
+          "halte",
+          "slæbe sig"
+        ]
+      }
+    ],
+    "skip": [
+      "~ i gang",
+      "~ i gang med",
+      "~ ud over",
+      "~ ud fra",
+      "~ ud på",
+      "~ på pension",
+      "~ på arbejde",
+      "~ i skole",
+      "~ af",
+      "~ med til",
+      "~ ind i",
+      "~ ind for",
+      "~ i dialog",
+      "~ på kompromis",
+      "~ hånd i hånd",
+      "~ tilbage",
+      "~ frem",
+      "~ ned i tid",
+      "~ i stykker",
+      "~ galt",
+      "~ godt",
+      "~ viralt",
+      "~ i retning",
+      "~ nye veje",
+      "~ igennem",
+      "~ væk",
+      "~ i orden",
+      "~ i stå",
+      "~ i opfyldelse",
+      "~ glip af",
+      "~ amok",
+      "~ på rov",
+      "~ længere",
+      "~ op for",
+      "~ op i",
+      "~ imod",
+      "~ til angreb",
+      "~ i rette med",
+      "~ forud",
+      "~ over til",
+      "~ på ferie",
+      "~ på barsel",
+      "kommer og ~"
+    ],
+    "note": "kwic 40: 0 om at gå til fods. Næsten alt er faste forbindelser (gå ud over, gå i gang, gå på pension, det går godt). Senses og skip er udfyldt, hvis ordet skal bruges til skønlitteratur."
+  },
+  "komme": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 40: 0 nyttige. Hjælpeverbum-agtig (kommer til at) og faste forbindelser (komme til udtryk, komme frem til, komme i mål, når det kommer til)."
+  },
+  "se": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvad ser de, og hvordan?",
+    "senses": [
+      {
+        "label": "med øjnene",
+        "words": [
+          "få øje på",
+          "bemærke",
+          "lægge mærke til",
+          "skimte",
+          "stirre",
+          "glo",
+          "betragte",
+          "iagttage"
+        ]
+      }
+    ],
+    "note": "kwic 40 (uden »så«): 2 nyttige. Mest »ser ud til«, »set med X øjne«, »vi ser, at«, »ser frem til«. »se på« har sit eget opslag. »så« er homograf med biordet og må ikke matches."
+  },
+  "kigge": {
+    "pos": "v",
+    "level": 0,
+    "q": "Undersøger, leder eller ser de? Sig, hvad de gør.",
+    "senses": [
+      {
+        "label": "om at undersøge",
+        "after": [
+          "ind",
+          "igennem",
+          "nærmere",
+          "grundigt"
+        ],
+        "words": [
+          "undersøge",
+          "gennemgå",
+          "studere",
+          "granske",
+          "vurdere",
+          "tjekke"
+        ]
+      },
+      {
+        "label": "om at lede",
+        "after": [
+          "efter"
+        ],
+        "words": [
+          "søge",
+          "lede efter",
+          "holde øje med",
+          "spejde efter",
+          "efterlyse"
+        ]
+      },
+      {
+        "label": "om at rette blikket",
+        "words": [
+          "betragte",
+          "stirre",
+          "glo",
+          "skæve",
+          "titte",
+          "iagttage",
+          "spejde"
+        ]
+      },
+      {
+        "label": "om retning og fremtid",
+        "after": [
+          "mod",
+          "frem"
+        ],
+        "words": [
+          "skele til",
+          "hente inspiration i",
+          "satse på",
+          "sigte mod",
+          "overveje",
+          "se frem til",
+          "forberede sig på"
+        ]
+      }
+    ],
+    "skip": [
+      "~ hinanden i øjnene",
+      "~ i øjnene",
+      "~ over skulderen",
+      "~ over skuldrene",
+      "~ efter i sømmene",
+      "~ i krystalkuglen",
+      "~ i bakspejlet",
+      "~ indad",
+      "~ langt efter",
+      "~ ud i fremtiden",
+      "når man ~ efter",
+      "~ i spejlet",
+      "~ dybt i glasset",
+      "~ den anden vej",
+      "~ væk",
+      "~ ud ad vinduet",
+      "~ ud af vinduet",
+      "~ ind ad vinduet",
+      "~ man",
+      "~ vi",
+      "~ man på",
+      "~ vi på",
+      "~ man tilbage",
+      "~ ud på",
+      "~ ud over",
+      "sted at ~",
+      "~ hen",
+      "~ med",
+      "~ til",
+      "~ efter dig",
+      "~ efter mig"
+    ],
+    "note": "kwic 30 (uden direkte »på«): ca. 17 nyttige, heraf 8 er »kigge lidt/nærmere/grundigere på« med et ord imellem. »kigge på« har sit eget opslag og bør vinde, når ordene står side om side. Runde 2: »ind/igennem/nærmere« vælger nu undersøge (»kigge ind i« er anglicisme). Skip for analyseindledning (»kigger man/vi på«), billedsprog (»kigge ud på«), »sted at kigge«, »kigge med«. »betragte« først ved blikket, »søge« først ved »efter«, »skele til« ved »mod«.",
+    "maalt": "5/12, runde 2: 2/12"
+  },
+  "kigge på": {
+    "pos": "v",
+    "level": 1,
+    "q": "Undersøge, vurdere eller ændre? Sig, hvad der skal ske.",
+    "senses": [
+      {
+        "label": "om at undersøge",
+        "words": [
+          "undersøge",
+          "gennemgå",
+          "vurdere",
+          "analysere",
+          "studere",
+          "granske",
+          "kortlægge",
+          "regne på"
+        ]
+      },
+      {
+        "label": "om at overveje eller ændre",
+        "words": [
+          "overveje",
+          "revidere",
+          "ændre",
+          "tage stilling til",
+          "genoverveje",
+          "justere",
+          "tage fat på",
+          "tage op"
+        ]
+      },
+      {
+        "label": "om at se på noget",
+        "words": [
+          "betragte",
+          "iagttage",
+          "studere",
+          "beundre",
+          "lægge mærke til",
+          "stirre på",
+          "glo på"
+        ]
+      },
+      {
+        "label": "om forbilleder",
+        "words": [
+          "skele til",
+          "hente inspiration i",
+          "sammenligne med",
+          "lære af"
+        ]
+      }
+    ],
+    "skip": [
+      "~ på klokken",
+      "~ på uret",
+      "~ på hinanden",
+      "~ på stjernerne",
+      "~ på det med friske øjne",
+      "~ på det med nye øjne",
+      "når man ~",
+      "hvis man ~",
+      "når vi ~",
+      "hvis vi ~",
+      "lad os ~",
+      "lad os lige ~",
+      "prøve at ~",
+      "står og ~",
+      "sidder og ~",
+      "~ dig",
+      "~ mig",
+      "~ det med kæmpe alvor"
+    ],
+    "note": "kwic 35: 30 nyttige. Typisk løftet om at »kigge på« regler eller modeller, hvor det er uklart, om der skal undersøges eller ændres. Kun 3 bogstavelige og 3 indledninger (»kigger man på«). Runde 2: »studere« ind i første betydning, ny betydning »om forbilleder« (skele til, hente inspiration i: »kigge på USA«). »måle« ud. Skip for analyseindledning (»når man kigger på«), retorisk »lad os kigge på« og bogstaveligt »står og kigger på«.",
+    "maalt": "4/12, runde 2: 8/12"
+  },
+  "se på": {
+    "pos": "v",
+    "level": 2,
+    "q": "Undersøge, vurdere eller ændre? Sig, hvad der skal ske.",
+    "senses": [
+      {
+        "label": "om at undersøge",
+        "words": [
+          "undersøge",
+          "gennemgå",
+          "vurdere",
+          "analysere",
+          "studere",
+          "granske",
+          "kortlægge",
+          "regne på"
+        ]
+      },
+      {
+        "label": "om at overveje eller ændre",
+        "words": [
+          "overveje",
+          "revidere",
+          "ændre",
+          "tage stilling til",
+          "genoverveje",
+          "justere",
+          "tage fat på",
+          "tage op"
+        ]
+      },
+      {
+        "label": "om at se på noget",
+        "words": [
+          "betragte",
+          "iagttage",
+          "studere",
+          "beundre",
+          "lægge mærke til",
+          "stirre på",
+          "glo på"
+        ]
+      },
+      {
+        "label": "om forbilleder",
+        "words": [
+          "skele til",
+          "hente inspiration i",
+          "sammenligne med",
+          "lære af"
+        ]
+      }
+    ],
+    "skip": [
+      "hvordan ~ du på",
+      "hvordan ~ I på",
+      "hvordan ~ vi på",
+      "hvordan ~ man på",
+      "hvordan ~ de på",
+      "kan ~s på",
+      "det ~s på",
+      "~ på tv",
+      "~ på nettet",
+      "~ på uret",
+      "~ på klokken",
+      "~ på hinanden",
+      "så på den måde",
+      "så på trods",
+      "så på sigt",
+      "så på længere sigt",
+      "så på den anden side",
+      "så på samme måde",
+      "så på mange måder",
+      "så på en måde",
+      "så på papiret",
+      "så på et tidspunkt",
+      "så på den lange bane",
+      "når man ~",
+      "hvis man ~",
+      "når vi ~",
+      "hvis vi ~",
+      "hvis man udelukkende ~",
+      "lad os ~",
+      "~ forhånd",
+      "~ baggrund af",
+      "samlet ~",
+      "vi ses på",
+      "~ som",
+      "~ med milde øjne",
+      "~ med kæmpe alvor",
+      "~ så kort tid",
+      "~ fotos",
+      "~ billeder",
+      "~ billedet"
+    ],
+    "note": "kwic 35: ca. 22 nyttige (63 %). Fravalg: »hvordan ser I på« (= opfatter), »kan ses på« (= aflæses), bogstavelig brug. »så på« er homograf med biordet »så«, derfor de mange »så på ...« i skip. Ordklassetjek er bedre. Runde 2: samme betydninger som »kigge på« (studere først, ny »om forbilleder«). Skip: analyseindledning (»når man ser på … som helhed«), »set på forhånd«, »ses på baggrund af«, »samlet set på«, »vi ses på mandag«, »blive set på som«. Stedsangivelser (»ses på Vestbredden«) kan data ikke fange.",
+    "maalt": "5/12, runde 2: 6/11"
+  },
+  "få": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 35: 2 nyttige. Hjælpeverbum-agtig (få flere ind, få til at, få at vide, få grønt lys) og homograf med tillægsordet »få«."
+  },
+  "gøre": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 35: 1 nyttig. Faste forbindelser (gøre det nemmere, gøre en forskel, gøre sig gældende, have at gøre med) og stedfortræder for andre udsagnsord."
+  },
+  "lave": {
+    "pos": "v",
+    "level": 2,
+    "q": "Hvad gør de præcist? Indfører, skriver, undersøger eller holder de?",
+    "senses": [
+      {
+        "label": "om ordninger og regler",
+        "words": [
+          "indføre",
+          "oprette",
+          "skrive",
+          "udforme",
+          "vedtage",
+          "indgå",
+          "etablere",
+          "fastlægge",
+          "formulere",
+          "planlægge"
+        ]
+      },
+      {
+        "label": "om undersøgelser",
+        "words": [
+          "undersøge",
+          "måle",
+          "beregne",
+          "kortlægge",
+          "teste",
+          "interviewe",
+          "føre"
+        ]
+      },
+      {
+        "label": "om aktiviteter",
+        "words": [
+          "holde",
+          "undervise",
+          "arrangere",
+          "gennemføre",
+          "afvikle",
+          "producere"
+        ]
+      },
+      {
+        "label": "om at ændre",
+        "after": [
+          "om"
+        ],
+        "words": [
+          "ændre",
+          "omlægge",
+          "forandre",
+          "reformere",
+          "omskrive",
+          "vende op og ned på"
+        ]
+      }
+    ],
+    "skip": [
+      "~ mad",
+      "~ kaffe",
+      "~ te",
+      "~ morgenmad",
+      "~ frokost",
+      "~ aftensmad",
+      "~ fejl",
+      "~ sjov",
+      "~ sjov med",
+      "~ grin med",
+      "~ ballade",
+      "~ en apv",
+      "~ lektier",
+      "~ ingenting",
+      "~ en dyd af nødvendigheden",
+      "~ et nummer",
+      "~ numre",
+      "~ pjat",
+      "lave lønninger",
+      "lave priser",
+      "lave renter",
+      "lave ydelser",
+      "lave indkomster",
+      "lave satser",
+      "lave søgetal",
+      "lave optag",
+      "lave tal",
+      "lave karakterer",
+      "lave temperaturer",
+      "de lave",
+      "for lave",
+      "meget lave",
+      "relativt lave",
+      "så lave",
+      "~ bøvl",
+      "~ politik",
+      "~ en scene",
+      "~ aftaleforløb",
+      "~ apv",
+      "~ apven",
+      "~ den lovpligtige apv",
+      "~ lort i den",
+      "er lave",
+      "var lave",
+      "være lave",
+      "ofte lave",
+      "ret lave",
+      "forholdsvis lave",
+      "lave niveauer",
+      "lave honorarer",
+      "lave tilskud"
+    ],
+    "note": "kwic 40: 26 af 37 udsagnsord nyttige (lave en plan, regler, et tilbud, en undersøgelse). 3 var tillægsordet »lave« (lave ydelser), derfor skip. Ordklassetjek er bedre. Mad og ting er udeladt som betydning, fordi de næsten ikke forekommer. Runde 2: oprette og indføre forrest i første betydning (lå før under »nye tilbud«, som er lagt sammen med den). Ny betydning »om aktiviteter« (holde, undervise: »laver matematikundervisning«), »føre« til statistik. Skip: lave bøvl, lave politik, APV, flere tillægsordsformer (»er lave«, »lave honorarer«). »udarbejde« bevidst fravalgt som papirord.",
+    "maalt": "5/12, runde 2: 6/12"
+  },
+  "give": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 35: 2 nyttige. Faste forbindelser (give mening, give mulighed for, give anledning til, give en hånd med, give udtryk for)."
+  },
+  "tage": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 35: 1 nyttig. Næsten kun faste forbindelser (tage imod, tage stilling, tage højde for, tage fat på, tage en uddannelse, det tager tid)."
+  },
+  "sætte": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 1 nyttig. Faste forbindelser (sætte fokus på, sætte ind, sætte i gang, sætte sig ind i, sætte ned). »sætte fokus på« har stiltjekket i forvejen."
+  },
+  "lægge": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 1 nyttig. Faste forbindelser (lægge op til, lægge vægt på, lægge pres på, lægge skjul på)."
+  },
+  "tale": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 35: 0 nyttige. »der er tale om«, navneordet »tale« og neutral gengivelse (tale med, tale om). Som »sige« skal det ikke erstattes."
+  },
+  "snakke": {
+    "pos": "v",
+    "level": 2,
+    "q": "Hvad foregår der? Diskuterer, forhandler eller sludrer de?",
+    "senses": [
+      {
+        "label": "om et emne",
+        "after": [
+          "om"
+        ],
+        "words": [
+          "diskutere",
+          "drøfte",
+          "debattere",
+          "forhandle om",
+          "tale om",
+          "nævne",
+          "skændes om"
+        ]
+      },
+      {
+        "label": "med nogen",
+        "after": [
+          "med"
+        ],
+        "words": [
+          "tale med",
+          "interviewe",
+          "spørge",
+          "høre",
+          "mødes med",
+          "ringe til",
+          "sludre med"
+        ]
+      },
+      {
+        "label": "i det hele taget",
+        "words": [
+          "tale",
+          "diskutere",
+          "drøfte",
+          "fortælle",
+          "forklare",
+          "sludre"
+        ]
+      }
+    ],
+    "skip": [
+      "~ udenom",
+      "~ sammen",
+      "få ~t ud",
+      "~ ud",
+      "~ sig",
+      "~ i munden på hinanden",
+      "~ efter munden",
+      "~ for sin syge moster",
+      "~ med på",
+      "~ om løs",
+      "~ hul i hovedet",
+      "de politiske ~",
+      "en ~",
+      "vores ~",
+      "gode ~",
+      "lange ~",
+      "~ om tingene",
+      "en snak",
+      "den snak",
+      "i snak",
+      "al snak",
+      "anden snak",
+      "svære snak",
+      "god snak",
+      "gode snak",
+      "lille snak",
+      "løs snak",
+      "tom snak",
+      "grøn snak",
+      "åbne snak",
+      "seriøs snak",
+      "tage en snak",
+      "tager en snak",
+      "taget en snak"
+    ],
+    "note": "kwic 35: ca. 14 nyttige (40 %). Mest »snakke om« (= diskutere) og »snakke med« (= tale med, interviewe). Navneordet »snakke« (flertal af snak) er med i skip. Runde 2: »uformelt« (sludre, vrøvle, plapre) erstattet af en neutral standardbetydning (tale, diskutere, drøfte), som vises, når hverken »om« eller »med« følger lige efter (»snakke meget mere om«). Navneordet »snak« (falde i snak, en anden snak, den svære snak) i skip.",
+    "maalt": "4/12, runde 2: 5/12"
+  },
+  "løbe": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan løber de? Hvor hurtigt, og hvorfor?",
+    "senses": [
+      {
+        "label": "om at løbe",
+        "words": [
+          "spurte",
+          "styrte",
+          "fare",
+          "pile",
+          "storme",
+          "halse",
+          "trave",
+          "skynde sig"
+        ]
+      }
+    ],
+    "note": "kwic 35: 1 bogstavelig. Domineret af »i løbet af«, »løbe en risiko«, »løbe rundt« og »løber frem til 2030«. Senses udfyldt til skønlitteratur."
+  },
+  "bruge": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 40: ca. 6 nyttige (16 %). »bruge« er det almindelige ord, og stiltjekket advarer mod »anvende«. Kun »bruge penge på« (afsætte, investere) og »brugte et år i« (tilbragte) kunne strammes."
+  },
+  "ændre": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan ændres det? Sig, hvad der bliver anderledes.",
+    "senses": [
+      {
+        "label": "om regler og vilkår",
+        "words": [
+          "skærpe",
+          "lempe",
+          "stramme",
+          "udvide",
+          "indskrænke",
+          "hæve",
+          "sænke",
+          "forbedre",
+          "forringe",
+          "justere"
+        ]
+      },
+      {
+        "label": "om planer og organisation",
+        "words": [
+          "omlægge",
+          "reformere",
+          "revidere",
+          "omskrive",
+          "udskifte",
+          "erstatte",
+          "bygge om",
+          "vende op og ned på"
+        ]
+      },
+      {
+        "label": "om udvikling",
+        "after": [
+          "sig"
+        ],
+        "words": [
+          "skifte",
+          "vende",
+          "vokse",
+          "stige",
+          "falde",
+          "rykke sig",
+          "flytte sig",
+          "tage til"
+        ]
+      }
+    ],
+    "skip": [
+      "~ ikke på",
+      "~ ikke ved",
+      "det ~ intet",
+      "det ~ ingenting",
+      "~ til det bedre",
+      "~ til det værre",
+      "~ sig til det bedre",
+      "~ sig til det værre",
+      "~ mening",
+      "~ holdning",
+      "~ kurs",
+      "~ adresse",
+      "~ navn"
+    ],
+    "note": "kwic 35: ca. 20 nyttige (57 %). Ordet skjuler ofte retningen (ændre kriterierne, ændre reglerne). Fravalg: »det ændrer ikke på«, og hvor retningen allerede står (ændre til det bedre).",
+    "maalt": "2/12"
+  },
+  "påvirke": {
+    "pos": "v",
+    "level": 2,
+    "q": "Hvordan påvirker det? Til det bedre eller værre, og hvor meget?",
+    "senses": [
+      {
+        "label": "til det værre",
+        "words": [
+          "ramme",
+          "svække",
+          "belaste",
+          "hæmme",
+          "skade",
+          "tynge",
+          "forringe",
+          "trække ned",
+          "slide på",
+          "presse"
+        ]
+      },
+      {
+        "label": "præget af",
+        "after": [
+          "af"
+        ],
+        "words": [
+          "præge",
+          "ramme",
+          "mærke",
+          "forme",
+          "farve",
+          "tynge",
+          "svække"
+        ]
+      },
+      {
+        "label": "til det bedre",
+        "words": [
+          "løfte",
+          "forbedre",
+          "fremme",
+          "øge",
+          "gavne",
+          "hjælpe"
+        ]
+      },
+      {
+        "label": "om mennesker og meninger",
+        "words": [
+          "overbevise",
+          "overtale",
+          "lægge pres på",
+          "inspirere",
+          "lokke",
+          "presse"
+        ]
+      }
+    ],
+    "skip": [
+      "~ af alkohol",
+      "~ af spiritus",
+      "~ af narkotika",
+      "~ af stoffer",
+      "~ af euforiserende stoffer",
+      "~ af medicin",
+      "hvordan ~",
+      "hvordan det ~",
+      "hvordan det har ~",
+      "hvordan det vil ~",
+      "hvordan det kan ~",
+      "hvordan de ~",
+      "hvordan den ~",
+      "om det ~",
+      "forsøge at ~",
+      "prøve at ~",
+      "~ det endelige udfald",
+      "~ udfaldet",
+      "~ politikerne",
+      "~ beslutningerne"
+    ],
+    "note": "kwic 35: ca. 22 nyttige (64 %). Det klassiske »påvirker arbejdsmiljøet/omsætningen« uden retning. Fravalg: påvirket af alkohol, og hvor det betyder at overbevise (påvirke politikerne), som er præcist nok. Runde 2: ny betydning »præget af« til »påvirket af« (præget, ramt, mærket). »til det bedre« (løfte, forbedre) i stedet for »om tal og økonomi«, »om forandring« lagt ind i de andre. »stresse« ud. Skip: åbne spørgsmål (»hvordan det påvirker«) og politisk påvirkning (»forsøge at påvirke udfaldet«).",
+    "maalt": "6/12, runde 2: 6/12"
+  },
+  "arbejde med": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvad gør I konkret? Skriv verbet direkte.",
+    "senses": [
+      {
+        "label": "om en opgave",
+        "words": [
+          "undersøge",
+          "forbedre",
+          "løse",
+          "træne",
+          "øve",
+          "undervise i",
+          "bruge",
+          "tage fat på",
+          "behandle",
+          "udvikle"
+        ]
+      },
+      {
+        "label": "sammen med nogen",
+        "words": [
+          "samarbejde med",
+          "rådgive",
+          "vejlede",
+          "undervise",
+          "behandle",
+          "støtte"
+        ]
+      }
+    ],
+    "skip": [
+      "i ~ med",
+      "et ~ med",
+      "det videre ~ med",
+      "det kommende ~ med",
+      "~ med hænderne",
+      "~ med kroppen",
+      "~ med mennesker",
+      "~ med børn",
+      "~ med på",
+      "~ med i"
+    ],
+    "note": "kwic 40: ca. 15 nyttige (38 %). Ofte overflødigt (arbejder med at udvikle = udvikler). Mange forekomster er navneordet »arbejdet med«, og jobbeskrivelser (arbejdede med ministerbetjening) er præcise nok.",
+    "maalt": "1/12"
+  },
+  "fokusere på": {
+    "pos": "v",
+    "level": 2,
+    "q": "Prioriterer de det, handler det om det, eller kan det strøges?",
+    "senses": [
+      {
+        "label": "om prioritering",
+        "words": [
+          "prioritere",
+          "satse på",
+          "koncentrere sig om",
+          "lægge vægt på",
+          "bruge kræfterne på",
+          "tage fat på",
+          "gå efter",
+          "sigte mod"
+        ]
+      },
+      {
+        "label": "før at",
+        "after": [
+          "at"
+        ],
+        "words": [
+          "arbejde for",
+          "sørge for",
+          "satse på",
+          "prøve",
+          "stræbe efter",
+          "koncentrere sig om"
+        ]
+      },
+      {
+        "label": "om indhold",
+        "words": [
+          "handle om",
+          "dreje sig om",
+          "beskrive",
+          "fremhæve",
+          "behandle",
+          "undersøge",
+          "beskæftige sig med"
+        ]
+      },
+      {
+        "label": "om opmærksomhed",
+        "words": [
+          "hæfte sig ved",
+          "interessere sig for",
+          "stirre sig blind på",
+          "lytte til"
+        ]
+      }
+    ],
+    "skip": [
+      "~ på bolden",
+      "~ på motivet",
+      "~ på vejrtrækningen",
+      "~ på åndedrættet",
+      "~ løsninger",
+      "arbejdet ~",
+      "arbejde ~",
+      "arbejder ~"
+    ],
+    "note": "kwic 35: ca. 26 nyttige (75 %). Bureaukratisk modeord for prioritere og handle om (»podcasten fokuserer på dødsulykker«). Fravalg: bogstavelig koncentration og sport. Runde 2: q peger nu på, at »fokusere på at ændre« ofte bare er »ændre«. Ny betydning efter »at« (arbejde for, sørge for, prøve). »fremhæve« flyttet til indhold. Skip: »fokusere på løsninger« (konstruktiv journalistik) og biordet »arbejdet fokuseret på«.",
+    "maalt": "5/12, runde 2: 5/12"
+  },
+  "hjælpe": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan hjælper de? Rådgiver, betaler eller gør de arbejdet?",
+    "senses": [
+      {
+        "label": "om råd og vejledning",
+        "words": [
+          "vejlede",
+          "rådgive",
+          "undervise",
+          "lære",
+          "opmuntre"
+        ]
+      },
+      {
+        "label": "om penge og praktisk hjælp",
+        "words": [
+          "støtte",
+          "betale for",
+          "aflaste",
+          "træde til",
+          "redde",
+          "tage sig af",
+          "passe",
+          "give en hånd med"
+        ]
+      }
+    ],
+    "skip": [
+      "det ~r ikke",
+      "det ~r",
+      "~ ikke",
+      "~s ad",
+      "~ hinanden",
+      "~ sig selv",
+      "~ på vej",
+      "Gud ~",
+      "en hjælper",
+      "god hjælper"
+    ],
+    "note": "kwic 35: ca. 16 nyttige (47 %). Især »skal hjælpe flere i job« uden sige hvordan, og »hjælpe med at forbedre« (skriv bare forbedre). Fravalg: »det hjælper ikke«, hjælpes ad og konkret hjælp mellem mennesker.",
+    "maalt": "2/12"
+  },
+  "skabe": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvad sker der konkret? Hvem gør hvad?",
+    "senses": [
+      {
+        "label": "om resultater",
+        "words": [
+          "give",
+          "føre til",
+          "sørge for",
+          "forbedre",
+          "opbygge",
+          "indrette",
+          "samle"
+        ]
+      },
+      {
+        "label": "om følelser og problemer",
+        "words": [
+          "vække",
+          "give",
+          "volde",
+          "udløse",
+          "føre til",
+          "sætte gang i",
+          "sprede",
+          "fremkalde",
+          "puste til"
+        ]
+      },
+      {
+        "label": "om noget nyt",
+        "words": [
+          "opbygge",
+          "oprette",
+          "bygge",
+          "etablere",
+          "opfinde",
+          "grundlægge",
+          "starte",
+          "designe",
+          "tegne"
+        ]
+      }
+    ],
+    "skip": [
+      "~ arbejdspladser",
+      "~ job",
+      "~ jobs",
+      "~ sig et navn",
+      "~ sit navn",
+      "~ kold luft",
+      "~ røre",
+      "~ debat",
+      "~ overskrifter",
+      "~ sig",
+      "~ i guds billede",
+      "~ til",
+      "som ~ til",
+      "~ værdi",
+      "~ sammenhæng",
+      "~ indhold",
+      "~ lighed",
+      "~ mere lighed",
+      "~ dig",
+      "~ mig",
+      "~ os",
+      "~ jer",
+      "~ beskæftigelse",
+      "~ vækst",
+      "~ af",
+      "et begreb ~"
+    ],
+    "note": "kwic 40: ca. 24 nyttige (59 %). Ledelsessprog: skabe overblik, sammenhæng, rammer, fokus, værdi. Fravalg: skabe arbejdspladser, skabe debat og skabe sig et navn. Tæt på niveau 1. Runde 2: »forbinde« og »koordinere« ud (passede kun til »skabe sammenhæng«, som nu er skip), »føre til« og »volde« ind (skabt problemer og utryghed). Skip: skabe værdi, sammenhæng, indhold, lighed, beskæftigelse, »skabe sig/dig en fremtid«, »skabt af« (om ophavsmand).",
+    "maalt": "4/12, runde 2: 4/12"
+  },
+  "tænke": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: ca. 5 nyttige. Mest tanker i citater og faste forbindelser (tænke sig, tænke over, tænke på). Lidt jargon (tænke forebyggelse ind, tænke på tværs)."
+  },
+  "føle": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 2 nyttige. Mest »føle sig + tillægsord« (utryg, krænket, hørt), som er præcist nok. »jeg føler, at« i citater rører vi ikke."
+  },
+  "prøve": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 1 nyttig. Hjælpeverbum-agtig (prøve at), faste forbindelser (prøve kræfter med, prøve sig frem) og navneordet »prøve«."
+  },
+  "forsøge": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 0 nyttige. Hjælpeverbum-agtig (forsøge at). Præcist nok, eller et spørgsmål om at stryge ordet."
+  },
+  "flytte": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 2 nyttige. Bogstavelig flytning (flytte til Kyiv) eller faste billeder (flytte holdninger, tingene flytter sig)."
+  },
+  "falde": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 2 nyttige. Næsten kun tal, der falder, ofte med tallet ved siden af. Faste forbindelser (falde på plads, falde til, falde over, valget faldt på)."
+  },
+  "høre": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 1 nyttig. Faste forbindelser (høre til, høre hjemme, blive hørt, høre om, høre fra)."
+  },
+  "ramme": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 35: 2 nyttige. Over halvdelen er navneordet »ramme/rammer«. Udsagnsordet (hårdt ramt af, rammer de svageste) er præcist nok."
+  },
+  "holde": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 0 nyttige. Næsten kun faste forbindelser (holde øje med, holde fri, holde pause, holde møde, holde ferie, holde til, holde af)."
+  },
+  "ligge": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 1 nyttig. Faste forbindelser (ligge på et niveau, ligge til grund for, ligge i, ligge på bordet)."
+  },
+  "stå": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 0 nyttige. Faste forbindelser (stå bag, stå over for, der står, stå i vejen, stå for, stå til rådighed)."
+  },
+  "sidde": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 1 nyttig. Mest »sidde i bestyrelsen/udvalget« og faste forbindelser (sidde på pengene, sidde overhørig, sidde med)."
+  },
+  "vise": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 30: 0 nyttige. Domineret af »undersøgelsen viser«, »vise sig« og »ganske vist«, som er neutralt og præcist."
+  },
+  "opleve": {
+    "pos": "v",
+    "level": 1,
+    "q": "Sig det direkte: ikke »opleve ensomhed«, men »være ensom«.",
+    "senses": [
+      {
+        "label": "om noget man rammes af",
+        "words": [
+          "have",
+          "få",
+          "mærke",
+          "føle",
+          "møde",
+          "lide under",
+          "døje med",
+          "kæmpe med",
+          "blive udsat for"
+        ]
+      },
+      {
+        "label": "om holdning",
+        "after": [
+          "at"
+        ],
+        "words": [
+          "mene",
+          "se",
+          "mærke",
+          "synes",
+          "konstatere",
+          "høre"
+        ]
+      },
+      {
+        "label": "om tal og udvikling",
+        "words": [
+          "have",
+          "se",
+          "få",
+          "mærke",
+          "registrere"
+        ]
+      }
+    ],
+    "skip": [
+      "til gode at ~",
+      "har til gode at ~",
+      "~ verden",
+      "~ på egen krop",
+      "~ for første gang",
+      "procent ~",
+      "pct ~",
+      "procent har ~",
+      "pct har ~",
+      "~ sammenhæng",
+      "~ krænkelser",
+      "~ chikane",
+      "~ diskrimination",
+      "~ fremgang"
+    ],
+    "note": "kwic 40: ca. 22 nyttige (54 %). Organisationsdansk: »vi oplever, at« (= mener, ser), »kommunen har oplevet en stigning« (= haft). Fravalg: oplevet chikane eller krænkelser, hvor ordet er præcist. Runde 2: have, få, føle forrest (haft stresssymptomer, få forhøjet puls), »gennemgå« ud. q skubber mod at gøre navneordet til udsagnsord eller tillægsord (mistrives, være ensom). Skip: målinger (»18 procent oplever«), »opleve sammenhæng«, krænkelser og chikane, hvor ordet er præcist. Holdning uden »at« lige efter (»klima oplevede jeg fyldte«) kan data ikke fange.",
+    "maalt": "9/12, runde 2: 11/12"
+  },
+  "synes": {
+    "pos": "v",
+    "level": 0,
+    "note": "kwic 20: 0 nyttige. Holdninger i citater, som »mene«. Rør det ikke."
+  },
+  "elske": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvad er det ved det? Vis det med en detalje.",
+    "senses": [
+      {
+        "label": "om ting og aktiviteter",
+        "words": [
+          "holde af",
+          "nyde",
+          "sætte pris på",
+          "være glad for",
+          "glæde sig over",
+          "gå op i",
+          "dyrke",
+          "fryde sig over"
+        ]
+      },
+      {
+        "label": "om mennesker",
+        "words": [
+          "holde af",
+          "forgude",
+          "beundre",
+          "være forelsket i",
+          "tilbede"
+        ]
+      }
+    ],
+    "skip": [
+      "den man ~",
+      "en ~t",
+      "~ at hade",
+      "~ dig",
+      "~ hinanden",
+      "~ mine børn",
+      "~ sine børn",
+      "~ min familie"
+    ],
+    "note": "kwic 30 (145 i alt): ca. 11 nyttige (38 %). Især »jeg elsker mit arbejde« (6 gange) og overdrivelse (topledere elsker kvalitetssikring). Fravalg: kærlighed til mennesker.",
+    "maalt": "0/12"
+  },
+  "hade": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvad er det, de ikke kan lide? Vis det.",
+    "senses": [
+      {
+        "label": "om ting og forhold",
+        "words": [
+          "afsky",
+          "ærgre sig over",
+          "irritere sig over",
+          "være træt af",
+          "foragte",
+          "frygte",
+          "hidse sig op over"
+        ]
+      },
+      {
+        "label": "om mennesker",
+        "words": [
+          "afsky",
+          "foragte",
+          "være vred på",
+          "bære nag til",
+          "frygte"
+        ]
+      }
+    ],
+    "skip": [
+      "~ at elske",
+      "elske at ~",
+      "~t til",
+      "~t mod"
+    ],
+    "note": "kun 18 forekomster i alt, alle læst: ca. 7 nyttige (39 %). Mest overdrivelse (alle i partiet hader det). Usikkert tal. »hadet til« er navneordet.",
+    "maalt": "0/12"
+  },
+  "spise": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan spiser de? Langsomt, grådigt eller med nydelse?",
+    "senses": [
+      {
+        "label": "om at spise",
+        "words": [
+          "sluge",
+          "æde",
+          "nyde",
+          "smage på",
+          "nippe til",
+          "skovle i sig",
+          "mæske sig"
+        ]
+      }
+    ],
+    "note": "kwic 30 (162 i alt): 2 nyttige. Mest »spise mindre kød« og faste billeder (spist af med, spise af sin egen hale). Senses udfyldt til skønlitteratur."
+  },
+  "drikke": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan drikker de?",
+    "senses": [
+      {
+        "label": "om at drikke",
+        "words": [
+          "nippe til",
+          "sluge",
+          "skylle ned",
+          "tømme",
+          "smage på"
+        ]
+      }
+    ],
+    "note": "kwic 20 (116 i alt): 0 nyttige. Halvdelen er »mad og drikke«, resten er præcist nok (drikke kaffe, drikke alkohol)."
+  },
+  "grine": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan griner de? Højt, stille eller hånligt?",
+    "senses": [
+      {
+        "label": "om at grine",
+        "words": [
+          "le",
+          "fnise",
+          "klukke",
+          "smile",
+          "hyle"
+        ]
+      }
+    ],
+    "note": "kwic 25 (69 i alt): 1 nyttig. Mest navneordet »grin« (gøre grin med, med et grin). »griner X« som citatverbum er et andet problem end præcision."
+  },
+  "græde": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan græder de? Stille, voldsomt eller med tårer?",
+    "senses": [
+      {
+        "label": "om at græde",
+        "words": [
+          "hulke",
+          "tude",
+          "klynke",
+          "hyle",
+          "flæbe",
+          "briste i gråd",
+          "fælde en tåre"
+        ]
+      }
+    ],
+    "note": "kun 29 forekomster i alt, alle læst: 1 nyttig. Bogstavelig gråd er præcis nok i reportage. »græde hele vejen til banken« er fast. Senses udfyldt til skønlitteratur."
+  },
+  "råbe": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan råber de? Skriger, brøler eller kalder?",
+    "senses": [
+      {
+        "label": "om at råbe",
+        "words": [
+          "skrige",
+          "brøle",
+          "kalde",
+          "hvæse",
+          "skråle",
+          "hyle"
+        ]
+      }
+    ],
+    "note": "kwic 25 (190 i alt): 1 nyttig. Næsten kun faste forbindelser (råbe op, råbe vagt i gevær, råbe højt om, råbe politikerne op)."
+  },
+  "kaste": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan kaster de?",
+    "senses": [
+      {
+        "label": "om at kaste",
+        "words": [
+          "smide",
+          "slynge",
+          "kyle",
+          "hive",
+          "lange"
+        ]
+      }
+    ],
+    "note": "kwic 25 (270 i alt): 0 nyttige. Næsten kun billeder (kaste sig over, kaste under bussen, kaste håndklædet i ringen, kastet ud i, kaste blikket på)."
+  },
+  "forbedre": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvad bliver bedre, og hvordan? Sig det konkret.",
+    "senses": [
+      {
+        "label": "om løn og vilkår",
+        "words": [
+          "hæve",
+          "forhøje",
+          "udvide",
+          "lette",
+          "forlænge",
+          "forkorte",
+          "løfte"
+        ]
+      },
+      {
+        "label": "om kvalitet og arbejde",
+        "words": [
+          "finpudse",
+          "justere",
+          "rette op på",
+          "modernisere",
+          "renovere",
+          "udbygge",
+          "skærpe",
+          "rette"
+        ]
+      }
+    ],
+    "skip": [
+      "~ eller forværre",
+      "~ sin rekord",
+      "~ rekorden",
+      "~ verdensrekorden"
+    ],
+    "note": "kwic 35: ca. 24 nyttige (70 %). »forbedre vilkårene/forholdene/arbejdsmiljøet« uden at sige hvordan. Fravalg: »hvad de kan forbedre« og »retter, finpudser og forbedrer«. På grænsen til niveau 2.",
+    "maalt": "0/12"
+  },
+  "udvikle": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvad bliver der lavet, eller hvad ændrer sig? Sig det konkret.",
+    "senses": [
+      {
+        "label": "om produkter og løsninger",
+        "words": [
+          "designe",
+          "opfinde",
+          "bygge",
+          "udtænke",
+          "udforme",
+          "tilrettelægge",
+          "finde på",
+          "programmere",
+          "producere",
+          "konstruere"
+        ]
+      },
+      {
+        "label": "om organisationer og forhold",
+        "words": [
+          "forbedre",
+          "udbygge",
+          "modernisere",
+          "forny",
+          "omlægge",
+          "reformere",
+          "opbygge"
+        ]
+      },
+      {
+        "label": "om færdigheder",
+        "words": [
+          "træne",
+          "øve",
+          "lære",
+          "opbygge",
+          "blive bedre"
+        ]
+      }
+    ],
+    "skip": [
+      "~ sig til",
+      "~de lande",
+      "mindre ~de lande",
+      "~ sig i takt med",
+      "~ sig",
+      "~ os",
+      "~ jer",
+      "~ en vaccine",
+      "~ vacciner",
+      "~ medicin",
+      "~ lægemidler",
+      "~ nye lægemidler",
+      "~ teknologier",
+      "~ nye teknologier"
+    ],
+    "note": "kwic 35: ca. 13 nyttige (37 %). Især »udvikle løsninger«, »udvikle os« og »udvikle kvaliteten«. Fravalg: konkrete produkter (udviklet en app, en regnemodel) og »udvikler sig til sygdom«. Runde 2: betydningen »om forløb« (eskalere, tage til) fjernet, og »udvikle sig« i skip: alle tre fund var naturlige (»udvikler sig i takt med samfundet«). Skip for vacciner og lægemidler (fagudtryk). »producere« ind, »træne« forrest ved færdigheder. Ligger på grænsen til 0.",
+    "maalt": "3/12, runde 2: 3/12"
+  },
+  "håndtere": {
+    "pos": "v",
+    "level": 1,
+    "q": "Hvad gør de ved det? Løser, behandler eller klarer de det?",
+    "senses": [
+      {
+        "label": "om problemer og opgaver",
+        "words": [
+          "løse",
+          "klare",
+          "tage hånd om",
+          "behandle",
+          "afhjælpe",
+          "tage sig af",
+          "få styr på",
+          "rydde op i",
+          "dæmme op for"
+        ]
+      },
+      {
+        "label": "om sager",
+        "words": [
+          "behandle",
+          "afgøre",
+          "vurdere",
+          "tage stilling til",
+          "undersøge",
+          "følge op på"
+        ]
+      },
+      {
+        "label": "om pres og følelser",
+        "words": [
+          "klare",
+          "bære",
+          "rumme",
+          "leve med",
+          "holde ud",
+          "mestre",
+          "bearbejde"
+        ]
+      },
+      {
+        "label": "om værktøjer og regler",
+        "words": [
+          "bruge",
+          "betjene",
+          "styre",
+          "regulere",
+          "administrere",
+          "forvalte"
+        ]
+      }
+    ],
+    "skip": [
+      "~ med forsigtighed",
+      "~ med varsomhed",
+      "~ forsigtigt",
+      "~ fødevarer",
+      "~ affald",
+      "~ farligt affald",
+      "~ kemikalier",
+      "~ personoplysninger",
+      "~ personfølsomme oplysninger",
+      "~ kontanter",
+      "til at ~",
+      "nem at ~",
+      "nemt at ~",
+      "let at ~",
+      "~ hår"
+    ],
+    "note": "kwic 35: ca. 31 nyttige (89 %). Det mest tomme ord i bunken: håndtere problemer, opgaver, sager, AI, usikkerhed, efterslæb. Skip dækker den tekniske betydning (fødevarer, affald, data). Runde 2: enkeltord forrest i første betydning (løse, klare, tage hånd om, behandle), fordi flerordsforslagene bøjes dårligt i passiv (»tages sig af«). »ordne« ud. Skip: »til at håndtere« (= overkommelig) og »nemt at håndtere«.",
+    "maalt": "6/12, runde 2: 11/12"
+  },
+  "sikre": {
+    "pos": "v",
+    "level": 2,
+    "q": "Hvad gør de konkret? Betaler, kontrollerer, kræver eller forbyder de?",
+    "senses": [
+      {
+        "label": "om at give",
+        "words": [
+          "give",
+          "tilbyde",
+          "skaffe",
+          "betale for",
+          "finansiere",
+          "garantere",
+          "love",
+          "tildele"
+        ]
+      },
+      {
+        "label": "om at sørge for",
+        "after": [
+          "at"
+        ],
+        "words": [
+          "kontrollere",
+          "kræve",
+          "sørge for",
+          "forbyde",
+          "forhindre",
+          "støtte",
+          "holde øje med",
+          "tjekke"
+        ]
+      },
+      {
+        "label": "om at bevare og forbedre",
+        "words": [
+          "forbedre",
+          "beskytte",
+          "bevare",
+          "fastholde",
+          "værne om",
+          "forsvare",
+          "opretholde"
+        ]
+      }
+    ],
+    "skip": [
+      "~ sig",
+      "~ sig at",
+      "~ sig mod",
+      "~ mod",
+      "~ på",
+      "helt ~",
+      "~ beviser",
+      "~ spor",
+      "den ~ side",
+      "på den ~ side",
+      "det ~ valg",
+      "~ hænder",
+      "være ~",
+      "er ~ på",
+      "var ~ på",
+      "hurtige og ~",
+      "~ jer",
+      "~ dig",
+      "~ mig",
+      "~ os"
+    ],
+    "note": "kwic 40: ca. 27 nyttige (66 %). Politisk fyldord: sikre ro, bæredygtighed, sammenhæng, kvalitet. Fravalg: »sikre sig« og tillægsordet »sikre« (var sikre på), som kræver ordklassetjek. Runde 2: »sikre, at« gav mest »undefined«, fordi »sørge for« kun er et synonym. Nu står de konkrete handlinger først (kontrollere, kræve, forbyde, støtte), og q nævner dem. »tilbyde« ind ved »give«, »forbedre« ind ved »bevare« (sikre arbejdsmiljøet). Skip: tillægsordet (være sikre på) og »sikre sig/dig«. Kan stadig score lavt på »sikre, at«.",
+    "maalt": "4/12, runde 2: 6/12"
+  },
+  "styrke": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvordan styrkes det? Flere penge, flere folk eller nye regler?",
+    "senses": [
+      {
+        "label": "om indsatser og kvalitet",
+        "words": [
+          "forbedre",
+          "udbygge",
+          "udvide",
+          "løfte",
+          "højne",
+          "fremme",
+          "opruste"
+        ]
+      },
+      {
+        "label": "om penge og ressourcer",
+        "words": [
+          "hæve",
+          "forhøje",
+          "øge",
+          "tilføre",
+          "bevillige",
+          "fordoble"
+        ]
+      },
+      {
+        "label": "om samarbejde",
+        "words": [
+          "uddybe",
+          "udbygge",
+          "pleje",
+          "forbedre",
+          "udvide"
+        ]
+      },
+      {
+        "label": "om rettigheder og position",
+        "words": [
+          "beskytte",
+          "værne om",
+          "udvide",
+          "skærpe",
+          "forsvare"
+        ]
+      }
+    ],
+    "skip": [
+      "styrker og svagheder",
+      "styrke og svagheder",
+      "styrken",
+      "styrkerne",
+      "væbnede styrker",
+      "amerikanske styrker",
+      "danske styrker",
+      "russiske styrker",
+      "ukrainske styrker",
+      "fuld styrke",
+      "sin styrke",
+      "min styrke",
+      "deres styrke",
+      "vores styrke",
+      "hans styrke",
+      "hendes styrke",
+      "ny styrke",
+      "en styrke",
+      "kollektivets styrke",
+      "styrke til at"
+    ],
+    "note": "kwic 35: 6 var navneordet, ca. 24 af 29 udsagnsord nyttige (80 %). Styrke det nære sundhedsvæsen, tilsynet, den danske model, trivslen. Skip tager navneordet. Ordklassetjek er bedre. Runde 2: »om penge og ressourcer« (hæve, forhøje) blev vist først uanset sammenhæng og passede dårligt. Nu står en bred betydning først (forbedre, udbygge, udvide, løfte). »træne« ud. Ingen nye skip: navneordet er rettet i programmet.",
+    "maalt": "4/12, runde 2: 4/12"
+  },
+  "øge": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvor meget? Sig tallet, eller skriv mere eller flere.",
+    "senses": [
+      {
+        "label": "om beløb og satser",
+        "words": [
+          "hæve",
+          "forhøje",
+          "sætte op",
+          "fordoble",
+          "løfte",
+          "skrue op for"
+        ]
+      },
+      {
+        "label": "om tid og omfang",
+        "words": [
+          "forlænge",
+          "udvide",
+          "udbygge",
+          "forstærke"
+        ]
+      }
+    ],
+    "skip": [
+      "~ risikoen",
+      "~ risikoen for",
+      "~ chancen",
+      "~ chancerne",
+      "~ sandsynligheden"
+    ],
+    "note": "kwic 35: ca. 15 nyttige (44 %). 14 er tillægsordet »øget« (øget fokus, øget brug), hvor »mere« eller »flere« er bedre. Det står i q, fordi COR ikke kender gradbøjede former. Fravalg: øge risikoen, og hvor tallet står.",
+    "maalt": "0/12"
+  },
+  "mindske": {
+    "pos": "v",
+    "level": 0,
+    "q": "Hvor meget, og hvordan? Sig tallet eller hvad der gøres.",
+    "senses": [
+      {
+        "label": "om tal og omfang",
+        "words": [
+          "sænke",
+          "halvere",
+          "begrænse",
+          "skære ned på",
+          "skrue ned for",
+          "bremse"
+        ]
+      },
+      {
+        "label": "om pres og belastning",
+        "words": [
+          "lette",
+          "dæmpe",
+          "lindre",
+          "aflaste",
+          "fjerne"
+        ]
+      },
+      {
+        "label": "om magt og muligheder",
+        "words": [
+          "begrænse",
+          "indskrænke",
+          "svække",
+          "udhule",
+          "beskære"
+        ]
+      }
+    ],
+    "skip": [
+      "~ risikoen",
+      "~ risikoen for",
+      "~ sandsynligheden"
+    ],
+    "note": "kwic 35 (236 i alt): ca. 15 nyttige (45 %). Mest »mindske uligheden/frafaldet« uden mål. Fravalg: mindske risikoen for, som er fast og præcist.",
+    "maalt": "0/12"
+  },
+  "have fokus på": {
+    "pos": "v",
+    "level": 1,
+    "q": "Hvad gør de? Prioriterer, arbejder for eller holder øje med?",
+    "senses": [
+      {
+        "label": "om prioritering",
+        "words": [
+          "prioritere",
+          "koncentrere sig om",
+          "lægge vægt på",
+          "satse på",
+          "arbejde for",
+          "kæmpe for",
+          "gå op i"
+        ]
+      },
+      {
+        "label": "før at",
+        "after": [
+          "at"
+        ],
+        "words": [
+          "arbejde for",
+          "sørge for",
+          "handle om",
+          "satse på",
+          "prøve"
+        ]
+      },
+      {
+        "label": "om indhold",
+        "words": [
+          "handle om",
+          "dreje sig om",
+          "behandle",
+          "beskæftige sig med",
+          "undersøge"
+        ]
+      },
+      {
+        "label": "om opmærksomhed",
+        "words": [
+          "holde øje med",
+          "kritisere",
+          "følge",
+          "interessere sig for",
+          "være optaget af",
+          "være præget af"
+        ]
+      }
+    ],
+    "skip": [
+      "~ bolden"
+    ],
+    "note": "kwic 35: 34 nyttige. Navneordsstil som »sætte fokus på«. Ofte står et ord imellem (har stort/særligt/haft nok fokus på) og »der har været fokus på«, som et nøjagtigt match ikke fanger. Runde 2: ny betydning efter »at« (»skal have fokus på at udvikle« = handle om at, arbejde for at). »kritisere« og »være præget af« ind ved opmærksomhed. Skippet »~ fokus på bolden« rettet til »~ bolden«.",
+    "maalt": "9/12, runde 2: 10/12"
+  },
+  "sætte fokus på": {
+    "pos": "v",
+    "level": 0,
+    "note": "Sprunget over efter aftale: stiltjekket har den allerede som floskel.",
+    "aldrig": true
+  },
+  "ting": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilke ting? Sig, hvad det er: opgaver, regler, idéer?",
+    "senses": [
+      {
+        "label": "om sager og emner",
+        "words": [
+          "opgave",
+          "problem",
+          "punkt",
+          "spørgsmål",
+          "sag",
+          "forhold",
+          "emne",
+          "idé",
+          "regel",
+          "detalje"
+        ]
+      },
+      {
+        "label": "om genstande",
+        "words": [
+          "genstand",
+          "ejendel",
+          "redskab",
+          "møbel",
+          "papir",
+          "vare"
+        ]
+      }
+    ],
+    "skip": [
+      "~ og sager",
+      "ingen ~",
+      "én ~ er sikker",
+      "en ~ er sikker",
+      "én ~ er",
+      "en ~ er",
+      "én ~ ad gangen",
+      "en ~ ad gangen",
+      "tage ~ som de kommer",
+      "kalde ~ ved deres rette navn",
+      "ingen verdens ~",
+      "speede ~ op",
+      "få ~ til at hænge sammen",
+      "for det første",
+      "én ~",
+      "to ~",
+      "tre ~",
+      "fire ~",
+      "fem ~",
+      "seks ~",
+      "syv ~",
+      "otte ~",
+      "ni ~",
+      "ti ~",
+      "to forskellige ~",
+      "de to ~",
+      "~ du skal huske"
+    ],
+    "note": "kwic 36: 25 nyttige (70 %). »ting og sager«, »én ting er sikker« og listeoverskrifter (»tre ting«) tæller nej. R2: Opgave og punkt først (redaktøren savnede dem). Tilføjet sag, forhold, emne. Fjernet bagage (intet flertal), beslutning, erfaring. Skip: »én ting« og tal + ting (lister). Programmet viser ental efter »masser af ting«: »ting« er ens i ental og flertal, og »af« er ikke et flertalstegn. Det kan ikke løses i data.",
+    "maalt": "5/12, runde 2: 4/12"
+  },
+  "sag": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken sag? Sig, hvad den handler om.",
+    "senses": [
+      {
+        "label": "om emne",
+        "words": [
+          "spørgsmål",
+          "emne",
+          "opgave",
+          "problem",
+          "kamp",
+          "konflikt"
+        ]
+      },
+      {
+        "label": "om retssag",
+        "words": [
+          "klage",
+          "anke",
+          "tvist",
+          "skandale",
+          "strid"
+        ]
+      }
+    ],
+    "skip": [
+      "~ er",
+      "til ~",
+      "for den ~ skyld",
+      "for ~ skyld",
+      "i ~ natur",
+      "ingen ~",
+      "fælles ~",
+      "gøre fælles ~",
+      "ting og ~",
+      "op og ned i ~",
+      "holde sig til ~",
+      "i den ~",
+      "i denne ~",
+      "~ om",
+      "ført ~",
+      "føre ~",
+      "anlægge ~"
+    ],
+    "note": "kwic 36+25: 6 nyttige (10 %). Næsten altid retssag, klagesag eller nyhedssag, og så er ordet præcist nok."
+  },
+  "forhold": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilke forhold? Sig, hvad det handler om.",
+    "senses": [
+      {
+        "label": "om vilkår",
+        "words": [
+          "vilkår",
+          "betingelse",
+          "omstændighed",
+          "løn",
+          "arbejdstid",
+          "arbejdsmiljø",
+          "regel",
+          "økonomi"
+        ]
+      },
+      {
+        "label": "om relation",
+        "after": [
+          "mellem"
+        ],
+        "words": [
+          "relation",
+          "samarbejde",
+          "kontakt",
+          "balance",
+          "venskab",
+          "ægteskab"
+        ]
+      },
+      {
+        "label": "om sag eller handling",
+        "words": [
+          "handling",
+          "hændelse",
+          "episode",
+          "oplysning",
+          "fejl",
+          "overtrædelse"
+        ]
+      }
+    ],
+    "skip": [
+      "i ~ til",
+      "i ~",
+      "set i ~ til",
+      "stå i ~ til",
+      "står i ~ til",
+      "ude af ~",
+      "ordnede ~",
+      "faktiske ~",
+      "under alle ~",
+      "efter ~",
+      "i ~ hertil",
+      "i ~ af"
+    ],
+    "note": "kwic 36: 20 er »i forhold til« (skip). Af de 16 andre er 9 nyttige (56 %). Fravalgt »parforhold« (indeholder ordet).",
+    "maalt": "0/12"
+  },
+  "måde": {
+    "pos": "n",
+    "level": 2,
+    "q": "Kan du skrive »hvordan« eller et biord som »konstruktivt«?",
+    "senses": [
+      {
+        "label": "om fremgangsmåde",
+        "words": [
+          "metode",
+          "vej",
+          "teknik",
+          "greb",
+          "stil",
+          "rutine",
+          "opskrift"
+        ]
+      }
+    ],
+    "skip": [
+      "på den ~",
+      "på samme ~",
+      "på en ~",
+      "på mange ~",
+      "på flere ~",
+      "på ingen ~",
+      "på denne ~",
+      "på en eller anden ~",
+      "på sin ~",
+      "på hver sin ~",
+      "på hver deres ~",
+      "på lige ~",
+      "på bedste ~",
+      "på anden ~",
+      "~ at",
+      "på den her ~",
+      "på nogen ~",
+      "på forskellige ~",
+      "på mange forskellige ~",
+      "på flere forskellige ~",
+      "på en ny ~",
+      "på en helt ny ~",
+      "på en anden ~",
+      "på en bestemt ~",
+      "på alle ~",
+      "på andre ~",
+      "på hvilken ~",
+      "på to ~",
+      "på tre ~",
+      "på fire ~",
+      "på fem ~",
+      "på seks ~",
+      "på syv ~",
+      "på otte ~",
+      "på ni ~",
+      "på ti ~"
+    ],
+    "note": "kwic 32: 12 nyttige (37 %), mest »på en ny/god/rigtig måde«. »på den måde« og »på samme måde« er skip. Fravalgt »fremgangsmåde« (indeholder ordet). R2: Redaktøren ville have »hvordan« eller et biord (»konstruktivt«, »bedst«), ikke et navneord. Det står nu i spørgsmålet. Fjernet »vane«. Skip: »på en ny måde«, »på forskellige måder«, »på den her måde« og tal. Fjernet skip »den ~«, så »den måde, man ...« (→ hvordan) markeres.",
+    "maalt": "4/12, runde 2: 5/12"
+  },
+  "område": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilket område? Navngiv feltet eller stedet.",
+    "senses": [
+      {
+        "label": "om fagfelt",
+        "words": [
+          "sektor",
+          "branche",
+          "fag",
+          "emne",
+          "politik"
+        ]
+      },
+      {
+        "label": "om sted",
+        "words": [
+          "by",
+          "bydel",
+          "kvarter",
+          "egn",
+          "region",
+          "land",
+          "kommune",
+          "landsdel",
+          "zone"
+        ]
+      }
+    ],
+    "skip": [
+      "det offentlige ~",
+      "det private ~",
+      "statens ~",
+      "det statslige ~",
+      "det kommunale ~",
+      "det regionale ~",
+      "offentlige og private ~",
+      "på området",
+      "inden for området",
+      "ordfører på ~",
+      "på nogen ~",
+      "offentlige ~",
+      "geografiske ~",
+      "industriens ~",
+      "udvalgets ~",
+      "to ~",
+      "tre ~",
+      "fire ~",
+      "fem ~",
+      "seks ~",
+      "syv ~",
+      "otte ~",
+      "ni ~",
+      "ti ~",
+      "de tre ~"
+    ],
+    "note": "kwic 32: 14 nyttige (44 %). »på området« om et politikfelt er den typiske vage brug. Overenskomstområder (»statens område«) er skip. R2: Fjernet »felt« (vises som »felten«: forkert køn i bøjningsdata) og »grund«. Tilføjet region og land (Gaza-fundet). Skip: »på området« (redaktøren: fast udtryk, henviser til nævnt felt), overenskomstområder, tal.",
+    "maalt": "3/12, runde 2: 3/12"
+  },
+  "situation": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken situation? Sig, hvad der sker.",
+    "senses": [
+      {
+        "label": "om tilstand",
+        "words": [
+          "krise",
+          "stilling",
+          "knibe",
+          "mangel",
+          "problem"
+        ]
+      },
+      {
+        "label": "om enkelt hændelse",
+        "words": [
+          "episode",
+          "hændelse",
+          "tilfælde",
+          "konflikt",
+          "ulykke",
+          "øjeblik",
+          "møde",
+          "samtale"
+        ]
+      }
+    ],
+    "skip": [
+      "i en ~ hvor",
+      "i en ~, hvor",
+      "i ~ hvor",
+      "i ~, hvor",
+      "i samme ~",
+      "~ hvor",
+      "~, hvor",
+      "sårbar ~",
+      "sårbare ~",
+      "udsat ~",
+      "udsatte ~",
+      "svære ~",
+      "i sådan en ~",
+      "sådan en ~",
+      "i den slags ~",
+      "i denne ~",
+      "den aktuelle ~",
+      "den nuværende ~",
+      "når ~ tillader",
+      "~ tillader",
+      "vende ~",
+      "vendt ~",
+      "vender ~",
+      "~ i betragtning",
+      "styr på ~",
+      "kontrollen over ~",
+      "forståelse for ~"
+    ],
+    "note": "kwic 32: 15 nyttige (47 %). »situationen« dækker ofte over krise, mangel eller en konkret episode. R2: Fjernet økonomi, udsigt og tilstand, tilføjet nød og problem. Mange skip: »i en sårbar situation«, »i denne situation«, »vende situationen«, »når situationen tillader«, »taget situationen i betragtning«.",
+    "maalt": "3/12, runde 2: 3/12"
+  },
+  "problem": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvad er galt? Sig det konkret.",
+    "senses": [
+      {
+        "label": "om noget galt",
+        "words": [
+          "fejl",
+          "mangel",
+          "konflikt",
+          "risiko",
+          "vanskelighed",
+          "hovedpine",
+          "skade"
+        ]
+      }
+    ],
+    "skip": [
+      "~ er",
+      "intet ~",
+      "ikke noget ~",
+      "uden ~",
+      "ingen ~",
+      "hvad er ~",
+      "har vi et ~",
+      "have ~ med",
+      "har ~ med",
+      "~ med at",
+      "løse ~",
+      "løser ~"
+    ],
+    "note": "kwic 32: 6 nyttige (19 %). Oftest er ordet selv det præcise, og problemet forklares straks efter. Det er i stedet forslag til udfordring og problemstilling."
+  },
+  "problemstilling": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvilket problem? Sig, hvad der er galt.",
+    "senses": [
+      {
+        "label": "om problem",
+        "words": [
+          "problem",
+          "spørgsmål",
+          "sag",
+          "dilemma",
+          "konflikt",
+          "opgave",
+          "mangel",
+          "fejl",
+          "vanskelighed"
+        ]
+      }
+    ],
+    "note": "kwic 32: 26 nyttige (81 %). Næsten altid et oppustet »problem« eller »spørgsmål«. Ingen faste udtryk fundet. R2: Tilføjet »sag« (»forholde sig til sagen«). Ellers uændret: problem og spørgsmål ramte 8 af 12. Kønsfejlen (»en problemstilling« → »et problem«) klarer programmet nu.",
+    "maalt": "10/12, runde 2: 9/12"
+  },
+  "udfordring": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvad er svært? Sig det, eller skriv »har svært ved«.",
+    "senses": [
+      {
+        "label": "om noget svært",
+        "words": [
+          "problem",
+          "vanskelighed",
+          "krav",
+          "mangel",
+          "forhindring",
+          "risiko",
+          "opgave"
+        ]
+      },
+      {
+        "label": "om sygdom og handicap",
+        "words": [
+          "sygdom",
+          "lidelse",
+          "problem",
+          "handicap",
+          "diagnose",
+          "depression"
+        ]
+      },
+      {
+        "label": "om ny opgave",
+        "words": [
+          "opgave",
+          "job",
+          "mål",
+          "ansvar",
+          "projekt"
+        ]
+      }
+    ],
+    "skip": [
+      "prøve nye ~",
+      "søge nye ~",
+      "nye ~ i",
+      "fremtidens ~",
+      "fremtidige ~",
+      "nutidige ~",
+      "~ og løsninger"
+    ],
+    "note": "kwic 32: 24 nyttige (75 %). Ofte omskrivning af problem, og »psykiske udfordringer« af sygdom. Fravalgt »knast« (sjælden) og »ordblindhed« (ikke i COR). R2: Spørgsmålet nævner »har svært ved« (redaktørens forslag). Fjernet besvær, angst, stress (intet flertal, og »udfordringer« står oftest i flertal). »problem« også under sygdom (»psykiske problemer«). Skip »fremtidens udfordringer«.",
+    "maalt": "8/12, runde 2: 10/12"
+  },
+  "aspekt": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilket aspekt? Skriv det direkte: økonomien, ikke det økonomiske.",
+    "senses": [
+      {
+        "label": "om en side",
+        "words": [
+          "side",
+          "hensyn",
+          "træk",
+          "spørgsmål",
+          "punkt",
+          "følge",
+          "konsekvens"
+        ]
+      }
+    ],
+    "note": "kwic 32: 23 nyttige (72 %). »det økonomiske aspekt« kan næsten altid blive »økonomien«, derfor spørgsmålet.",
+    "maalt": "2/12"
+  },
+  "element": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvilke elementer? Nævn dem.",
+    "senses": [
+      {
+        "label": "om dele af aftale",
+        "words": [
+          "punkt",
+          "del",
+          "krav",
+          "regel",
+          "forslag",
+          "paragraf",
+          "fag",
+          "modul"
+        ]
+      },
+      {
+        "label": "om del af helhed",
+        "words": [
+          "del",
+          "brik",
+          "side",
+          "ingrediens",
+          "grund"
+        ]
+      },
+      {
+        "label": "om træk",
+        "after": [
+          "af"
+        ],
+        "words": [
+          "træk",
+          "spor",
+          "præg",
+          "tegn",
+          "islæt"
+        ]
+      }
+    ],
+    "skip": [
+      "i sit rette ~",
+      "i sit ~"
+    ],
+    "note": "kwic 32: 17 nyttige (53 %), mest »elementer i aftalen/udspillet«. Fravalgt »strejf« (sjælden). R2: Ny betydning »om del af helhed« (del, brik), fordi »et vigtigt element« to gange ikke passede med aftaleordene. »del« også i aftalebetydningen.",
+    "maalt": "6/12, runde 2: 10/12"
+  },
+  "faktor": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilke faktorer? Nævn dem, eller skriv årsager.",
+    "senses": [
+      {
+        "label": "om årsag",
+        "words": [
+          "årsag",
+          "grund",
+          "forhold",
+          "forklaring",
+          "forudsætning",
+          "betingelse",
+          "drivkraft",
+          "hensyn"
+        ]
+      }
+    ],
+    "skip": [
+      "med en ~",
+      "en ~ på",
+      "~ der skal spille",
+      "nævnte ~",
+      "førnævnte ~",
+      "disse ~",
+      "de nævnte ~",
+      "to ~",
+      "tre ~",
+      "fire ~",
+      "fem ~",
+      "seks ~",
+      "syv ~",
+      "otte ~",
+      "ni ~",
+      "ti ~"
+    ],
+    "note": "kwic 32: 14 nyttige (44 %). Ofte fulgt af en opremsning, og så tæller det nej. »en faktor 4« (tal) er skip. R2: Tilføjet »forhold« (savnet to gange), fjernet »risiko«. Skip: tal og »nævnte/disse faktorer« (henviser til liste), »faktorer, der skal spille«.",
+    "maalt": "5/12, runde 2: 3/12"
+  },
+  "del": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken del? Sig, hvad det er.",
+    "senses": [
+      {
+        "label": "om stykke af helhed",
+        "words": [
+          "afsnit",
+          "kapitel",
+          "stykke",
+          "sektion",
+          "punkt"
+        ]
+      }
+    ],
+    "skip": [
+      "en ~ af",
+      "en ~",
+      "~ artikel",
+      "begge ~",
+      "en stor ~",
+      "stor ~ af",
+      "største ~ af",
+      "for en ~",
+      "for mit ~",
+      "for sit ~",
+      "for vores ~",
+      "til ~",
+      "få ~ i",
+      "tage ~ i",
+      "~ af",
+      "en god ~",
+      "en hel ~"
+    ],
+    "note": "kwic 32: 1 nyttig. Domineret af »en del af«, »en stor del«, »begge dele« og knappen »Del artikel« (verbum). Lang skip-liste, hvis ordet senere tages med."
+  },
+  "emne": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilket emne? Nævn det.",
+    "senses": [
+      {
+        "label": "om tema",
+        "words": [
+          "spørgsmål",
+          "tema",
+          "problem",
+          "debat",
+          "konflikt"
+        ]
+      }
+    ],
+    "skip": [
+      "om ~",
+      "~ for"
+    ],
+    "note": "kwic 32+25: 8 nyttige (14 %). »emnet« peger som regel tilbage på noget, der lige er nævnt."
+  },
+  "oplevelse": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvad skete der? Fortæl det.",
+    "senses": [
+      {
+        "label": "om noget der skete",
+        "words": [
+          "episode",
+          "hændelse",
+          "møde",
+          "begivenhed",
+          "minde",
+          "chok",
+          "eventyr",
+          "skuffelse"
+        ]
+      },
+      {
+        "label": "om indtryk",
+        "after": [
+          "af"
+        ],
+        "words": [
+          "indtryk",
+          "fornemmelse",
+          "følelse",
+          "erfaring",
+          "opfattelse",
+          "vurdering"
+        ]
+      }
+    ],
+    "skip": [
+      "min ~ er",
+      "aha-~",
+      "kultur & ~",
+      "en ~ rigere"
+    ],
+    "note": "kwic 32: 13 nyttige (41 %). »har den oplevelse, at« (= mener) og »deres oplevelser« uden indhold er de vage. »min oplevelse er« er skip som ærlig meningsmarkør.",
+    "maalt": "1/12"
+  },
+  "indsats": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken indsats? Sig, hvem der gør hvad.",
+    "senses": [
+      {
+        "label": "om tilbud til borgere",
+        "words": [
+          "tilbud",
+          "forløb",
+          "hjælp",
+          "behandling",
+          "ordning",
+          "kursus",
+          "vejledning",
+          "projekt"
+        ]
+      },
+      {
+        "label": "om arbejde mod noget",
+        "after": [
+          "mod",
+          "for"
+        ],
+        "words": [
+          "kampagne",
+          "projekt",
+          "plan",
+          "kontrol",
+          "kamp",
+          "tilsyn"
+        ]
+      },
+      {
+        "label": "om arbejde og kræfter",
+        "words": [
+          "arbejde",
+          "bidrag",
+          "kampagne",
+          "satsning",
+          "præstation"
+        ]
+      }
+    ],
+    "skip": [
+      "gøre en ~",
+      "gør en ~",
+      "gjorde en ~",
+      "gjort en ~",
+      "en ekstra ~",
+      "en særlig ~",
+      "gøre en ekstra ~",
+      "gjort en særlig ~",
+      "ydet en ~",
+      "yde en ~",
+      "beskæftigelsesrettet ~",
+      "beskæftigelsesrettede ~",
+      "jobrettet ~",
+      "som ~"
+    ],
+    "note": "kwic 32: 21 nyttige (66 %). Forvaltningssprog for tilbud, forløb og kampagner. Fravalgt »slæb« (sjælden). R2: Kampagne og projekt nu også i betydninger, der vises uden »mod/for« (savnet to gange). Fjernet slid, støtte, aktivering, engagement (intet flertal eller lån). Skip: »en ekstra/særlig indsats«, »beskæftigelsesrettet indsats« (fagudtryk).",
+    "maalt": "7/12, runde 2: 3/12"
+  },
+  "fokus": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvad gør de? Skriv fx »prioriterer« eller »holder øje med«.",
+    "senses": [
+      {
+        "label": "om opmærksomhed",
+        "words": [
+          "opmærksomhed",
+          "vægt",
+          "prioritet",
+          "interesse",
+          "koncentration"
+        ]
+      }
+    ],
+    "skip": [
+      "sætte ~ på",
+      "sætter ~ på",
+      "satte ~ på",
+      "sat ~ på",
+      "sættes ~ på",
+      "sætte ~",
+      "sætter ~",
+      "satte ~",
+      "sat ~",
+      "sættes ~",
+      "sætter vi ~",
+      "satte vi ~",
+      "~ og opmærksomhed"
+    ],
+    "note": "kwic 32: 21 nyttige (66 %): »have fokus på«, »med fokus på«, »øget fokus«. »sætte fokus på« er skip, fordi stiltjekket allerede tager floskelen. Fravalgt »hovedsag« (sjælden). R2: Fjernet betydningen »have fokus på« med udsagnsord: de blev vist i navneform. Udsagnsordene står nu i spørgsmålet. Tilføjet »koncentration«, fjernet »mål«. Flere skip for »sætte fokus«.",
+    "maalt": "8/12, runde 2: 9/12"
+  },
+  "udvikling": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvad har ændret sig? Steg det, faldt det, blev det bedre?",
+    "senses": [
+      {
+        "label": "om tal og tendenser",
+        "words": [
+          "stigning",
+          "fald",
+          "tendens",
+          "vækst",
+          "forbedring",
+          "fremgang",
+          "tilbagegang",
+          "forværring"
+        ]
+      }
+    ],
+    "skip": [
+      "forskning og ~",
+      "personlig ~",
+      "rivende ~",
+      "faglig ~",
+      "i konstant ~",
+      "den teknologiske ~",
+      "følge ~",
+      "følger ~",
+      "fulgt ~",
+      "bæredygtig ~",
+      "~ af",
+      "videre ~",
+      "personlige ~",
+      "individets ~",
+      "faglige ~",
+      "unges ~"
+    ],
+    "note": "kwic 32: 16 nyttige (50 %). »udviklingen« om tal skjuler, om noget steg eller faldt. »forskning og udvikling« og »personlig udvikling« er skip. R2: Fjernet betydningen med »af« og tilføjet skip »udvikling af«: redaktøren fandt »udvikling af software/tests« præcist. Tendens rykket frem (har flertal). Skip personlig og faglig udvikling i flere former.",
+    "maalt": "5/12, runde 2: 4/12"
+  },
+  "mulighed": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvilken mulighed? Ofte kan du bare skrive »kan«.",
+    "senses": [
+      {
+        "label": "om chance",
+        "words": [
+          "chance",
+          "tilbud",
+          "valg",
+          "alternativ",
+          "adgang",
+          "lejlighed",
+          "udsigt",
+          "plads"
+        ]
+      }
+    ],
+    "skip": [
+      "gribe ~",
+      "benytte ~",
+      "når ~ byder sig",
+      "~ernes land"
+    ],
+    "note": "kwic 32: 12 nyttige (38 %). »har/får mulighed for at« kan ofte blive »kan«, derfor er den betydning først og nævnt i spørgsmålet. R2: Fjernet betydningen »have mulighed for« (udsagnsordene blev vist i navneform: »haven ret til«). »kan« står i spørgsmålet. Fjernet »ret« (»retter« i flertal).",
+    "maalt": "4/12, runde 2: 7/12"
+  },
+  "løsning": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvilken løsning? Sig, hvad de vil gøre.",
+    "senses": [
+      {
+        "label": "om svar på problem",
+        "words": [
+          "ordning",
+          "forslag",
+          "plan",
+          "aftale",
+          "model",
+          "svar",
+          "idé",
+          "kompromis",
+          "greb",
+          "udvej"
+        ]
+      },
+      {
+        "label": "om teknik og it",
+        "words": [
+          "anlæg",
+          "program",
+          "system",
+          "værktøj",
+          "platform"
+        ]
+      }
+    ],
+    "skip": [
+      "del af ~",
+      "en del af ~",
+      "den rigtige ~",
+      "mulig ~",
+      "aftalebaserede ~",
+      "svar på ~"
+    ],
+    "note": "kwic 32: 14 nyttige (44 %). »finde en løsning« og »konkrete løsninger« uden indhold er de vage. »AI-løsninger« fanges af betydningen om teknik. R2: »ordning« først (passede to gange), tilføjet »anlæg« (vvs). Skip »den rigtige løsning« og »mulig løsning« (rubrikker).",
+    "maalt": "4/12, runde 2: 7/12"
+  },
+  "resultat": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilket resultat? Sig, hvad der kom ud af det.",
+    "senses": [
+      {
+        "label": "om noget opnået",
+        "words": [
+          "fremskridt",
+          "gevinst",
+          "forbedring",
+          "sejr",
+          "succes",
+          "fremgang",
+          "besparelse",
+          "aftale"
+        ]
+      },
+      {
+        "label": "om fund",
+        "words": [
+          "fund",
+          "konklusion",
+          "tal",
+          "svar",
+          "måling",
+          "opgørelse"
+        ]
+      },
+      {
+        "label": "som følge",
+        "after": [
+          "af"
+        ],
+        "words": [
+          "følge",
+          "konsekvens",
+          "virkning",
+          "udfald",
+          "produkt"
+        ]
+      }
+    ],
+    "skip": [
+      "som ~ af",
+      "som et ~ af"
+    ],
+    "note": "kwic 32: 12 nyttige (38 %). »skabe resultater« og »gode resultater« er de vage. Undersøgelsesresultater er oftest præcise.",
+    "maalt": "2/12"
+  },
+  "ændring": {
+    "pos": "n",
+    "level": 2,
+    "q": "Hvilken ændring? Sig, hvad der bliver anderledes.",
+    "senses": [
+      {
+        "label": "om regler og vilkår",
+        "words": [
+          "omlægning",
+          "stramning",
+          "lempelse",
+          "forbedring",
+          "forringelse",
+          "nedskæring",
+          "stigning",
+          "fald",
+          "reform",
+          "justering"
+        ]
+      }
+    ],
+    "skip": [
+      "fysiske ~"
+    ],
+    "note": "kwic 32: 12 nyttige (38 %). Forslagene er retningsord (stramning, lempelse, nedskæring), som siger, hvad der ændres. R2: »omlægning« først (passede tre gange). Skip »fysiske ændringer«.",
+    "maalt": "7/12, runde 2: 5/12"
+  },
+  "effekt": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken effekt? Sig, hvad der skete eller vil ske.",
+    "senses": [
+      {
+        "label": "om virkning",
+        "words": [
+          "konsekvens",
+          "virkning",
+          "resultat",
+          "gevinst",
+          "forbedring",
+          "stigning",
+          "fald",
+          "bivirkning"
+        ]
+      }
+    ],
+    "skip": [
+      "dynamiske ~",
+      "afledte ~",
+      "med øjeblikkelig ~",
+      "med omgående ~",
+      "positive ~ af",
+      "~ for pengene",
+      "mere ~ for",
+      "evaluere ~",
+      "museets ~",
+      "personlige ~",
+      "positiv ~ for",
+      "negativ ~ for"
+    ],
+    "note": "kwic 32: 11 nyttige (34 %). Meget er fagsprog (dynamiske og afledte effekter, medicin), som er skip eller præcist. R2: Fjernet betydningen »effekt på« med udsagnsord (vist i navneform). Fjernet »følge« (bøjningsdata giver »følget«). Tilføjet »resultat«. Skip forskningssprog og »museets effekter« (genstande).",
+    "maalt": "3/12, runde 2: 2/12"
+  },
+  "betydning": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvad ændrer det, og for hvem? Kan du skrive »påvirker«?",
+    "senses": [
+      {
+        "label": "have betydning for",
+        "after": [
+          "for"
+        ],
+        "words": [
+          "konsekvens",
+          "værdi",
+          "gevinst",
+          "ulempe"
+        ]
+      },
+      {
+        "label": "om vigtighed",
+        "words": [
+          "vægt",
+          "værdi",
+          "indflydelse",
+          "magt"
+        ]
+      }
+    ],
+    "skip": [
+      "ordets ~",
+      "ordenes ~",
+      "i ~",
+      "i den ~",
+      "i bred ~",
+      "i ordets bedste ~",
+      "dobbelt ~",
+      "i overført ~",
+      "bogstavelig ~",
+      "bogstavelige ~",
+      "bredere ~",
+      "i den bredere ~",
+      "en ny ~",
+      "en helt ny ~",
+      "ny ~",
+      "~ om",
+      "har det en ~",
+      "har det ~"
+    ],
+    "note": "kwic 32: 17 nyttige (53 %). »få stor betydning for« kan ofte blive et udsagnsord (påvirke, ramme). »ordets betydning« er skip. R2: Fjernet udsagnsordene (vist i navneform). »påvirker« står i spørgsmålet. Efter »for« nu kun ord, der tager »for«: konsekvens, værdi, gevinst, ulempe. »indflydelse« kun uden »for« (kræver »på«). Fjernet følge, virkning. Skip ordbetydning (»i overført betydning«, »en ny betydning«) og »betydning, om«.",
+    "maalt": "4/12, runde 2: 8/12"
+  },
+  "rolle": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken rolle? Sig, hvad de gør.",
+    "senses": [
+      {
+        "label": "spille en rolle",
+        "words": [
+          "opgave",
+          "ansvar",
+          "funktion",
+          "indflydelse",
+          "plads",
+          "magt",
+          "andel"
+        ]
+      },
+      {
+        "label": "om job",
+        "after": [
+          "som"
+        ],
+        "words": [
+          "job",
+          "stilling",
+          "post",
+          "hverv",
+          "opgave"
+        ]
+      }
+    ],
+    "skip": [
+      "spille en central ~",
+      "spiller en central ~",
+      "spillede en central ~",
+      "spillet en central ~",
+      "i ~ som",
+      "påtage sig ~",
+      "spille ~ for"
+    ],
+    "note": "kwic 32: 16 nyttige (50 %). »spille en central rolle« er skip, fordi stiltjekket tager floskelen. »spille en større/vigtig rolle« markeres.",
+    "maalt": "1/12"
+  },
+  "ressource": {
+    "pos": "n",
+    "level": 2,
+    "q": "Hvilke ressourcer? Penge, folk eller tid?",
+    "senses": [
+      {
+        "label": "om penge og folk",
+        "words": [
+          "penge",
+          "bevilling",
+          "medarbejder",
+          "budget",
+          "lokale",
+          "redskab"
+        ]
+      },
+      {
+        "label": "om personlige kræfter",
+        "words": [
+          "kraft",
+          "evne",
+          "styrke",
+          "netværk"
+        ]
+      }
+    ],
+    "skip": [
+      "human ~",
+      "human ~ management",
+      "krav og ~",
+      "opgaver og ~",
+      "tid og ~",
+      "tiden og ~",
+      "kræfter og ~"
+    ],
+    "note": "kwic 32: 22 nyttige (69 %). Næsten altid penge, folk eller tid, derfor spørgsmålet. R2: Fjernet tid, personale, energi, overskud, arbejdskraft (vises forkert i flertal: »tider«, »energier«). Tid står i spørgsmålet. Tilføjet redskab og kraft (»kræfter«, savnet). Skip faste par: »krav og ressourcer«, »tid og ressourcer«.",
+    "maalt": "7/12, runde 2: 6/12"
+  },
+  "tiltag": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilket tiltag? Sig, hvad de gør eller indfører.",
+    "senses": [
+      {
+        "label": "om politik",
+        "words": [
+          "forslag",
+          "lov",
+          "regel",
+          "ordning",
+          "krav",
+          "tilskud",
+          "afgift",
+          "forbud",
+          "kampagne"
+        ]
+      },
+      {
+        "label": "på arbejdspladsen",
+        "words": [
+          "forsøg",
+          "projekt",
+          "kursus",
+          "aftale",
+          "møde",
+          "rutine",
+          "vane"
+        ]
+      }
+    ],
+    "note": "kwic 32: 26 nyttige (81 %). Rent forvaltningssprog. Fravalgt »initiativ« og »indsats« (samme bunke).",
+    "maalt": "2/12"
+  },
+  "initiativ": {
+    "pos": "n",
+    "level": 1,
+    "q": "Hvilket initiativ? Sig, hvad der konkret sker.",
+    "senses": [
+      {
+        "label": "om politik og projekter",
+        "words": [
+          "forslag",
+          "reform",
+          "lov",
+          "regel",
+          "ordning",
+          "pulje",
+          "kampagne",
+          "forsøg",
+          "projekt"
+        ]
+      }
+    ],
+    "skip": [
+      "tage ~ til",
+      "tog ~ til",
+      "taget ~ til",
+      "tager ~ til",
+      "tage ~",
+      "tog ~",
+      "taget ~",
+      "tager ~",
+      "på eget ~",
+      "på ~ af",
+      "~ til",
+      "årets ~",
+      "privat ~",
+      "initiativet",
+      "nyt ~",
+      "en række ~"
+    ],
+    "note": "kwic 32: 21 nyttige (66 %). »tage initiativ til« er skip. R2: Tilføjet »reform« (savnet), fjernet »kursus«. Skip »initiativet«: i kwic 30 henviser bestemt ental næsten altid tilbage til et navngivet tiltag. Også skip »nyt initiativ« (rubrikker).",
+    "maalt": "3/12, runde 2: 7/12"
+  },
+  "proces": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken proces? Sig, hvad der skal ske, og hvem der gør det.",
+    "senses": [
+      {
+        "label": "om forløb",
+        "words": [
+          "forløb",
+          "forhandling",
+          "høring",
+          "arbejde",
+          "møde",
+          "sagsbehandling",
+          "ansættelse",
+          "planlægning"
+        ]
+      },
+      {
+        "label": "om arbejdsgang",
+        "words": [
+          "arbejdsgang",
+          "rutine",
+          "procedure",
+          "metode",
+          "system"
+        ]
+      }
+    ],
+    "skip": [
+      "gøre kort ~",
+      "gør kort ~",
+      "gjorde kort ~",
+      "gjort kort ~"
+    ],
+    "note": "kwic 32: 17 nyttige (53 %). »i processen« og »den videre proces« er de vage.",
+    "maalt": "2/12"
+  },
+  "kvalitet": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvad gør det godt eller dårligt? Sig det konkret.",
+    "senses": [
+      {
+        "label": "om hvor godt",
+        "words": [
+          "standard",
+          "præcision",
+          "omhu",
+          "sikkerhed",
+          "indhold",
+          "service",
+          "faglighed"
+        ]
+      },
+      {
+        "label": "om egenskaber",
+        "words": [
+          "egenskab",
+          "evne",
+          "styrke",
+          "talent",
+          "dyd"
+        ]
+      }
+    ],
+    "skip": [
+      "styrelsen for undervisning og ~",
+      "undervisning og ~"
+    ],
+    "note": "kwic 32: 15 nyttige (47 %). »høj kvalitet« siger ikke hvad. Fravalgt »grundighed« og »holdbarhed« (ikke i COR).",
+    "maalt": "1/12"
+  },
+  "værdi": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken værdi? Sig, hvad nogen får ud af det.",
+    "senses": [
+      {
+        "label": "skabe værdi",
+        "words": [
+          "gavn",
+          "nytte",
+          "indtjening",
+          "gevinst",
+          "fordel",
+          "glæde",
+          "overskud",
+          "hjælp"
+        ]
+      },
+      {
+        "label": "om holdninger",
+        "words": [
+          "holdning",
+          "princip",
+          "ideal",
+          "overbevisning",
+          "moral",
+          "tro",
+          "tradition"
+        ]
+      }
+    ],
+    "skip": [
+      "til en ~ af",
+      "en ~ af",
+      "~ for pengene",
+      "pålydende ~"
+    ],
+    "note": "kwic 32: 15 nyttige (47 %). »skabe værdi« og »vores værdier« er de vage. Pengeværdi er præcis.",
+    "maalt": "2/12"
+  },
+  "perspektiv": {
+    "pos": "n",
+    "level": 2,
+    "q": "Hvilket perspektiv? Sig, hvem der ser, og hvad de ser.",
+    "senses": [
+      {
+        "label": "perspektiv på",
+        "after": [
+          "på"
+        ],
+        "words": [
+          "syn",
+          "blik",
+          "bud",
+          "vinkel"
+        ]
+      },
+      {
+        "label": "om synsvinkel",
+        "words": [
+          "synsvinkel",
+          "ståsted",
+          "syn",
+          "holdning",
+          "side",
+          "interesse"
+        ]
+      },
+      {
+        "label": "om nye idéer",
+        "words": [
+          "indsigt",
+          "idé",
+          "viden",
+          "overblik",
+          "fordel",
+          "erfaring",
+          "indblik"
+        ]
+      }
+    ],
+    "skip": [
+      "sætte i ~",
+      "sætter i ~",
+      "sat i ~",
+      "sætte tingene i ~",
+      "sætte det i ~",
+      "ud i ~",
+      "i historisk ~",
+      "i et historisk ~",
+      "i et længere ~",
+      "få ~ på",
+      "få lidt ~ på",
+      "kortsigtet ~",
+      "langsigtet ~",
+      "længere ~",
+      "historisk ~",
+      "fem-årigt ~",
+      "femårigt ~",
+      "i ~"
+    ],
+    "note": "kwic 32: 24 nyttige (75 %): »fra et økonomisk perspektiv« og »nye perspektiver«. »synsvinkel« og »standpunkt« er sjældne i COR, men velkendte. R2: Ny betydning efter »på« (syn på, bud på). Tilføjet overblik og fordel (savnet), fjernet standpunkt, udsyn, forslag. Skip »få perspektiv på«, »sætte i perspektiv« og tidsperspektiver.",
+    "maalt": "4/12, runde 2: 6/12"
+  },
+  "niveau": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilket niveau? Sig, hvor højt, eller hvad de kan.",
+    "senses": [
+      {
+        "label": "om faglighed",
+        "words": [
+          "krav",
+          "sværhedsgrad",
+          "standard",
+          "viden",
+          "pensum",
+          "karakter"
+        ]
+      },
+      {
+        "label": "om mængde",
+        "words": [
+          "højde",
+          "mængde",
+          "tal",
+          "sats",
+          "leje",
+          "beløb",
+          "andel"
+        ]
+      },
+      {
+        "label": "om lag i system",
+        "words": [
+          "led",
+          "trin",
+          "lag",
+          "plan"
+        ]
+      }
+    ],
+    "skip": [
+      "på samme ~ som",
+      "på samme ~",
+      "på ~ med",
+      "på kommunalt ~",
+      "på nationalt ~",
+      "på regionalt ~",
+      "på lokalt ~",
+      "på politisk ~",
+      "på europæisk ~",
+      "a-~",
+      "b-~",
+      "c-~"
+    ],
+    "note": "kwic 32: 11 nyttige (34 %). »det faglige niveau« er en fast term i uddannelsesstof. Fravalgt »kunnen« (sjælden og stiv).",
+    "maalt": "2/12"
+  },
+  "folk": {
+    "pos": "n",
+    "level": 2,
+    "q": "Hvilke folk? Sig, hvem de er.",
+    "senses": [
+      {
+        "label": "om mennesker",
+        "words": [
+          "borger",
+          "medarbejder",
+          "medlem",
+          "kollega",
+          "vælger",
+          "kunde",
+          "jobsøgende",
+          "beboer",
+          "patient",
+          "forælder"
+        ]
+      }
+    ],
+    "skip": [
+      "oprindelige ~",
+      "det danske ~",
+      "~ og fæ",
+      "~ og land",
+      "folket",
+      "folkets",
+      "~ omkring",
+      "~ i embedsværket"
+    ],
+    "note": "kwic 32: 12 nyttige (38 %). Forslagene er grupper, skrevet i ental som briefen kræver. R2: Ansat og ledig erstattet af medarbejder og jobsøgende (tillægsord bøjes ikke som navneord). Skip »folket« (ordspil, nation). Hovedfejlen er i programmet: »folk« er altid flertal, men forslagene vises i ental (7 af 12 fund). Vælg flertal for »folk« i programmet, ellers scorer ordet lavt igen.",
+    "maalt": "4/12, runde 2: 5/12",
+    "flertal": true
+  },
+  "person": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken person? Sig, hvem det er.",
+    "senses": [
+      {
+        "label": "om menneske",
+        "words": [
+          "borger",
+          "ansat",
+          "kollega",
+          "leder",
+          "patient",
+          "kunde",
+          "medlem"
+        ]
+      }
+    ],
+    "skip": [
+      "per ~",
+      "pr. ~",
+      "i egen høje ~",
+      "juridisk ~",
+      "~ med handicap"
+    ],
+    "note": "kwic 32: 5 nyttige (16 %). Mest statistik (»40.000 personer«), som er præcist nok."
+  },
+  "menneske": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilke mennesker? Sig, hvem de er.",
+    "senses": [
+      {
+        "label": "om grupper",
+        "words": [
+          "borger",
+          "medarbejder",
+          "kollega",
+          "medlem",
+          "politiker",
+          "patient",
+          "elev",
+          "bruger",
+          "jobsøgende",
+          "pårørende"
+        ]
+      }
+    ],
+    "skip": [
+      "talent for ~",
+      "det enkelte ~",
+      "unge ~",
+      "~ med handicap",
+      "et helt ~",
+      "~ til ~",
+      "~ af kød og blod",
+      "som ~",
+      "de ~ der",
+      "hele ~",
+      "et par ~",
+      "andre ~",
+      "fremmede ~",
+      "yngre ~",
+      "rigtige ~",
+      "et ungt ~",
+      "de fleste ~"
+    ],
+    "note": "kwic 34: 12 nyttige (35 %). »Talent for mennesker« (en pris) giver mange hits og er skip. R2: Fjernet ansat, ledig, frivillig (tillægsord, bøjes ikke til »ledige«). Tilføjet medlem, politiker (savnet), jobsøgende. Skip: »de mennesker, der« (ledsætningen præciserer), »hele mennesker«, »et par mennesker«, »andre mennesker«.",
+    "maalt": "4/12, runde 2: 0/12"
+  },
+  "sted": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilket sted? Navngiv det, fx byen eller arbejdspladsen.",
+    "senses": [
+      {
+        "label": "om lokalitet",
+        "words": [
+          "land",
+          "by",
+          "egn",
+          "kommune",
+          "region",
+          "kvarter",
+          "bygning",
+          "arbejdsplads",
+          "skole",
+          "institution"
+        ]
+      }
+    ],
+    "skip": [
+      "i ~",
+      "i ~ for",
+      "finde ~",
+      "finder ~",
+      "fandt ~",
+      "fundet ~",
+      "af ~",
+      "til ~",
+      "på ~",
+      "et andet ~",
+      "ét ~",
+      "andre ~",
+      "begge ~",
+      "de ~ hvor",
+      "det ~ hvor",
+      "et eller andet ~",
+      "et ~ hen",
+      "første ~",
+      "til stede",
+      "ingen ~",
+      "alle ~",
+      "visse ~",
+      "flere ~",
+      "mange ~",
+      "enkelte ~",
+      "nogen ~",
+      "helst ~",
+      "~ hen",
+      "et godt ~",
+      "rigt ~",
+      "de rigtige ~",
+      "det rigtige ~",
+      "forkerte ~",
+      "de ~ i landet",
+      "to ~",
+      "tre ~",
+      "fire ~",
+      "fem ~",
+      "seks ~",
+      "syv ~",
+      "otte ~",
+      "ni ~",
+      "ti ~"
+    ],
+    "note": "kwic 34: 19 er »i stedet (for)«, »finde sted« eller »af sted« (skip). Af de 15 andre er 6 nyttige (40 %). R2: Tilføjet land (savnet) og region, fjernet adresse og lokale. Skip for »X steder« som biord: ingen, alle, visse, flere, mange, enkelte steder, plus »et godt sted«, »forkerte steder hen« og tal. »nogle steder« og »intet sted« markeres stadig.",
+    "maalt": "3/12, runde 2: 1/12"
+  },
+  "form": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken form? Sig, hvad det er, eller stryg »en form for«.",
+    "senses": [
+      {
+        "label": "en form for",
+        "after": [
+          "for"
+        ],
+        "words": [
+          "variant",
+          "udgave",
+          "version",
+          "art"
+        ]
+      },
+      {
+        "label": "om udformning",
+        "words": [
+          "facon",
+          "skikkelse",
+          "opbygning",
+          "struktur",
+          "snit"
+        ]
+      }
+    ],
+    "skip": [
+      "i ~ af",
+      "i ~",
+      "i god ~",
+      "i sin nuværende ~",
+      "i sin oprindelige ~",
+      "mundtlig ~",
+      "skriftlig ~",
+      "~ vores liv",
+      "~ sig"
+    ],
+    "note": "kwic 34: 15 er »i form af« (skip). Markeres mest for »en form for«, som er samme fyldord som »en slags«. »former vores liv« (verbum) er skip.",
+    "maalt": "2/12"
+  },
+  "type": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken type? Nævn eksempler, eller drop ordet.",
+    "senses": [
+      {
+        "label": "om slags",
+        "words": [
+          "variant",
+          "model",
+          "udgave",
+          "kategori",
+          "gruppe",
+          "art"
+        ]
+      }
+    ],
+    "skip": [
+      "hvilken ~",
+      "hvilke ~",
+      "er ~ der",
+      "er ikke ~",
+      "~ der",
+      "~ til at"
+    ],
+    "note": "kwic 32: 10 nyttige (31 %), mest »alle typer af« og »denne type X«.",
+    "maalt": "1/12"
+  },
+  "slags": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken slags? Sig det konkret.",
+    "senses": [
+      {
+        "label": "den slags",
+        "words": [
+          "lignende",
+          "sådan"
+        ]
+      }
+    ],
+    "skip": [
+      "en ~",
+      "af sin ~",
+      "alle ~",
+      "hvilken ~",
+      "ingen ~",
+      "flere ~",
+      "forskellige ~",
+      "to ~",
+      "al ~",
+      "den ~ ting"
+    ],
+    "note": "kwic 32: 10 af 20 uden »en slags« (50 %), mest »den slags«. »en slags« er skip, fordi stiltjekket allerede tager det. Kun to forslag, spørgsmålet bærer.",
+    "maalt": "1/12"
+  },
+  "information": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvilken information? Sig, hvad de fik at vide.",
+    "senses": [
+      {
+        "label": "om oplysninger",
+        "words": [
+          "oplysning",
+          "besked",
+          "svar",
+          "tal",
+          "vejledning",
+          "nyhed",
+          "brev"
+        ]
+      }
+    ],
+    "skip": [
+      "til ~",
+      "i ~",
+      "dagbladet ~",
+      "kultur og ~",
+      "~ og kommunikation"
+    ],
+    "note": "kwic 32+25: 5 nyttige (9 %). Mange hits er dagbladet Information og Forbundet Kultur og Information."
+  },
+  "størrelse": {
+    "pos": "n",
+    "level": 0,
+    "q": "Hvor stor i tal? Eller hvad er det, du kalder en størrelse?",
+    "senses": [
+      {
+        "label": "om noget abstrakt",
+        "words": [
+          "begreb",
+          "fænomen",
+          "enhed",
+          "aktør",
+          "kraft",
+          "institution",
+          "organisation"
+        ]
+      },
+      {
+        "label": "om omfang",
+        "words": [
+          "omfang",
+          "antal",
+          "beløb",
+          "mængde",
+          "areal",
+          "højde",
+          "længde"
+        ]
+      }
+    ],
+    "skip": [
+      "af en vis ~",
+      "på ~ med",
+      "af denne ~",
+      "af samme ~"
+    ],
+    "note": "kwic 32: 14 nyttige (44 %). »en kompleks/abstrakt størrelse« er akademisk tomgang. Fravalgt »medlemstal« (ikke i COR).",
+    "maalt": "1/12"
+  }
+}

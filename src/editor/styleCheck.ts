@@ -118,8 +118,8 @@ function redraw(view: EditorView): void {
   window.dispatchEvent(new Event("gt-style"));
 }
 
-/** Teksten med »andres tekst« blanket ud: stiltjekket retter ikke i citater og kilders ord. */
-function withoutOthers(state: EditorState): string {
+/** Teksten med »andres tekst« blanket ud: stiltjekket retter ikke i citater og kilders ord. Også til præcise ord. */
+export function withoutOthers(state: EditorState): string {
   const text = state.doc.toString();
   const spans = (state.field(authorshipField, false)?.authors ?? []).filter((a) => a.author.kind === "reference").flatMap((a) => a.spans);
   const chunks: string[] = [];

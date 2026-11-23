@@ -51,6 +51,8 @@ body.tema-skift { transition: --flade 1.4s ease, --panel 1.4s ease, --kort 1.4s 
   --ai-tekst: #5b4bb0;
   --ai-flade: #f0edfa;
   --fund: #fff1b8;
+  /* Præcise ord (ADR-0073): en rolig grøn, der kan stå sammen med stiltjekkets streger. */
+  --praecis: #3f8a76;
   /* Noter til mig selv: blegt gule som en post-it (2/10). */
   --note-flade: #fbf3cf;
   --note-tekst: #6a5714;
@@ -103,6 +105,7 @@ body.dark {
   --ai-tekst: #b7abf0;
   --ai-flade: #2c2840;
   --fund: #4a4120;
+  --praecis: #7fc4b0;
   --note-flade: #3a3420;
   --note-tekst: #e6d595;
   --fund-valgt: #6b5a1a;
@@ -148,6 +151,7 @@ body.dark.aften {
   --ai-tekst: #d6b4e6;
   --ai-flade: #2e2230;
   --fund: #4a3d1c;
+  --praecis: #a9c98f;
   --note-flade: #3a3020;
   --note-tekst: #ead39a;
   --fund-valgt: #6b5420;
@@ -829,6 +833,16 @@ body.rp-wide.right-pinned { --hoejre: var(--rp-bred); }
 .lp-chip { font: inherit; font-size: var(--rp-m); padding: 3px 10px; border: 1px solid var(--kant-hover); border-radius: 999px; background: none; color: var(--blæk); cursor: pointer; }
 .lp-chip:hover { background: var(--blæk); border-color: var(--blæk); color: var(--flade); }
 .lp-spell-tools { display: flex; gap: 16px; margin-top: 8px; }
+
+/* Præcise ord i fanen Sprog (ADR-0073): ét fund ad gangen, som stavningen. */
+.lp-praecis-levels { display: flex; gap: 6px; margin: 2px 0 4px; }
+.lp-praecis-levels .lp-chip[aria-pressed="true"] { background: var(--blæk); border-color: var(--blæk); color: var(--flade); }
+.lp-praecis-word { margin: 0 0 2px; font-weight: 600; }
+.lp-praecis-word .lp-count { font-weight: 400; font-size: var(--rp-s); display: inline-block; margin-left: 6px; }
+.lp-praecis-q { margin: 0 0 8px; font-size: var(--rp-m); line-height: 1.45; color: var(--manchet); }
+.lp-praecis-sense { margin: 8px 0 4px; font-size: 12px; color: var(--svag); }
+.lp-praecis-sense:first-of-type { margin-top: 0; }
+.lp-chip.lp-chip-base { font-style: italic; border-style: dashed; }
 
 /* Ctrl over et link (links.ts): hånden viser, at et klik åbner det. */
 .cm-editor .cm-content.gt-link-hand, .cm-editor .cm-content.gt-link-hand * { cursor: pointer !important; }

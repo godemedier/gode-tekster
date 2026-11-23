@@ -98,6 +98,12 @@ pub struct Settings {
     pub hidden_style: Vec<String>,
     /// Antal »Ikke nyttigt« pr. regel. Kun lokalt, til næste måling af reglerne (ADR-0051).
     pub style_not_useful: std::collections::BTreeMap<String, u32>,
+    /// Præcise ord i fanen Sprog (ADR-0073): brede ord markeres, forslag ved klik. Fra som standard.
+    pub precise_words: bool,
+    /// 1: de tydeligste brede ord (»Få«). 2: flere (»Flere«). 3: hele listen (»Alle«).
+    pub precise_level: u8,
+    /// Opslagsord, brugeren har sagt »Fint hos mig« til. De markeres ikke.
+    pub precise_ignore: Vec<String>,
     /// `date` eller `name`.
     pub sort_by: String,
     pub newest_first: bool,
@@ -147,6 +153,9 @@ impl Default for Settings {
             strict_style: false,
             hidden_style: Vec::new(),
             style_not_useful: std::collections::BTreeMap::new(),
+            precise_words: false,
+            precise_level: 1,
+            precise_ignore: Vec::new(),
             sort_by: "date".to_owned(),
             newest_first: true,
             folders_first: true,

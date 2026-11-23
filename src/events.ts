@@ -35,6 +35,8 @@ declare global {
     "gt-share": Event;
     /** Stilen eller sprogvalget er ændret: sprogpanelet og ordtallet tegnes om. */
     "gt-style": Event;
+    /** Præcise ord: nye fund, eller markøren står i et andet fund (editor/praecis.ts). */
+    "gt-praecis": Event;
     /** Lav en skabelon af det markerede (kommandoer). */
     "gt-template-from-selection": Event;
     /** Kun til testkørsler (measure.ts): vis en fane i højre spalte. */

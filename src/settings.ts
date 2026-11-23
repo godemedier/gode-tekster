@@ -64,6 +64,12 @@ export type Settings = {
   /** Hvor mange gange hver regel er afvist med »Ikke nyttigt«. Bliver på pc'en, ingen telemetri. */
   styleNotUseful: Record<string, number>;
   styleCheck: boolean;
+  /** Præcise ord i fanen Sprog (ADR-0073). */
+  preciseWords: boolean;
+  /** 1: de tydeligste brede ord (»Få«). 2: flere (»Flere«). 3: hele listen (»Alle«). */
+  preciseLevel: 1 | 2 | 3;
+  /** Opslagsord, brugeren har sagt »Fint hos mig« til. */
+  preciseIgnore: string[];
   sortBy: "date" | "name";
   newestFirst: boolean;
   foldersFirst: boolean;

@@ -1528,3 +1528,43 @@ skulle så kunne binære filer), redigering direkte i Word-filen (en .docx skrev
 formatering) og PowerPoint (fravalgt af brugeren 22/11). Den gamle .doc kan mammoth ikke læse.
 **Revurdér hvis:** filer over 25 MB bliver almindelige (så skal bytes ud af broen og gennem en fil),
 eller en mailapp sender Word-filer som `application/octet-stream`, så appen ikke står på listen.
+
+### ADR-0073 — Præcise ord: brede ord markeres, og forslagene vises i fanen Sprog (23/11-2026)
+**Baggrund:** ønske 23/11: et tjek efter »kedeligt« sprog, altså almindelige, brede ord, der kan
+skiftes ud med noget mere præcist (»glad« → »lettet«, »stolt«, »begejstret«). Målet er mere aktivt og
+præcist sprog, ikke finere ord. Skribenten skal selv styre: programmet markerer kun.
+**Beslutning:**
+- Et afsnit for sig i fanen Sprog, »Præcise ord« (Alt+F7), fra som standard og uafhængigt af
+  stiltjekket. Fundene får en svag grøn prikket streg, tegnet som baggrund, så den kan stå sammen med
+  stiltjekkets streger. Et kort viser ét fund ad gangen: ordet, et spørgsmål, der skubber mod det
+  præcise (»Hvilken udfordring? Sig, hvad der er svært«), og forslag pr. betydning. Et klik sætter
+  forslaget ind, og Ctrl+Z fortryder. Desuden Næste, Spring over og Fint hos mig (`preciseIgnore`).
+  Højreklik viser spørgsmålet og de første seks forslag.
+- Tre niveauer: **Få** (standard: de målte ord og ord, der går igen i afsnittet), **Flere** og
+  **Alle** (også de almindeligste ord som glad, god, gå og ting, der ikke er målt som nyttige).
+- Forslagene bøjes som ordet i teksten: »gik« → »slentrede«, »et glad barn« → »et lykkeligt barn«,
+  »vi fokuserer på« → »vi koncentrerer os om«. Kan et forslag ikke bøjes, eller passer kønnet ikke
+  med ordet foran, vises det i grundform med stiplet kant, og skribenten retter selv.
+- Data: en kurateret liste (`scripts/praecise-ord/opslagsord.json`) med 148 opslagsord, valgt og
+  redigeret med **DanNet** (DSL og CST, CC BY-SA 4.0) som råmateriale. Bøjninger fra **COR** (Dansk
+  Sprognævn, CC0). Hvert forslag er tjekket mod hyppigheden i nyhedsdansk (Danish Dynaword:
+  Nordjyske og TV 2 Regionerne, 29 mio. ord, CC0 og CC BY-SA). Meget sjældne ord er sorteret fra, så
+  listen ikke bliver finere sprog. `scripts/praecise-ord.mjs` bygger `src/assets/praecise-ord.json` (199 kB),
+  der hentes, første gang afsnittet slås til. Analysen kører på hovedtråden 400 ms efter sidste
+  tastetryk: 490.000 tegn fagbladstekst (cirka 200 sider) tager 50-70 ms, en almindelig tekst under 1 ms.
+- Markeres ikke: citater (også »…, siger hun«), overskrifter, navne midt i en sætning, »andres
+  tekst« og faste udtryk pr. opslagsord. Former, træbanken oftest kender som en anden ordklasse
+  (»hjælp«, »styrker«, »vrede«), markeres kun, når ordet foran viser ordklassen.
+**Målt** (`scripts/praecise-ord-maal.mjs`, 5.988 redigerede fagbladsartikler, 3,8 mio. ord, 12
+stikprøver pr. opslagsord vurderet af agenter som redaktør): runde 1 gav 25 % nyttige fund. Efter
+rettelser i koden og en ny kuratering gav friske stikprøver 50 % nyttige, 66 % på det, der nu er
+niveau 1, og et forslag passede i 82 % af de nyttige fund. Listen er derefter skåret efter de samme
+stikprøver (»Få« omkring 71 %, et optimistisk tal). Fund pr. 1.000 ord: Få 4,2, Flere 5,3, Alle 18,3.
+**Ikke valgt:** synonymer alene (de er på samme niveau og gør sproget finere, ikke mere præcist;
+underbegreber er oftest det præcise), en sprogmodel (teksten skal blive på pc'en, og forslagene
+skal være til stede uden net), DSL's frekvensliste og DDO (DSL Åben Licens har en
+konkurrenceklausul, se ADR-0059) og et afsnit i stiltjekkets liste (et bredt ord er ikke en fejl).
+**Revurdér hvis:** fundene skal måles på andet end fagblade (egne udkast, skønlitteratur, så
+niveauet »Alle« kan få målte ord), skribenten vil have sine egne slidte ord (sammenlign bibliotekets
+ordbrug med almindeligt dansk, lokalt), eller forslag i sammenhæng skal hentes fra en sprogmodel
+på bestilling.

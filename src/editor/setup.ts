@@ -24,6 +24,7 @@ import { parkedDrop } from "./parkedDrop.ts";
 import { authorshipView, authorshipTheme } from "./authorshipView.ts";
 import { modeExtensions } from "./modes.ts";
 import { wordClasses, wordClassTheme } from "./wordclasses.ts";
+import { precise, preciseTheme } from "./praecis.ts";
 import { dimBubble } from "./dimBubble.ts";
 import { images, imagesTheme } from "./images.ts";
 import { chapters, chaptersTheme } from "./chapters.ts";
@@ -230,6 +231,8 @@ export function baseExtensions(onChange: OnChange): Extension[] {
     outline,
     styleCheck,
     styleCheckTheme,
+    // Præcise ord (ADR-0073) hører til fanen Sprog, som telefonen og gæsten ikke har.
+    ...(touchSurface || guestSurface ? [] : [precise, preciseTheme]),
     ...(touchSurface || guestSurface ? [] : [spelling, spellingTheme]),
     // Ctrl+Alt+V (indsæt som AI) er taget ud med »Markér som AI« (4/10).
     linkClicks(),

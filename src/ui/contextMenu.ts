@@ -7,6 +7,7 @@
 import type { EditorView } from "@codemirror/view";
 
 import { dismissFlag, flagAt } from "../editor/styleCheck.ts";
+import { applyPrecise, preciseAt, preciseHead, preciseSuggestions } from "../editor/praecis.ts";
 import { settings, updateSettings } from "../settings.ts";
 import { tableFormatMenu, tableMenuAt } from "../editor/tables.ts";
 import { wordRangeAt } from "../editor/editing.ts";
@@ -149,6 +150,29 @@ export function installContextMenu(view: EditorView): void {
           const counts = { ...(settings().styleNotUseful ?? {}) };
           counts[flag.kind] = (counts[flag.kind] ?? 0) + 1;
           void updateSettings({ styleNotUseful: counts });
+          view.focus();
+        }),
+      );
+    }
+
+    // Præcise ord (ADR-0073): spørgsmålet og de første forslag i samme bøjning.
+    const occ = pos === null ? null : preciseAt(view.state, pos);
+    const sug = occ && preciseSuggestions(view.state, occ);
+    if (occ && sug) {
+      if (out.finding.length) out.finding.push({ sep: true });
+      out.finding.push({ label: short(sug.q) });
+      const words = [...sug.stronger, ...sug.senses.flatMap((s) => s.words)].filter((w) => w.inflected);
+      for (const w of [...new Map(words.map((w) => [w.text, w])).values()].slice(0, 6)) {
+        out.finding.push(
+          add(tr(`Ret til »${short(w.text, 40)}«`, `Change to “${short(w.text, 40)}”`), () => {
+            applyPrecise(view, occ, w.text);
+            view.focus();
+          }),
+        );
+      }
+      out.finding.push(
+        add(tr("Fint hos mig", "Fine by me"), () => {
+          void updateSettings({ preciseIgnore: [...new Set([...(settings().preciseIgnore ?? []), preciseHead(occ)])] });
           view.focus();
         }),
       );

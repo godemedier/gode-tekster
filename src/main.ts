@@ -46,6 +46,7 @@ import { installScrollbars } from "./ui/scrollbars.ts";
 import { installTitlebar } from "./ui/titlebar.ts";
 import { OutlinePanel } from "./ui/outlinePanel.ts";
 import { setCommaStyle, setHiddenStyle, setStrictStyle, setStyleCheck } from "./editor/styleCheck.ts";
+import { setPrecise } from "./editor/praecis.ts";
 import { currentLang, isEnglish, tr } from "./i18n.ts";
 import { hasDefaultName, titleFromText } from "./ui/autoName.ts";
 import { setCommandHooks } from "./editor/setup.ts";
@@ -349,7 +350,7 @@ const showAudio = async () => {
   const panel = await loadAudio();
   rightPanel.show("lyd"); right.open(); return panel;
 };
-rightPanel.addTab({ id: "sprog", label: tr("Sprog", "Language"), group: "hjaelp", icon: ICON.language, hint: tr("Stavning, ordklasser og stiltjek", "Spelling, word classes and style check"), render: (b) => language.render(b) });
+rightPanel.addTab({ id: "sprog", label: tr("Sprog", "Language"), group: "hjaelp", icon: ICON.language, hint: tr("Stavning, ordklasser, stiltjek og præcise ord", "Spelling, word classes, style check and precise words"), render: (b) => language.render(b) });
 // Deling (ADR-0060): en del af teksten med navngivne personer, som foreslår rettelser og kommenterer.
 const shares = new SharesPanel({
   view,
@@ -379,6 +380,7 @@ window.addEventListener("gt-share", () => {
   shares.share();
 });
 window.addEventListener("gt-style", () => language.refresh());
+window.addEventListener("gt-praecis", () => language.refresh());
 // Testkørsler (measure.ts): vis en bestemt fane i højre spalte.
 window.addEventListener("gt-test-tab", (e) => {
   rightPanel.show(e.detail);
@@ -465,6 +467,8 @@ function applySettings(s: Settings): void {
   setStrictStyle(view, s.strictStyle ?? false);
   setHiddenStyle(view, s.hiddenStyle ?? []);
   setStyleCheck(view, s.styleCheck && !isEnglish());
+  // Præcise ord følger tekstens sprog, ligesom afsnittet i fanen Sprog (languagePanel.ts).
+  setPrecise(view, (s.preciseWords ?? false) && (s.textLanguage || currentLang()) === "da", s.preciseLevel === 3 ? 3 : s.preciseLevel === 2 ? 2 : 1, s.preciseIgnore ?? []);
   setParagraphs(view, s.paragraphs === "indryk");
   setBullet(view, bulletChar(s));
   setMarkMode(view, s.markMode ?? (s.hideMarks ? "skjul" : "markoer"));
@@ -970,7 +974,16 @@ window.addEventListener("keydown", (e) => {
     e.preventDefault();
     // Stiltjek og ordklasser kender kun dansk.
     if (isEnglish()) return void notify("Style check and word classes are only available in Danish.");
-    if (e.shiftKey) void updateSettings({ wordClasses: !settings().wordClasses });
+    // Alt+F7: præcise ord (ADR-0073).
+    if (e.altKey) {
+      const on = !settings().preciseWords;
+      void updateSettings({ preciseWords: on });
+      if (on) {
+        rightPanel.show("sprog");
+        right.open();
+      }
+    }
+    else if (e.shiftKey) void updateSettings({ wordClasses: !settings().wordClasses });
     else void updateSettings({ styleCheck: !settings().styleCheck });
     return;
   }

@@ -24,13 +24,15 @@ gode-tekster/
 │   ├── ui/                         paneler, bibliotek, disposition, indstillinger, højre spalte,
 │   │                               titellinjen, versioner, beskedlinjen
 │   ├── commands/                   »/«-kommandoer: indbyggede, egne, menuen, kørsel (ADR-0027, -0028)
-│   ├── sprog/                      stiltjekkets regler: klarhed, maskinsprog, citater (ADR-0066)
+│   ├── sprog/                      stiltjekkets regler: klarhed, maskinsprog, citater (ADR-0066),
+│   │                               og præcise ord (praecis.ts, ADR-0073)
 │   ├── structure/                  strukturkort og AI-forslag til struktur
 │   ├── audio/                      lydpanel, afspilning og tidslinks
 │   ├── share/                      deling fra pc'en (ADR-0060)
 │   ├── print/                      print, forhåndsvisning, PDF og Word
 │   ├── import/                     Word-import (.docx → .md)
-│   ├── assets/                     skrifter (OFL) og ordklasser.json (CC BY-SA, UD Danish-DDT)
+│   ├── assets/                     skrifter (OFL), ordklasser.json (CC BY-SA, UD Danish-DDT) og
+│   │                               praecise-ord.json (CC BY-SA, DanNet, bøjninger fra COR)
 │   └── main.ts · document.ts …     opstart · ét åbent dokument (gem, flet udefra)
 ├── src-tauri/                      Rust-kernen (Tauri 2)
 │   ├── src/                        én fil pr. ansvar: files, document, library, history, merge,
@@ -45,7 +47,8 @@ gode-tekster/
 ├── synk/                           synkroniseringen (ADR-0054), eget Cargo-workspace
 │   ├── kerne/                      stiregler, filter, protokol og lager, delt med programmet
 │   └── server/                     synkserveren: enheder, parring, delinger
-├── scripts/                        udgivelse, licenser, ordklasser, ordbog, ikon, starttest.
+├── scripts/                        udgivelse, licenser, ordklasser, ordbog, ikon, starttest,
+│                                   præcise ord (praecise-ord/opslagsord.json er den kuraterede liste).
 │                                   Scripts, der kræver private prøvetekster, siger det øverst
 ├── .claude/hooks/check.mjs         commit-gaten (lefthook): gitleaks, typecheck, tests, fmt, clippy
 └── lefthook.yml · .npmrc · .nvmrc · rust-toolchain.toml · osv-scanner.toml
