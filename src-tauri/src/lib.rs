@@ -257,6 +257,7 @@ pub fn run() -> tauri::Result<()> {
             document::history_keep,
             settings::get_settings,
             settings::save_settings,
+            settings::greeting_due,
             settings::add_library,
             settings::remove_library,
             export::pick_export_path,

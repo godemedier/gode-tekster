@@ -113,6 +113,11 @@ pub struct Settings {
     pub commands_dir: Option<PathBuf>,
     /// Navne på kommandoer, der er slået fra i fanen Kommandoer.
     pub disabled_commands: Vec<String>,
+    /// Første start (ms siden 1970) og om hilsenen fra Gode Medier er vist (`greeting_due`).
+    /// Lå før i fladens localStorage, men WebView2 tabte den efter et afbrudt skriv og viste
+    /// hilsenen ved hver start (24/11). Kun Rust sætter dem (`save_settings`).
+    pub first_start: Option<i64>,
+    pub greeting_shown: bool,
 }
 
 impl Default for Settings {
@@ -161,6 +166,8 @@ impl Default for Settings {
             folders_first: true,
             commands_dir: None,
             disabled_commands: Vec::new(),
+            first_start: None,
+            greeting_shown: false,
         }
     }
 }
@@ -345,6 +352,8 @@ pub fn save_settings(app: AppHandle, settings: Settings) -> Result<(), String> {
         libraries: stored.libraries,
         commands_dir: stored.commands_dir,
         audio_tools_dir: stored.audio_tools_dir,
+        first_start: stored.first_start,
+        greeting_shown: stored.greeting_shown,
         ..settings
     };
     // Sproget først: write sender settings-changed, og vinduerne spørger så om sproget (main.ts).
@@ -359,6 +368,60 @@ pub fn save_settings(app: AppHandle, settings: Settings) -> Result<(), String> {
     // Stjerner eller sprog kan være ændret.
     crate::jumplist::refresh(&app);
     Ok(())
+}
+
+const GREETING_AFTER_MS: i64 = 14 * 24 * 3600 * 1000;
+
+/// Hilsenen fra Gode Medier: én gang efter 14 dages brug, og aldrig igen, heller ikke efter en
+/// opdatering. Afgøres ud fra første start og om den er vist. Datoerne fra fladens
+/// localStorage tages med første gang (`legacy_first`, `legacy_shown`).
+fn greeting_decision(
+    first_start: Option<i64>,
+    shown: bool,
+    legacy_first: Option<i64>,
+    legacy_shown: bool,
+    now: i64,
+) -> (Option<i64>, bool, bool) {
+    if shown || legacy_shown {
+        return (first_start.or(legacy_first).or(Some(now)), true, false);
+    }
+    let Some(first) = first_start else {
+        return match legacy_first {
+            // Brugt i 14 dage før denne udgave: hilsenen er næsten sikkert vist, men glemt af
+            // localStorage. Den vises ikke igen.
+            Some(l) if now - l >= GREETING_AFTER_MS => (Some(l), true, false),
+            Some(l) => (Some(l), false, false),
+            None => (Some(now), false, false),
+        };
+    };
+    if now - first >= GREETING_AFTER_MS {
+        (Some(first), true, true)
+    } else {
+        (Some(first), false, false)
+    }
+}
+
+/// Skal hilsenen vises nu? Ja kun én gang: svaret gemmes, før det gives.
+#[tauri::command]
+pub fn greeting_due(
+    app: AppHandle,
+    legacy_first: Option<i64>,
+    legacy_shown: bool,
+) -> Result<bool, String> {
+    let mut settings = load(&app);
+    let (first, shown, due) = greeting_decision(
+        settings.first_start,
+        settings.greeting_shown,
+        legacy_first,
+        legacy_shown,
+        crate::history::now_ms(),
+    );
+    if (first, shown) != (settings.first_start, settings.greeting_shown) {
+        settings.first_start = first;
+        settings.greeting_shown = shown;
+        write(&app, &settings)?;
+    }
+    Ok(due)
 }
 
 /// Læg en mappe ind som bibliotek fra Rust (mappevælgeren eller første start, aldrig fladen).
@@ -501,6 +564,50 @@ mod tests {
         );
         assert_eq!(parse(Some(br#"{"theme":"auto"}"#)).theme, "auto");
         assert_eq!(parse(Some(br#"{"theme":"lilla"}"#)).theme, "lys");
+    }
+
+    #[test]
+    fn hilsenen_vises_kun_een_gang() {
+        let day = 24 * 3600 * 1000;
+        let now = 100 * day;
+        // Første start: datoen huskes, intet vises.
+        assert_eq!(
+            greeting_decision(None, false, None, false, now),
+            (Some(now), false, false)
+        );
+        // Efter 13 dage intet, efter 14 vises den og huskes.
+        assert_eq!(
+            greeting_decision(Some(now - 13 * day), false, None, false, now),
+            (Some(now - 13 * day), false, false)
+        );
+        assert_eq!(
+            greeting_decision(Some(now - 14 * day), false, None, false, now),
+            (Some(now - 14 * day), true, true)
+        );
+        // Vist: aldrig igen, uanset hvad localStorage siger.
+        assert_eq!(
+            greeting_decision(Some(now - 30 * day), true, None, false, now),
+            (Some(now - 30 * day), true, false)
+        );
+        // Fra localStorage: vist dér, eller brugt i 14 dage, så vises den ikke.
+        assert_eq!(
+            greeting_decision(None, false, Some(now - 2 * day), true, now),
+            (Some(now - 2 * day), true, false)
+        );
+        assert_eq!(
+            greeting_decision(None, false, Some(now - 20 * day), false, now),
+            (Some(now - 20 * day), true, false)
+        );
+        assert_eq!(
+            greeting_decision(None, false, Some(now - 2 * day), false, now),
+            (Some(now - 2 * day), false, false)
+        );
+    }
+
+    #[test]
+    fn hilsenens_felter_laeses_fra_filen() {
+        let s = parse(Some(br#"{"firstStart":5,"greetingShown":true}"#));
+        assert_eq!((s.first_start, s.greeting_shown), (Some(5), true));
     }
 
     #[test]

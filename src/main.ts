@@ -1179,16 +1179,18 @@ await listen("folder-changed", () => {
   void reloadCommands();
 });
 
-// Én venlig hilsen efter 14 dages brug, og aldrig igen (3/10). Datoerne ligger på maskinen.
-function greetOnce(): void {
+// Én venlig hilsen efter 14 dages brug, og aldrig igen (3/10). Rust husker det i settings.json
+// (24/11): localStorage blev tabt efter et afbrudt skriv, og så kom hilsenen ved hver start.
+async function greetOnce(): Promise<void> {
+  let legacyFirst: number | null = null;
+  let legacyShown = false;
   try {
-    const first = localStorage.getItem("gt-foerste-start");
-    if (!first) return void localStorage.setItem("gt-foerste-start", String(Date.now()));
-    if (localStorage.getItem("gt-hilsen-vist") || Date.now() - Number(first) < 14 * 24 * 3600 * 1000) return;
-    localStorage.setItem("gt-hilsen-vist", "1");
+    legacyFirst = Number(localStorage.getItem("gt-foerste-start")) || null;
+    legacyShown = Boolean(localStorage.getItem("gt-hilsen-vist"));
   } catch {
-    return;
+    // Uden localStorage afgør Rust alene.
   }
+  if (!(await invoke<boolean>("greeting_due", { legacyFirst, legacyShown }).catch(() => false))) return;
   const id = showBanner(
     tr(
       "Gode Tekster er lavet af Gode Medier, der også bygger værktøjer til medier og organisationer. Har du en idé, så skriv til troels@godemedier.dk.",
@@ -1202,7 +1204,7 @@ function greetOnce(): void {
 }
 
 const testMode = await invoke<{ panels: boolean; measure: boolean; scenario: string | null }>("test_mode");
-if (!testMode.measure && !testMode.scenario) window.setTimeout(greetOnce, 4000);
+if (!testMode.measure && !testMode.scenario) window.setTimeout(() => void greetOnce(), 4000);
 // Kun hovedvinduet kører testscenariet; et ekstra vindue arver testtilstanden.
 if (testMode.scenario && getCurrentWindow().label === "main") window.setTimeout(() => void import("./measure.ts").then((m) => m.runScenario(testMode.scenario as string, view, session?.path ?? null)), 800);
 if (testMode.panels) {
