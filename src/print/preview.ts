@@ -12,7 +12,7 @@ import { chapterTexts, expandChapters } from "../editor/chapters.ts";
 import { bulletChar, settings } from "../settings.ts";
 import { errorText, notify, showBanner } from "../ui/banner.ts";
 import { fontName } from "../ui/settingspanel.ts";
-import type { Meta, PrintOptions, Template } from "./render.ts";
+import type { Meta, NotePlacement, PrintOptions, Template } from "./render.ts";
 import { tr, currentLang } from "../i18n.ts";
 import { showMenu } from "../ui/menu.ts";
 import { cloneLayout, defaultLayout, layoutFrom, nativeFont, pageRows, templatesFrom, withTemplate, type Margins, type PageLayout, type Part, type Row, type SavedTemplate } from "./layout.ts";
@@ -54,6 +54,7 @@ function storedOptions(): PrintOptions {
       pageNumbers: o.pageNumbers !== false,
       images: o.images !== false,
       citations: o.citations === "fodnoter" ? "fodnoter" : "forfatter-aar",
+      notes: o.notes === "slut" ? "slut" : "side",
     };
   } catch {
     return { template: "manuskript", includeDimmed: false, wordMarkup: true, byline: true, counts: true, pageNumbers: true, images: true };
@@ -75,6 +76,8 @@ export class PrintPreview {
   /** Tegner arkene om, når teksten skifter højde (skrifter og billeder, der kommer sent). */
   private pager: ResizeObserver | null = null;
   private pageCount: HTMLElement | null = null;
+  /** Mål siderne og sæt fodnoterne nu (paginate), før print og PDF. */
+  private settle: (() => void) | null = null;
 
   constructor(view: EditorView, path: () => string | null) {
     this.view = view;
@@ -245,6 +248,7 @@ export class PrintPreview {
     article.innerHTML = articleHtml(this.source(), { ...this.opts, title: layout.title }, meta, imageUrl);
     this.renderTop();
     this.pager?.disconnect();
+    this.settle = null;
     if (this.designing) {
       this.paper.classList.remove("pv-paged");
       this.paper.style.padding = `${m.top}cm ${m.right}cm ${m.bottom}cm ${m.left}cm`;
@@ -254,7 +258,8 @@ export class PrintPreview {
       this.side.setAttribute("aria-label", tr("Sidehoved, sidefod og margener", "Header, footer and margins"));
     } else {
       this.renderPanel();
-      this.paginate(article, m, pageRows(layout, meta, this.opts));
+      const notes = this.opts.notes !== "slut" && article.querySelector(".footnotes") ? await import("./pagenotes.ts") : null;
+      this.paginate(article, m, pageRows(layout, meta, this.opts), notes);
     }
   }
 
@@ -263,9 +268,11 @@ export class PrintPreview {
    * kunne se, hvor siderne skiftede). Teksten sættes i spalter på en sides højde, der brydes til
    * nye rækker (`column-wrap`). Chromium deler spalter med samme regler som sider: tabeller,
    * overskrifter, enlige linjer og `+++`. Arkene bag spalterne er tomme kasser med sidehoved og sidefod.
-   * Kun på skærmen: print og PDF ser artiklen uden spalter (print.css).
+   * Kun på skærmen: print og PDF ser artiklen uden spalter (print.css). Fodnoter nederst på siden
+   * sættes ind her, fordi de kræver siderne målt (pagenotes.ts). De tages ud og sættes på ny, hver gang
+   * teksten skifter højde.
    */
-  private paginate(article: HTMLElement, m: Margins, rows: ReturnType<typeof pageRows>): void {
+  private paginate(article: HTMLElement, m: Margins, rows: ReturnType<typeof pageRows>, notes: typeof import("./pagenotes.ts") | null): void {
     const flow = document.createElement("div");
     flow.className = "pv-flow";
     flow.append(article);
@@ -282,6 +289,11 @@ export class PrintPreview {
       const zoom = this.paper.getBoundingClientRect().width / (21 * cm) || 1;
       const gap = (parseFloat(getComputedStyle(flow).rowGap) || 0) * zoom;
       const column = (PAGE_HEIGHT - m.top - m.bottom) * cm * zoom;
+      if (notes) {
+        flow.querySelectorAll(".pv-repeat").forEach((r) => r.remove());
+        notes.clearPageNotes(article);
+        notes.placePageNotes(article, { column, pitch: column + gap, zoom, flow, host: this.paper });
+      }
       repeatHeads(flow, column + gap);
       const n = Math.max(1, Math.round((flow.getBoundingClientRect().height + gap) / (column + gap)));
       if (this.pageCount) this.pageCount.textContent = n === 1 ? tr("1 side", "1 page") : tr(`${n} sider`, `${n} pages`);
@@ -299,6 +311,7 @@ export class PrintPreview {
     };
     this.pager = new ResizeObserver(draw);
     this.pager.observe(flow);
+    this.settle = draw;
   }
 
   /** Øverst kun sideantallet og Luk (bud 2, 29/10). Alt andet står i panelet til højre. */
@@ -348,9 +361,20 @@ export class PrintPreview {
     box("dimmed", tr("Dæmpet tekst", "Dimmed text"), o.includeDimmed, { includeDimmed: !o.includeDimmed });
     // Kun når teksten henviser til kilder (21/10): (Hansen, 2024) i teksten, eller hele kilden i en fodnote.
     if (hasCitations) box("cites", tr("Henvisninger som fodnoter", "Citations as footnotes"), o.citations === "fodnoter", { citations: o.citations === "fodnoter" ? "forfatter-aar" : "fodnoter" });
+    // Fodnoter nederst på siden eller sidst (24/11). Kun når teksten har nogen.
+    const hasNotes = /\[\^[^\]\s]+\](?!:)/.test(doc) || (hasCitations && o.citations === "fodnoter");
     // Noter og forslag med ud i Word som kommentarer og sporede ændringer (7/10). Kun når teksten har nogen.
     if (hasMarkup) box("markup", tr("Kommentarer og rettelser i Word", "Comments and changes in Word"), o.wordMarkup !== false, { wordMarkup: o.wordMarkup === false });
     parts.push(content);
+    if (hasNotes) {
+      const place = section(tr("Fodnoter", "Footnotes"));
+      const notes: [NotePlacement, string][] = [
+        ["side", tr("Nederst på siden", "At the bottom of the page")],
+        ["slut", tr("Samlet sidst i teksten", "Together at the end")],
+      ];
+      for (const [value, label] of notes) place.append(choice("radio", `notes:${value}`, label, null, (o.notes ?? "side") === value, () => this.setOptions({ notes: value }), "pv-noter"));
+      parts.push(place);
+    }
 
     const design = button(tr("Sidehoved, sidefod og margener …", "Header, footer and margins …"), () => this.toggleDesign());
     design.className = "pv-design-open";
@@ -411,6 +435,7 @@ export class PrintPreview {
     if (!this.path()) return;
     await this.render();
     await document.fonts.ready;
+    this.settle?.();
     window.print();
   }
 
@@ -423,6 +448,7 @@ export class PrintPreview {
     if (!target) return;
     await this.render();
     await document.fonts.ready;
+    this.settle?.();
     try {
       const { pageMargins } = await load();
       const saved = await invoke<string>("export_pdf", { margins: pageMargins(this.opts.template, this.design.layout) });
@@ -467,6 +493,7 @@ export class PrintPreview {
         font: fontName(s.font),
         layout: this.design.layout,
         citations: this.opts.citations,
+        notes: this.opts.notes,
       });
       const saved = await invoke<string>("write_export", { bytes: Array.from(bytes) });
       const file = saved.slice(saved.lastIndexOf("\\") + 1);
@@ -490,12 +517,12 @@ function section(title: string): HTMLElement {
 }
 
 /** Et valg i panelet: en radioknap eller et flueben, med en lille forklaring under, når der er en. */
-function choice(type: "radio" | "checkbox", key: string, label: string, hint: string | null, checked: boolean, run: () => void): HTMLElement {
+function choice(type: "radio" | "checkbox", key: string, label: string, hint: string | null, checked: boolean, run: () => void, group = "pv-skabelon"): HTMLElement {
   const row = document.createElement("label");
   row.className = "pv-choice";
   const input = document.createElement("input");
   input.type = type;
-  if (type === "radio") input.name = "pv-skabelon";
+  if (type === "radio") input.name = group;
   input.checked = checked;
   input.dataset.pv = key;
   input.addEventListener("change", run);

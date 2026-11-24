@@ -179,6 +179,25 @@ body.pv-dragging, body.pv-dragging * { cursor: grabbing !important; }
 .pv-article .notes-title { margin: 0 0 6pt; font: 600 8pt var(--grotesk); color: #1d2125; }
 .pv-article .footnotes ol { padding-left: 1.4em; margin: 0; }
 
+/* Fodnoter nederst på siden (pagenotes.ts, 24/11): sidens noter står i en blok efter sidens sidste
+   linje, polstret ned til bunden, og så kommer et sideskift. Et afsnit, der er delt over to sider,
+   fortsætter uden indrykning og uden luft over. */
+.pv-article .pv-pagenotes { display: flow-root; break-inside: avoid; break-before: avoid; margin: 0; text-indent: 0; font-style: normal; font-weight: 400; letter-spacing: normal; color: #333a40; }
+.pv-article .pv-pagenotes.pv-over { break-inside: auto; }
+.pv-article .pv-pagenotes ol { padding-left: 1.4em; margin: 0; }
+.pv-article .pv-pagenotes ol::before { content: ""; display: block; width: 3cm; border-top: 0.5pt solid #b4bac1; margin: 6pt 0 6pt -1.4em; }
+.pv-article .pv-pagenotes p { margin: 0; text-indent: 0; }
+.pv-article .pv-pagenotes li + li { margin-top: 2pt; }
+@media screen { .pv-paged .pv-article .pv-pagenotes:not(.pv-last) { break-after: column; } }
+@media print { .pv-article .pv-pagenotes:not(.pv-last) { break-after: page; } }
+.pv-article .pv-cut { margin-bottom: 0 !important; }
+.pv-article [data-pv-split]:not(span, em, strong, a, u, s, del, ins, code, mark, sub, sup) { margin-top: 0 !important; text-indent: 0 !important; }
+.pv-article li[data-pv-split] { display: block; }
+.tpl-laeseudgave p + .pv-pagenotes + p:not([data-pv-split]) { text-indent: 1em; }
+.pv-article.afsnit-indryk p + .pv-pagenotes + p:not([data-pv-split]) { text-indent: 1.5em; }
+/* Målingen af noternes højde (pagenotes.ts): samme bredde og skrift som teksten, usynlig. */
+.pv-measure { position: absolute; left: 0; top: 0; box-sizing: border-box; width: calc(21cm - var(--pv-left, 0cm) - var(--pv-right, 0cm)); visibility: hidden; pointer-events: none; }
+
 /* Manuskript: skriften fra editoren, luftig linjeafstand, brede marginer. */
 .tpl-manuskript { font-family: var(--skrift, "Recursive Halvmono"), "Recursive Halvmono", serif; font-size: 10.5pt; line-height: 1.75; letter-spacing: 0.01em; hyphens: manual; orphans: 2; widows: 2; }
 .tpl-manuskript p { margin: 0 0 9pt; }
@@ -188,7 +207,7 @@ body.pv-dragging, body.pv-dragging * { cursor: grabbing !important; }
 .tpl-manuskript h3 { font-size: 10.5pt; font-weight: 650; margin: 14pt 0 4pt; }
 .tpl-manuskript h4 { font-size: 11.5pt; font-weight: 400; color: #454c53; margin: 0 0 14pt; line-height: 1.6; }
 .tpl-manuskript blockquote { margin: 12pt 0; padding-left: 14pt; border-left: 1pt solid #b4bac1; font-style: oblique 8deg; color: #333a40; break-inside: avoid; }
-.tpl-manuskript .footnotes { font-size: 8.5pt; line-height: 1.55; color: #333a40; }
+.tpl-manuskript :is(.footnotes, .pv-pagenotes) { font-size: 8.5pt; line-height: 1.55; color: #333a40; }
 
 /* Læseudgave: som en side i et blad. Newsreader 12/1,45, orddeling, indrykkede afsnit (ADR-0037:
    Newsreaders lille x-højde gjorde 11 pt til ca. 9,5 pt Literata). Optisk størrelse sættes i punkter,
@@ -204,7 +223,7 @@ body.pv-dragging, body.pv-dragging * { cursor: grabbing !important; }
 .tpl-laeseudgave h4 { font-size: 14pt; font-style: italic; font-weight: 400; margin: 0 0 14pt; line-height: 1.35; color: #333a40; font-variation-settings: "opsz" 18; }
 .tpl-laeseudgave blockquote { margin: 12pt 1.5em; font-style: italic; break-inside: avoid; }
 .tpl-laeseudgave blockquote p { text-indent: 0; }
-.tpl-laeseudgave .footnotes { font-size: 9pt; line-height: 1.35; font-variation-settings: "opsz" 9; }
+.tpl-laeseudgave :is(.footnotes, .pv-pagenotes) { font-size: 9pt; line-height: 1.35; font-variation-settings: "opsz" 9; }
 
 /* --- papir: kun artiklen kommer med --------------------------------------------------- */
 @media print {

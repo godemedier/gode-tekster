@@ -372,7 +372,7 @@ pandoc forstår formatet, og pandoc laver ægte Word-fodnoter af det.
 - **Fra research og faktatjek:** en fundet kilde kan sættes ind som fodnote med titel, link til
   citatet og dato. Den mærkes som AI-tekst i forfatterskabet, indtil skribenten har rettet i den.
 - **Eksport:** Word får ægte fodnoter. PDF får noterne samlet sidst som »Noter«, fordi Chromium ikke
-  kan sætte fodnoter nederst på siden (ADR-0011).
+  kan sætte fodnoter nederst på siden (ADR-0011). Afløst af ADR-0073: nu nederst på siden eller sidst.
 - **Fodnoter tæller med** i anslag som standard. Det kan slås fra, når et medie tæller uden noter.
 
 **Alternativ der tabte:** kilder som almindelige links i teksten (forsvinder i print) og
@@ -1572,3 +1572,29 @@ konkurrenceklausul, se ADR-0059) og et afsnit i stiltjekkets liste (et bredt ord
 niveauet »Alle« kan få målte ord), skribenten vil have sine egne slidte ord (sammenlign bibliotekets
 ordbrug med almindeligt dansk, lokalt), eller forslag i sammenhæng skal hentes fra en sprogmodel
 på bestilling.
+
+### ADR-0073 — Fodnoter nederst på siden eller samlet sidst, valgt i udskriften (24/11-2026)
+**Baggrund:** ønske 24/11: fodnoterne skal kunne stå nederst på hver side eller sidst i teksten, valgt
+i udskriften. PDF og Ctrl+P samlede dem altid sidst, fordi Chromium ikke kan sætte en note nederst
+på siden (ADR-0011, -0017). Word lavede altid ægte fodnoter.
+**Beslutning:**
+- Panelet har »Fodnoter« med »Nederst på siden« (standard) og »Samlet sidst i teksten«, når
+  teksten har fodnoter. Valget gælder PDF, Ctrl+P og Word.
+- PDF og Ctrl+P: forhåndsvisningen sætter noterne ind i strømmen, når siderne er målt
+  (`pagenotes.ts`, i `paginate`). For hver side findes de henvisninger, der står på den. Sidens noter
+  sættes i en blok efter sidens sidste linje. Et afsnit deles ved en linje, aldrig midt i et ord, og
+  det tilsvarende sker med fremhævelser inde i afsnittet. Blokken polstres ned til sidens bund og
+  slutter med et sideskift (`break-after: column` på skærmen, `page` på papir). Står en note ikke
+  under sin henvisning, flyttes linjen med henvisningen til næste side. En note, der er for stor til
+  en side, kommer med alligevel og fortsætter. Spalterne deler som sider (ADR-0069), så PDF'en får
+  noterne samme sted. Det er målt i Playwrights Chromium på to skabeloner og tre zoomniveauer:
+  hver note står på henvisningens side, og PDF'en har lige så mange sider som forhåndsvisningen.
+  PDF og Udskriv måler siderne igen lige før (`settle`), så skrifterne er på plads.
+- Word: »Nederst på siden« giver Words fodnoter som før. »Samlet sidst« giver Words slutnoter med
+  tallene 1, 2, 3. docx kan ikke sætte nummereringen, så `<w:endnotePr>` skrives ind i settings.xml
+  bagefter, som ved orddelingen i overskrifter.
+**Ikke valgt:** Paged.js (stor afhængighed, og den ville afløse Chromiums egne sider, som
+forhåndsvisningen og PDF'en bygger på) og CSS `float: footnote` (findes ikke i Chromium).
+**Revurdér hvis:** Chromium får `float: footnote`, eller lange tabeller med noter bliver almindelige.
+En side, der slutter midt i en tabel fra en tidligere side, får sine noter på næste side, fordi
+tabellen ikke kan deles der.

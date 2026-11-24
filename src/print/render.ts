@@ -1,7 +1,7 @@
 // Print-laget (ADR-0011, -0017): markdown → HTML til Ctrl+P, PDF og forhåndsvisning, og de samme
 // tokens til Word (word.ts). Fraklip er fjernet før rendering. Dæmpet tekst udelades, medmindre
-// brugeren vælger den med. Fodnoter samles sidst som »Noter«, fordi Chromium ikke kan sætte dem
-// nederst på siden.
+// brugeren vælger den med. Fodnoter samles sidst som »Noter«. Skal de stå nederst på hver side,
+// flytter forhåndsvisningen dem derned, når siderne er målt (pagenotes.ts).
 
 import MarkdownItLib, { type MarkdownIt } from "markdown-it";
 import footnote from "markdown-it-footnote";
@@ -36,7 +36,12 @@ export type PrintOptions = {
   title?: boolean;
   /** Henvisningerne som (Forfatter, år) eller som fodnoter (21/10). Standard: forfatter-år. */
   citations?: CitationStyle;
+  /** Fodnoterne nederst på hver side eller samlet sidst i teksten (24/11). Standard: på siden. */
+  notes?: NotePlacement;
 };
+
+/** Hvor fodnoterne står: `side` nederst på siden, hvor henvisningen er, `slut` samlet sidst. */
+export type NotePlacement = "side" | "slut";
 
 const NBSP = " ";
 

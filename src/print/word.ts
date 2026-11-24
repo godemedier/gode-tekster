@@ -1,7 +1,8 @@
 // Word-eksport (ADR-0018, -0031): de samme markdown-tokens som print, til en .docx, der ligner den
 // valgte skabelon. Manuskript er programmets egen stil: skriften fra Indstillinger, luftig
 // linjeafstand, brede margener og citater med streg. Læseudgave er en side i et blad. Dansk sprog
-// (ellers staver Word på engelsk) og ægte fodnoter i begge.
+// (ellers staver Word på engelsk) og ægte fodnoter i begge, eller slutnoter, når noterne skal stå
+// samlet sidst (24/11).
 
 import { findNotes, findRevisions } from "../editor/critic.ts";
 import {
@@ -12,6 +13,7 @@ import {
   CommentReference,
   DeletedTextRun,
   Document,
+  EndnoteReferenceRun,
   ExternalHyperlink,
   Footer,
   FootnoteReferenceRun,
@@ -37,7 +39,7 @@ import {
 import JSZip from "jszip";
 import type { Token } from "markdown-it";
 
-import { BR, bodyFor, markdownIt, PAGE_MARK, SPACE_MARK, type Meta, type Template } from "./render.ts";
+import { BR, bodyFor, markdownIt, PAGE_MARK, SPACE_MARK, type Meta, type NotePlacement, type Template } from "./render.ts";
 import { REFERENCE_MARK, type CitationStyle } from "../editor/references.ts";
 import { defaultLayout, nativeFont, pageRows, rowEmpty, type PageFont, type PageLayout, type Part, type Row } from "./layout.ts";
 import { tr, isEnglish } from "../i18n.ts";
@@ -154,6 +156,8 @@ export type WordOptions = {
   layout?: PageLayout;
   /** Som i print: henvisningerne som forfatter-år eller som fodnoter (21/10). */
   citations?: CitationStyle;
+  /** Som i print: fodnoter nederst på siden, eller slutnoter samlet sidst (24/11). Standard: på siden. */
+  notes?: NotePlacement;
 };
 
 /** Designerens skriftvalg i Word. `skaerm` er skriften fra Indstillinger. */
@@ -210,6 +214,8 @@ type Markup = {
 let markup: Markup | null = null;
 /** Billeder med (som pladser); fra med »Kun tekst« (9/10). Sat, mens et dokument bygges. */
 let withImages = true;
+/** Noterne som slutnoter (sidst i dokumentet) i stedet for fodnoter. */
+let endnotes = false;
 
 type Marks = { bold?: boolean; italics?: boolean; underline?: boolean; strike?: boolean; code?: boolean };
 
@@ -297,7 +303,7 @@ function runs(children: Token[], notes: Map<number, number>, linesKept = false):
         break;
       case "footnote_ref": {
         const id = notes.get((t.meta as { id: number }).id);
-        if (id) out.push(new FootnoteReferenceRun(id));
+        if (id) out.push(endnotes ? new EndnoteReferenceRun(id) : new FootnoteReferenceRun(id));
         break;
       }
       case "image":
@@ -526,6 +532,7 @@ export async function wordDocument(markdown: string, meta: Meta, opts: WordOptio
   }
   const parts = pageParts(look, meta, opts, layout, A4_WIDTH - Math.round(m.left * CM) - Math.round(m.right * CM));
   withImages = opts.images !== false;
+  endnotes = opts.notes === "slut";
   const { font, color } = look;
   const atLeast = (line: number) => ({ line, lineRule: LineRuleType.AT_LEAST });
   const heading = ([pt, before, after, italics]: [number, number, number, boolean]) => ({
@@ -553,6 +560,7 @@ export async function wordDocument(markdown: string, meta: Meta, opts: WordOptio
         heading3: heading(look.h[2]),
         hyperlink: { run: { color, underline: {} } },
         footnoteText: { run: { font, size: half(look.notes), color: "333333" }, paragraph: { spacing: { after: tw(3), ...atLeast(tw(look.notes * 1.45)) } } },
+        endnoteText: { run: { font, size: half(look.notes), color: "333333" }, paragraph: { spacing: { after: tw(3), ...atLeast(tw(look.notes * 1.45)) } } },
       },
       paragraphStyles: [
         // Citatet som i editoren (citat A): en mørk streg til venstre og kursiv.
@@ -613,7 +621,7 @@ export async function wordDocument(markdown: string, meta: Meta, opts: WordOptio
         ),
       ],
     },
-    footnotes: noteParts,
+    ...(endnotes ? { endnotes: noteParts } : { footnotes: noteParts }),
     sections: [
       {
         properties: {
@@ -633,8 +641,26 @@ export async function wordDocument(markdown: string, meta: Meta, opts: WordOptio
       },
     ],
   });
-  const bytes = new Uint8Array(await Packer.toArrayBuffer(doc));
-  return look.hyphenate ? withoutHyphensInHeadings(bytes) : bytes;
+  let bytes: Uint8Array = new Uint8Array(await Packer.toArrayBuffer(doc));
+  if (look.hyphenate) bytes = await withoutHyphensInHeadings(bytes);
+  if (endnotes && Object.keys(noteParts).length) bytes = await decimalEndnotes(bytes);
+  return bytes;
+}
+
+/**
+ * Word nummererer slutnoter i, ii, iii, medmindre dokumentet siger andet. docx kan ikke sætte det,
+ * så `<w:endnotePr>` med tal sættes ind i settings.xml bagefter, lige før `<w:compat>`, som skemaet
+ * kræver rækkefølgen.
+ */
+async function decimalEndnotes(bytes: Uint8Array): Promise<Uint8Array> {
+  const zip = await JSZip.loadAsync(bytes);
+  const file = zip.file("word/settings.xml");
+  if (!file) return bytes;
+  const pr = '<w:endnotePr><w:numFmt w:val="decimal"/></w:endnotePr>';
+  const xml = await file.async("string");
+  const out = xml.includes("<w:compat") ? xml.replace("<w:compat", `${pr}<w:compat`) : xml.replace("</w:settings>", `${pr}</w:settings>`);
+  zip.file("word/settings.xml", out);
+  return zip.generateAsync({ type: "uint8array" });
 }
 
 /**

@@ -157,3 +157,18 @@ test("Word: henvisninger sat og litteraturliste med hængende indrykning (ADR-00
   assert.doesNotMatch(xml, /⁤/, "mærket må ikke stå i dokumentet");
   assert.doesNotMatch(xml, /gt:kilder/);
 });
+
+test("Word: fodnoter nederst på siden som standard, slutnoter med tal, når de skal stå sidst (24/11)", async () => {
+  const md = "Et udsagn.[^a] Et til.[^b]\n\n[^a]: Første note.\n[^b]: Anden note.";
+  const side = await zipOf(md);
+  assert.match(await side.file("word/document.xml")!.async("string"), /<w:footnoteReference w:id="1"\/>/);
+  assert.match(await side.file("word/footnotes.xml")!.async("string"), /Anden note/);
+  assert.doesNotMatch(await side.file("word/settings.xml")!.async("string"), /endnotePr/);
+  const slut = await zipOf(md, { notes: "slut" });
+  const body = await slut.file("word/document.xml")!.async("string");
+  assert.match(body, /<w:endnoteReference w:id="2"\/>/);
+  assert.doesNotMatch(body, /footnoteReference/);
+  assert.match(await slut.file("word/endnotes.xml")!.async("string"), /Første note/);
+  const settings = await slut.file("word/settings.xml")!.async("string");
+  assert.match(settings, /<w:endnotePr><w:numFmt w:val="decimal"\/><\/w:endnotePr>(<w:compat|<\/w:settings>)/);
+});
