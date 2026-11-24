@@ -20,8 +20,14 @@ impl SearchIndex {
     }
 
     fn from_connection(conn: Connection) -> rusqlite::Result<Self> {
+        // Første opbygning er én stor transaktion, og WAL-filen vokser til hele dens størrelse
+        // (708 MB ved 12.000 tekster, 24/11). SQLite genbruger filen uden at gøre den mindre, og
+        // programmet lukker ikke forbindelsen ved afslutning, så den blev liggende. Derfor et loft
+        // og en TRUNCATE-checkpoint ved start og efter hver synkronisering, der skrev noget.
         conn.execute_batch(
             "PRAGMA journal_mode=WAL;
+            PRAGMA journal_size_limit=67108864;
+            PRAGMA wal_checkpoint(TRUNCATE);
             CREATE TABLE IF NOT EXISTS docs (
               id INTEGER PRIMARY KEY, path TEXT UNIQUE NOT NULL,
               size INTEGER NOT NULL, stamp TEXT NOT NULL, body TEXT NOT NULL);
@@ -111,6 +117,10 @@ impl SearchIndex {
             return Ok(read);
         }
         tx.commit()?;
+        if read > 0 {
+            // Fejler den, er det kun plads på disken. Søgningen virker stadig.
+            let _ = conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);");
+        }
         if let Ok(mut pending) = self.dirty.lock() {
             for (path, version) in dirty {
                 if pending.get(&path) == Some(&version) {
@@ -248,6 +258,16 @@ mod tests {
                 "{query}"
             );
         }
+    }
+
+    #[test]
+    fn wal_filen_toemmes_efter_synkronisering() {
+        let dir = tempfile::tempdir().expect("testmappe");
+        std::fs::write(dir.path().join("A.md"), "noget tekst".repeat(5000)).expect("tekst");
+        let index = SearchIndex::open(&dir.path().join("search.sqlite")).expect("indeks");
+        assert_eq!(index.sync(&files(dir.path()), &|| false).expect("byg"), 1);
+        let wal = std::fs::metadata(dir.path().join("search.sqlite-wal")).map(|m| m.len());
+        assert_eq!(wal.unwrap_or(0), 0);
     }
 
     #[test]
