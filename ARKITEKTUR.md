@@ -372,7 +372,7 @@ pandoc forstår formatet, og pandoc laver ægte Word-fodnoter af det.
 - **Fra research og faktatjek:** en fundet kilde kan sættes ind som fodnote med titel, link til
   citatet og dato. Den mærkes som AI-tekst i forfatterskabet, indtil skribenten har rettet i den.
 - **Eksport:** Word får ægte fodnoter. PDF får noterne samlet sidst som »Noter«, fordi Chromium ikke
-  kan sætte fodnoter nederst på siden (ADR-0011). Afløst af ADR-0073: nu nederst på siden eller sidst.
+  kan sætte fodnoter nederst på siden (ADR-0011). Afløst af ADR-0075: nu nederst på siden eller sidst.
 - **Fodnoter tæller med** i anslag som standard. Det kan slås fra, når et medie tæller uden noter.
 
 **Alternativ der tabte:** kilder som almindelige links i teksten (forsvinder i print) og
@@ -1573,7 +1573,7 @@ niveauet »Alle« kan få målte ord), skribenten vil have sine egne slidte ord 
 ordbrug med almindeligt dansk, lokalt), eller forslag i sammenhæng skal hentes fra en sprogmodel
 på bestilling.
 
-### ADR-0073 — Fodnoter nederst på siden eller samlet sidst, valgt i udskriften (24/11-2026)
+### ADR-0075 — Fodnoter nederst på siden eller samlet sidst, valgt i udskriften (24/11-2026)
 **Baggrund:** ønske 24/11: fodnoterne skal kunne stå nederst på hver side eller sidst i teksten, valgt
 i udskriften. PDF og Ctrl+P samlede dem altid sidst, fordi Chromium ikke kan sætte en note nederst
 på siden (ADR-0011, -0017). Word lavede altid ægte fodnoter.
