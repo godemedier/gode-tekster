@@ -10,7 +10,9 @@
 /* --- forhåndsvisning på skærmen (Ctrl+R) ------------------------------------------------- */
 /* Værktøjslinjen i programmets egne farver. Ingen gennemsigtighed: tekst i et lag med
    backdrop-filter mister ClearType (målt 8/10). */
-body.print-preview #print-root { display: block; position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--streg); scrollbar-width: thin; }
+/* Under titellinjen (ADR-0065): den toner frem over toppen og dækkede Luk, med vinduets eget kryds
+   lige over (24/11). */
+body.print-preview #print-root { display: block; position: fixed; inset: var(--titellinje, 0px) 0 0 0; z-index: 40; overflow-y: auto; background: var(--streg); scrollbar-width: thin; }
 body.dark.print-preview #print-root { background: color-mix(in srgb, var(--flade) 70%, #000000); }
 /* Bud 2 (29/10): øverst kun sideantallet og Luk. Valgene står i panelet til højre (.pv-side). */
 .pv-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; box-sizing: border-box;
@@ -55,7 +57,7 @@ body.dark.print-preview #print-root { background: color-mix(in srgb, var(--flade
    lyser op i stiplet vermilion (ADR-0037: slippemarkering). Papiret er altid hvidt, så farverne
    på det er faste, også i mørk og aften. */
 .pv-designing .pv-paper { position: relative; height: 29.7cm; overflow: hidden; }
-.pv-side { display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; flex: none; width: 300px; position: sticky; top: 60px; max-height: calc(100vh - 76px); overflow-y: auto; scrollbar-width: thin;
+.pv-side { display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; flex: none; width: 300px; position: sticky; top: 60px; max-height: calc(100vh - 76px - var(--titellinje, 0px)); overflow-y: auto; scrollbar-width: thin;
   margin: 16px 0 48px; padding: 18px; background: var(--panel); border: 1px solid var(--kant); border-radius: 12px; font: 13px/1.45 var(--ui); color: var(--blæk); }
 .pv-section { display: flex; flex-direction: column; gap: 6px; }
 .pv-section h2 { margin: 0 0 2px; }
