@@ -204,10 +204,10 @@ body.right-pinned { --hoejre: 356px; }
 #editor { height: 100%; }
 #editor .cm-editor { height: 100%; background: var(--flade); }
 #editor .cm-editor.cm-focused { outline: none; }
-/* Scrollbarer ses kun, mens der rulles (ui/scrollbars.ts, 5/10). Tynde, og pladsen bliver,
+/* Scrollbarer ses kun, mens der rulles, og skrivefladens også med musen nær højre kant (ui/scrollbars.ts). Tynde, og pladsen bliver,
    så teksten ikke hopper. Gælder alle rulle-områder: skrivefladen, panelerne, indstillinger, print. */
 * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-.is-scrolling { scrollbar-color: var(--kant-hover) transparent !important; }
+.is-scrolling, .scroll-near { scrollbar-color: var(--kant-hover) transparent !important; }
 #editor .cm-scroller { scrollbar-width: thin; }
 
 #empty {

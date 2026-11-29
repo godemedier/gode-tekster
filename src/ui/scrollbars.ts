@@ -21,4 +21,21 @@ export function installScrollbars(): void {
     },
     { capture: true, passive: true },
   );
+
+  // Skrivefladens bjælke ses også, når musen nærmer sig højre kant (29/11). Ellers ledte man efter en
+  // usynlig bjælke, og imens nåede højre panel at glide frem over den.
+  document.addEventListener(
+    "mousemove",
+    (e) => {
+      const scroller = document.querySelector("#editor .cm-scroller");
+      if (!scroller) return;
+      const r = scroller.getBoundingClientRect();
+      const near = e.clientX >= r.right - NEAR_PX && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (near !== scroller.classList.contains("scroll-near")) scroller.classList.toggle("scroll-near", near);
+    },
+    { passive: true },
+  );
 }
+
+/** Så tæt på højre kant skal musen være, før bjælken vises. Kantzonen (styles.css) er 14 + 56 px. */
+const NEAR_PX = 72;

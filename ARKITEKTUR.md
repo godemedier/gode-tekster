@@ -346,6 +346,10 @@ Kanten, der får et panel frem, er 56 px bred (18 px krævede, at musen gik for 
 *Præcisering 23/11-2026:* med to vinduer side om side gled panelet frem, hver gang musen gik over
 til naboen. Nu skal musen blive 180 ms i kanten, og kommer den ind i vinduet udefra, svarer kanten
 slet ikke, før musen har været inde i vinduet (`panels.ts`).
+*Præcisering 29/11-2026:* højre panel dækkede rullebjælken, som ligger lige uden for zonen og kun
+ses under rulning. Højre kant svarer nu først, når musen står stille i zonen (180 ms), svarer
+ikke med en knap trykket ned eller 600 ms efter en rulning, og bjælken vises, når musen er under
+72 px fra kanten (`scrollbars.ts`). Hjulet over en kantzone ruller skrivefladen.
 Citat: variant A (klassisk streg, afløste variant 3 samme dag). Logo: variant C, app-ikonerne genereres med `npx tauri icon assets/logo/gode-tekster-1024.png`.
 
 **Alternativ der tabte:** »B · Redaktion« (arket og margenen, for meget på skærmen) og »C · Mørkerum«
