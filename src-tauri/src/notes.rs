@@ -1293,17 +1293,38 @@ struct TrashItem {
     time_deleted: i64,
 }
 
+/// Notens rigtige filnavn i papirkurven, eller `None`, hvis det ikke er en note (`.md`). Windows
+/// giver navnet, som Stifinder viser det, og med »Skjul filtypenavne« (standard) mangler `.md`.
+/// Id'et er filen i `$Recycle.Bin` (`$R….md`), og den beholder endelsen, så id'et afgør sagen.
+/// Uden det var papirkurven i Noter tom, og en gendannet note ville miste `.md` (1/12). Hedder en
+/// note selv `x.md.md`, vises den som `x.md` og hentes tilbage under det navn. Det er accepteret.
+#[cfg(windows)]
+fn note_file_name(name: &std::ffi::OsStr, id: &std::ffi::OsStr) -> Option<std::ffi::OsString> {
+    let ext = Path::new(id)
+        .extension()
+        .filter(|x| x.eq_ignore_ascii_case("md"))?;
+    if Path::new(name)
+        .extension()
+        .is_some_and(|x| x.eq_ignore_ascii_case("md"))
+    {
+        return Some(name.to_owned());
+    }
+    let mut real = name.to_owned();
+    real.push(".");
+    real.push(ext);
+    Some(real)
+}
+
 #[cfg(windows)]
 fn trashed_notes(dir: &Path) -> Result<Vec<TrashItem>, String> {
     let items =
         crate::files::trash_thread(|| trash::os_limited::list().map_err(|e| e.to_string()))?;
     Ok(items
         .into_iter()
-        .filter(|i| {
-            same_dir(&i.original_parent, dir)
-                && Path::new(&i.name)
-                    .extension()
-                    .is_some_and(|x| x.eq_ignore_ascii_case("md"))
+        .filter(|i| same_dir(&i.original_parent, dir))
+        .filter_map(|mut i| {
+            i.name = note_file_name(&i.name, &i.id)?;
+            Some(i)
         })
         .collect())
 }
@@ -1470,6 +1491,25 @@ pub fn note_list_close(window: tauri::WebviewWindow) {
 #[cfg(test)]
 mod list_tests {
     use super::*;
+
+    #[test]
+    #[cfg(windows)]
+    fn papirkurvens_navn_faar_endelsen_fra_id() {
+        use std::ffi::OsStr;
+        let id = OsStr::new(r"C:\$Recycle.Bin\S-1-5-21-1\$R0016IQ.md");
+        let name = |n: &str| note_file_name(OsStr::new(n), id).map(|s| s.into_string().unwrap());
+        // Stifinder skjuler endelsen (fejlen fra 1/12): navnet var »2026-12-01 10.11«.
+        assert_eq!(name("2026-12-01 10.11"), Some("2026-12-01 10.11.md".into()));
+        assert_eq!(
+            name("2026-12-01 10.11.md"),
+            Some("2026-12-01 10.11.md".into())
+        );
+        assert_eq!(name("Liste.MD"), Some("Liste.MD".into()));
+        // Andre filer i samme mappe er ikke noter.
+        let png = OsStr::new(r"C:\$Recycle.Bin\S-1-5-21-1\$R0107Z4.png");
+        assert_eq!(note_file_name(OsStr::new("billede"), png), None);
+        assert_eq!(note_file_name(OsStr::new("billede.md"), png), None);
+    }
 
     #[test]
     fn text_title_and_color() {
