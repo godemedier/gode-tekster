@@ -760,10 +760,25 @@ fn replace_existing(target: &Path, tmp: &Path, _guard: &dyn Fn() -> Result<()>) 
     fs::rename(tmp, target).map_err(FileError::from)
 }
 
+/// Kør et kald til trash-craten på en frisk tråd. Craten starter COM som apartment (STA) på den
+/// kaldende tråd og går i panic, hvis tråden allerede er multithreaded (MTA). Stavekontrollen
+/// (spelling.rs) og billedomformningen (convert.rs) sætter netop MTA på trådene i Tauris pulje, så
+/// en sletning lukkede hele programmet (fejlrapport fra 0.2.33, 1/12). En ny tråd har ingen
+/// COM-tilstand. Alle kald til `trash::` skal gå herigennem.
+#[cfg(windows)]
+pub(crate) fn trash_thread<T: Send + 'static>(
+    f: impl FnOnce() -> std::result::Result<T, String> + Send + 'static,
+) -> std::result::Result<T, String> {
+    std::thread::spawn(f)
+        .join()
+        .map_err(|_| "papirkurven stoppede uventet".to_owned())?
+}
+
 /// Læg en fil eller mappe i papirkurven. Fejlen er rå, kalderen sætter ord på.
 #[cfg(windows)]
 pub(crate) fn to_trash(path: &Path) -> std::result::Result<(), String> {
-    trash::delete(path).map_err(|e| e.to_string())
+    let path = path.to_path_buf();
+    trash_thread(move || trash::delete(&path).map_err(|e| e.to_string()))
 }
 
 /// Telefonen har ingen papirkurv: filen flyttes til `.papirkurv` ved siden af, så en sletning
@@ -788,6 +803,27 @@ pub(crate) fn to_trash(path: &Path) -> std::result::Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[cfg(windows)]
+    fn papirkurven_faar_en_traad_uden_com_selv_naar_kalderen_er_mta() {
+        // Fejlrapporten fra 0.2.33 (1/12): stavekontrollen satte tråden til MTA, og trash-craten
+        // gik i panic, da den bad om STA på samme tråd. Kalderen er her MTA, og kaldet skal stadig
+        // kunne få STA.
+        use windows::Win32::System::Com::{
+            CoInitializeEx, CoUninitialize, COINIT_APARTMENTTHREADED, COINIT_MULTITHREADED,
+        };
+        unsafe { CoInitializeEx(None, COINIT_MULTITHREADED).ok().unwrap() };
+        let sta = trash_thread(|| {
+            let hr = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
+            if hr.is_ok() {
+                unsafe { CoUninitialize() };
+            }
+            Ok(hr.is_ok())
+        });
+        unsafe { CoUninitialize() };
+        assert_eq!(sta, Ok(true));
+    }
 
     #[test]
     #[cfg(windows)]

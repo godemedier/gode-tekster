@@ -1295,7 +1295,8 @@ struct TrashItem {
 
 #[cfg(windows)]
 fn trashed_notes(dir: &Path) -> Result<Vec<TrashItem>, String> {
-    let items = trash::os_limited::list().map_err(|e| e.to_string())?;
+    let items =
+        crate::files::trash_thread(|| trash::os_limited::list().map_err(|e| e.to_string()))?;
     Ok(items
         .into_iter()
         .filter(|i| {
@@ -1359,7 +1360,10 @@ pub async fn note_restore(app: AppHandle, id: String) -> Result<(), String> {
             .into());
         }
         #[cfg(windows)]
-        trash::os_limited::restore_all([item]).map_err(|e| {
+        crate::files::trash_thread(move || {
+            trash::os_limited::restore_all([item]).map_err(|e| e.to_string())
+        })
+        .map_err(|e| {
             format!(
                 "{}: {e}",
                 t!(

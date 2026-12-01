@@ -10,6 +10,8 @@ versions. Releases up to 0.2.27 are described in one paragraph each, as on the
 
 ## [Unreleased]
 
+Programmet går ikke længere ned, når du sletter en note eller en fil. Det kunne ske, hvis stavekontrollen havde arbejdet lige før. Teksten gik ikke tabt, men den blev heller ikke slettet. Samme fejl kunne ramme papirkurven i Noter, når du hentede en note tilbage.
+
 ## [0.2.34] - 2026-11-29
 
 Rullebjælken til højre kan bruges igen. Før gled højre panel frem over den, når musen nærmede sig kanten. Nu kan bjælken ses, så snart musen er nær kanten, og panelet kommer først, når musen står stille i kanten. Det kommer heller ikke, mens du trækker i bjælken eller lige har rullet. Musehjulet ruller nu også teksten, når musen står helt ude ved kanten.
